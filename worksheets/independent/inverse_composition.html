@@ -78,35 +78,62 @@
         <p>Let's see what the relationship is between  \(\arccos(-x)\) and \(\arccos x\), and between \(\arcsin(-x)\) and \(\arcsin x\).</p>
     </div>
     <div class="exercise">
-        <p>On the same set of axes, draw the graphs \(y=\arccos x\) and \(y=\arccos(-x)\)</p>
+        <p>Draw the graph \(y=\arccos x\) and reflect it in the \(y\)-axis.</p>
     </div>
     <div class="nav-gated">
         <figure>
-            <img src="inverse_images/image200.png" alt="Graphs of y = cos^-1 x and y = cos^-1 -x" style="max-width: 44%;">
+            <video src="inverse_images/video6.mp4"  muted playsinline preload="auto" style="max-width: 60%;"></video>
         </figure>
+    </div>
+    <div class="exercise">
+        <p>What is the equation of the reflected curve, and what is the average of \(\arccos x+\arccos(-x)\) for any value of \(x\)?</p>
+    </div>
+    <div class="nav-gated">
+        <figure>
+            <video src="inverse_images/video7.mp4"  muted playsinline preload="auto" style="max-width: 60%;"></video>
+        </figure>
+    </div>
+    <div class="answer">
+        <p>The reflected curve is 
+            \[y=\arccos(-x)\]
+            The curves cross the \(y\) axis at \(\arccos 0=\dfrac{\pi}{2}\), so the average \(y\) coordinate of the two crosses is \(\displaystyle\frac{\pi}{2}\).
+        </p>
     </div>
     <div class="exercise">
         <p>What is \(\arccos x+\arccos(-x)\) ?</p>
     </div>
     <div class="answer">
-        <p>The average \(y\) coordinates of the two crosses is \(\displaystyle\frac{\pi}{2}\) so</p>
+        <p>The average of the two terms is \(\dfrac{\pi}{2}\) so</p>
         \[\arccos x+\arccos(-x)=\pi\]
     </div>
 </div>
 <div class="page" id="page-3">
     <div class="exercise">
-        <p>On the same set of axes, draw the graphs \(y=\arcsin x\) and \(y=\arcsin(-x)\)</p>
+        <p>Draw the graph \(y=\arcsin x\) and reflect it in the \(x\)-axis.</p>
     </div>
     <div class="nav-gated">
         <figure>
-            <img src="inverse_images/image201.png" alt="Graphs of y = sin^-1 x and y = sin^-1 -x" style="max-width: 44%;">
+            <video src="inverse_images/video9.mp4"  muted playsinline preload="auto" style="max-width: 60%;"></video>
         </figure>
+    </div>
+    <div class="exercise">
+        <p>What is the equation of the reflected curve, and what is the average of \(\arcsin x+\arcsin(-x)\) for any value of \(x\)?</p>
+    </div>
+    <div class="nav-gated">
+        <figure>
+            <video src="inverse_images/video8.mp4"  muted playsinline preload="auto" style="max-width: 60%;"></video>
+        </figure>
+    </div>
+    <div class="answer">
+        <p>The reflected curve is 
+            \[y=\arcsin(-x)\]
+            The curves cross the \(y\) axis at \(0\), so the average \(y\) coordinate of the two crosses is \(0\).
     </div>
     <div class="exercise">
         <p>What is \(\arcsin x+\arcsin(-x)\) ?</p>
     </div>
     <div class="answer">
-        <p>The average \(y\) coordinates of the two crosses is \(0\) so</p>
+        <p>The average of the two terms is \(0\) so</p>
         \[\arcsin x+\arcsin(-x)=0\]
     </div>
 
@@ -114,21 +141,35 @@
 </div>
 <div class="page" id="page-4">
     <div class="exercise">
-        <p>On the same set of axes, draw the graphs \(y=\arctan x\) and \(y=\arctan(-x)\)</p>
+        <p>Draw the graph \(y=\arctan x\) and reflect it in the \(y\)-axis.</p>
     </div>
     <div class="nav-gated">
         <figure>
-            <img src="inverse_images/image202.png" alt="Graphs of y = tan^-1 x and y = tan^-1 -x" style="max-width: 82%;">
+            <video src="inverse_images/video10.mp4"  muted playsinline preload="auto" style="max-width: 60%;"></video>
         </figure>
+    </div>
+    <div class="exercise">
+        <p>What is the equation of the reflected curve, and what is the average of \(\arctan x+\arctan(-x)\) for any value of \(x\)?</p>
+    </div>
+    <div class="nav-gated">
+        <figure>
+            <video src="inverse_images/video11.mp4"  muted playsinline preload="auto" style="max-width: 60%;"></video>
+        </figure>
+    </div>
+    <div class="answer">
+        <p>The reflected curve is 
+            \[y=\arctan(-x)\]
+            The curves cross the \(y\) axis at \(0\), so the average \(y\) coordinate of the two crosses is \(0\).
     </div>
     <div class="exercise">
         <p>What is \(\arctan x+\arctan(-x)\) ?</p>
     </div>
     <div class="answer">
-        <p>The average \(y\) coordinates of the two crosses is \(0\) so</p>
+        <p>The average of the two terms is \(0\) so</p>
         \[\arctan x+\arctan(-x)=0\]
     </div>
-        
+
+    
     
 </div>
 
@@ -519,6 +560,15 @@
         let revealQueue = [];
         let goingBackward = false;
 
+        // Videos inside reveal blocks start when their block is revealed,
+        // not when the page is first shown
+        function playVideosIn(el) {
+            el.querySelectorAll('video').forEach(v => {
+                v.currentTime = 0;
+                v.play().catch(() => {});
+            });
+        }
+
         function initPageReveal(page, revealAll) {
             revealQueue = [];
             if (page.hasAttribute('data-no-reveal')) { return; }
@@ -538,6 +588,7 @@
                 animatable.forEach(div => {
                     div.classList.remove('div-hidden');
                     div.classList.remove('step-hidden');
+                    playVideosIn(div);
                 });
                 return;
             }
@@ -557,6 +608,7 @@
                 next.classList.remove(next.classList.contains('step') ? 'step-hidden' : 'div-hidden');
                 next.classList.add('div-revealed');
                 setTimeout(() => next.classList.remove('div-revealed'), 400);
+                playVideosIn(next);
                 const scrollTarget = next.classList.contains('nav-gated') ? (next.firstElementChild || next) : next;
                 scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
             } else {
