@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inverse Circular Functions: Transformations</title>
+    <script>
+    window.MathJax = {
+        tex: {
+            inlineMath: [['\\(', '\\)']],
+            displayMath: [['\\[', '\\]']],
+        },
+        svg: {
+            fontCache: 'global',
+            scale: 1,
+            minScale: 0.5,
+            mtextInheritFont: false,
+            merrorInheritFont: false,
+            mathmlSpacing: false,
+            skipAttributes: {},
+            exFactor: 0.5,
+            displayAlign: 'center',
+            displayIndent: '0'
+        },
+        startup: {
+            pageReady: () => {
+                return MathJax.startup.defaultPageReady();
+            }
+        },
+        options: {
+            enableMenu: false,
+            renderActions: {
+                addMenu: []
+            }
+        }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    <link rel="stylesheet" href="worksheet-styles.css">
+</head>
+<body oncontextmenu="return false;">
+
+<a href="/resources/insight-journeys/circular-functions" class="back-nav">
+<span class="back-btn">←</span>
+</a>
+
+<div class="container">
+    <!-- Page 1: Welcome -->
+    <div class="page" id="page-1">
+        <div class="welcome-page">
+            <h1>Welcome to Inverse Circular Functions: Transformations</h1>
+            <div class="welcome-content">
+                <p>This stage uses reflections of the graphs of arcsin, arccos and arctan to find identities such as \(\arccos x+\arccos(-x)=\pi\) and \(\arcsin x + \arccos x = \frac{\pi}{2}\).</p>
+
+                <div class="navigation-box">
+                    <h2>How to Navigate:</h2>
+                    <ul>
+                        <li>Use the <strong>arrow keys</strong> on your keyboard to move between pages</li>
+                        <li>Use <strong>swiping</strong> gestures on touch devices</li>
+                        <li>Hover near the <strong>bottom of the page</strong> to reveal navigation buttons</li>
+
+                    </ul>
+                </div>
+
+                <p class="welcome-tip">Keep the domain restrictions in mind when working with compositions and identities!</p>
+
+                <p class="welcome-author">
+                    <img src="inverse_images/darklogo_circle_small.png" alt="Mathematics InSight Logo" class="welcome-logo">
+                    <span>Dr Brian Brooks<br>
+                    Mathematics InSight</span>
+                </p>
+            </div>
+        </div>
+    </div>
+<div class="page" id="page-2">
+    <div class="intro">
+        <p>You already know that \(\cos(-x)=\cos x\) and that \(\sin(-x)=-\sin x\).</p>
+        <p>Let's see what the relationship is between  \(\arccos(-x)\) and \(\arccos x\), and between \(\arcsin(-x)\) and \(\arcsin x\).</p>
+    </div>
+    <div class="exercise">
+        <p>Draw the graph \(y=\arccos x\) and reflect it in the \(y\)-axis.</p>
+    </div>
+    <div class="nav-gated">
+        <figure>
+            <video src="inverse_images/video6.mp4"  muted playsinline preload="auto" style="max-width: 60%;"></video>
+        </figure>
+    </div>
+    <div class="exercise">
+        <p>What is the equation of the reflected curve, and what is the average of \(\arccos x+\arccos(-x)\) for any value of \(x\)?</p>
+    </div>
+    <div class="nav-gated">
+        <figure>
+            <video src="inverse_images/video7.mp4"  muted playsinline preload="auto" style="max-width: 60%;"></video>
+        </figure>
+    </div>
+    <div class="answer">
+        <p>The reflected curve is 
+            \[y=\arccos(-x)\]
+            The curves cross the \(y\) axis at \(\arccos 0=\dfrac{\pi}{2}\), so the average \(y\) coordinate of the two crosses is \(\displaystyle\frac{\pi}{2}\).
+        </p>
+    </div>
+    <div class="exercise">
+        <p>What is \(\arccos x+\arccos(-x)\) ?</p>
+    </div>
+    <div class="answer">
+        <p>The average of the two terms is \(\dfrac{\pi}{2}\) so</p>
+        \[\arccos x+\arccos(-x)=\pi\]
+    </div>
+</div>
+<div class="page" id="page-3">
+    <div class="exercise">
+        <p>Draw the graph \(y=\arcsin x\) and reflect it in the \(x\)-axis.</p>
+    </div>
+    <div class="nav-gated">
+        <figure>
+            <video src="inverse_images/video9.mp4"  muted playsinline preload="auto" style="max-width: 60%;"></video>
+        </figure>
+    </div>
+    <div class="exercise">
+        <p>What is the equation of the reflected curve, and what is the average of \(\arcsin x+\arcsin(-x)\) for any value of \(x\)?</p>
+    </div>
+    <div class="nav-gated">
+        <figure>
+            <video src="inverse_images/video8.mp4"  muted playsinline preload="auto" style="max-width: 60%;"></video>
+        </figure>
+    </div>
+    <div class="answer">
+        <p>The reflected curve is 
+            \[y=\arcsin(-x)\]
+            The curves cross the \(y\) axis at \(0\), so the average \(y\) coordinate of the two crosses is \(0\).
+    </div>
+    <div class="exercise">
+        <p>What is \(\arcsin x+\arcsin(-x)\) ?</p>
+    </div>
+    <div class="answer">
+        <p>The average of the two terms is \(0\) so</p>
+        \[\arcsin x+\arcsin(-x)=0\]
+    </div>
+
+    
+</div>
+<div class="page" id="page-4">
+    <div class="exercise">
+        <p>Draw the graph \(y=\arctan x\) and reflect it in the \(y\)-axis.</p>
+    </div>
+    <div class="nav-gated">
+        <figure>
+            <video src="inverse_images/video10.mp4"  muted playsinline preload="auto" style="max-width: 60%;"></video>
+        </figure>
+    </div>
+    <div class="exercise">
+        <p>What is the equation of the reflected curve, and what is the average of \(\arctan x+\arctan(-x)\) for any value of \(x\)?</p>
+    </div>
+    <div class="nav-gated">
+        <figure>
+            <video src="inverse_images/video11.mp4"  muted playsinline preload="auto" style="max-width: 60%;"></video>
+        </figure>
+    </div>
+    <div class="answer">
+        <p>The reflected curve is 
+            \[y=\arctan(-x)\]
+            The curves cross the \(y\) axis at \(0\), so the average \(y\) coordinate of the two crosses is \(0\).
+    </div>
+    <div class="exercise">
+        <p>What is \(\arctan x+\arctan(-x)\) ?</p>
+    </div>
+    <div class="answer">
+        <p>The average of the two terms is \(0\) so</p>
+        \[\arctan x+\arctan(-x)=0\]
+    </div>
+
+    
+    
+</div>
+
+<div class="page" id="page-5">
+        <div class="intro">
+        <p>Next, I want to show you a generalization of the fact that angles in a triangle add up to \(180^\circ\) using arcsin and arccos functions.</p>
+    </div>
+    <div class="exercise">
+            When \(x\) is positive, what is \(\arcsin x + \arccos x\)?
+        </div>
+        <div class="nav-gated">
+            <figure>
+                <img src="inverse_images/image2.png" alt="diagram" style="max-width: 40%;">
+            </figure>
+        </div>
+        <div class="answer">
+            <p><span class="math inline">\(\arcsin x + \arccos x = \theta + \varphi = \displaystyle{\frac{\pi}{2}}\)</span> when <span class="math inline">\(x\)</span> is positive.</p>
+        </div>
+
+</div>
+
+<div class="page" id="page-6">
+        <div class="intro">
+            <p>When \(x\) is positive, we can easily see this from the right-angled triangle. The triangle doesn't really help so much for negative values of \(x\), but we can use the identities from the start of this journey or we can look at graphs for this.</p>
+        </div>
+        <div class="exercise">
+            <p>On the same set of axes, draw the graphs <span class="math inline">\(y = \arcsin x\)</span> and <span class="math inline">\(y = \arccos x\)</span></p>
+        </div>
+        
+        <div class="nav-gated">
+            <figure>
+                <img src="inverse_images/image3.png" alt="Graphs of y = sin^-1 x and y = cos^-1 x" style="max-width: 32%;">
+            </figure>
+        </div>
+        <div class="exercise">
+            <p>Where do they cross?</p>
+        </div>
+        <div class="answer">
+            <p>They cross at <span class="math inline">\(\displaystyle{\left( \frac{\sqrt{2}}{2},\frac{\pi}{4}\right)}\)</span>.</p>
+            <p>The easiest way to see this is by looking at the symmetry of the diagram.</p>
+            <p>Alternatively, note that
+            \[\sin y = \cos y \Rightarrow \tan y = 1 \Rightarrow y = \frac{\pi}{4}\].</p>
+        </div>
+        
+    </div>
+<div class="page" id="page-7">
+        <div class="exercise">
+            <p>What is the average of the \(y\) coordinates of the pink and green points?</p>
+        </div>
+
+        
+            <figure>
+                <img src="inverse_images/image54.png" alt="Graphs of y = sin^-1 x and y = cos^-1 x" style="max-width: 44%;">
+            </figure>
+        
+        <div class="answer">
+            <p>Symmetry means that the average is \(\displaystyle{\frac{\pi}{4}}\).</p>
+        </div>
+        <div class="exercise">
+            <p>Now find \(\arccos x+\arcsin x\).</p>
+        </div>
+        <div class="answer">
+            <p>If their average is \(\displaystyle{\frac{\pi}{4}}\) then their total is \(\displaystyle{\frac{\pi}{2}}\), so that for any value of \(x\), 
+                \[\arccos x+\arcsin x=\frac{\pi}{2}\]
+        </div>
+    </div>
+<div class="page" id="page-8" data-reveal-steps>
+    <div class="exercise">
+        <p>Use the identities</p>
+        \[\arccos x+\arccos(-x)=\pi\]
+        \[\arcsin x+\arcsin(-x)=0\]
+        <p>to find \(\arcsin x+\arccos x\) when \(x<0\).</p>
+    </div>
+    <div class="answer">
+        \[x<0\Rightarrow\, -x>0\]
+        <div class="step">\[\Rightarrow\, \arcsin (-x)+\arccos (-x)=\frac{\pi}{2}\]</div>
+        <div class="step">\[\Rightarrow\, -\arcsin x+\pi-\arccos x=\frac{\pi}{2}\]</div>
+        <div class="step">\[\Rightarrow\, \arcsin x+\arccos x=\frac{\pi}{2}\]</div>
+    </div>
+</div>
+    <!-- Page 9: Congratulations -->
+    <div class="page" id="page-9">
+        <div class="welcome-page">
+            <h1>Well done on completing Transformations!</h1>
+            <div class="welcome-content">
+                <p>You have used reflections of the graphs of the inverse circular functions to find identities, including the beautiful result that \(\arcsin x + \arccos x = \frac{\pi}{2}\).</p>
+                <p>Next, Inverse Composition looks at what happens when we combine circular functions with their inverses.</p>
+
+                <p class="welcome-author">
+                    <img src="inverse_images/darklogo_circle_small.png" alt="Mathematics InSight Logo" class="welcome-logo">
+                    <span>Dr Brian Brooks<br>
+                    Mathematics InSight</span>
+                </p>
+                <div class="sheet-nav">
+                    <a href="inverse_definitions.html">← Inverse Definitions</a>
+                    <a href="inverse_composition.html">Inverse Composition →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="firstBtn" onclick="showPage(1)">&#x25C0;&#x25C0;</button>
+        <button class="nav-btn" id="prevBtn" onclick="changePage(-1)">Previous</button>
+        <span class="page-indicator">
+        Page <input type="number" id="pageInput" value="1" min="1" max="9" onchange="goToPage(this.value)"> of 9
+        </span>
+        <button class="nav-btn" id="nextBtn" onclick="changePage(1)">Next</button>
+        <button class="nav-btn" id="lastBtn" onclick="showPage(totalPages)">&#x25B6;&#x25B6;</button>
+    </div>
+
+    <script src="navigation.js"></script>
+    <script>
+    (function () {
+        'use strict';
+        const ANIMATABLE = 'div.exercise, div.intro, div.key-concept, div.answer, div.nav-gated';
+        let revealQueue = [];
+        let goingBackward = false;
+
+        // Videos inside reveal blocks start when their block is revealed,
+        // not when the page is first shown
+        function playVideosIn(el) {
+            el.querySelectorAll('video').forEach(v => {
+                v.currentTime = 0;
+                v.play().catch(() => {});
+            });
+        }
+
+        function initPageReveal(page, revealAll) {
+            revealQueue = [];
+            if (page.hasAttribute('data-no-reveal')) { return; }
+            const selectorParts = [ANIMATABLE];
+            if (page.hasAttribute('data-reveal-steps')) selectorParts.push('div.step');
+            const selector = selectorParts.join(', ');
+            const animatable = Array.from(page.querySelectorAll(selector))
+                .filter(div => !div.classList.contains('reveal-instant'));
+            animatable.forEach(div => {
+                if (div.classList.contains('step')) {
+                    div.classList.add('step-hidden');
+                } else {
+                    div.classList.add('div-hidden');
+                }
+            });
+            if (revealAll) {
+                animatable.forEach(div => {
+                    div.classList.remove('div-hidden');
+                    div.classList.remove('step-hidden');
+                    playVideosIn(div);
+                });
+                return;
+            }
+            if (animatable.length > 0) {
+                animatable[0].classList.remove('div-hidden');
+                animatable[0].classList.remove('step-hidden');
+                revealQueue = animatable.slice(1);
+            }
+        }
+
+        const _origShowPage   = window.showPage;
+        const _origChangePage = window.changePage;
+
+        function revealNextOrAdvance() {
+            if (revealQueue.length > 0) {
+                const next = revealQueue.shift();
+                next.classList.remove(next.classList.contains('step') ? 'step-hidden' : 'div-hidden');
+                next.classList.add('div-revealed');
+                setTimeout(() => next.classList.remove('div-revealed'), 400);
+                playVideosIn(next);
+                const scrollTarget = next.classList.contains('nav-gated') ? (next.firstElementChild || next) : next;
+                scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else {
+                _origChangePage(1);
+            }
+        }
+
+        window.showPage = function (pageNum, revealAll) {
+            _origShowPage(pageNum);
+            const page = document.getElementById('page-' + pageNum);
+            if (page) {
+                initPageReveal(page, revealAll || goingBackward);
+            }
+            goingBackward = false;
+        };
+
+        window.changePage = function (delta) {
+            if (delta > 0) {
+                revealNextOrAdvance();
+            } else {
+                goingBackward = true;
+                _origChangePage(delta);
+            }
+        };
+    }());
+    </script>
+
+</body>
+</html>

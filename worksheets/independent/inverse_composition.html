@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inverse Circular Functions Part 2</title>
+    <title>Inverse Circular Functions: Composition</title>
     <script>
     window.MathJax = {
         tex: {
@@ -48,9 +48,9 @@
     <!-- Page 1: Welcome -->
     <div class="page" id="page-1">
         <div class="welcome-page">
-            <h1>Welcome to Inverse Circular Functions: Part 2</h1>
+            <h1>Welcome to Inverse Circular Functions: Composition</h1>
             <div class="welcome-content">
-                <p>This stage covers identities such as \(\arcsin x + \arccos x = \frac{\pi}{2}\), compositions of inverse circular functions, and sum formulas for arcsin, arccos, and arctan.</p>
+                <p>This stage looks at compositions of circular functions with their inverses, such as \(\cos(\arcsin x)\), \(\tan(\arccos x)\) and \(\arcsin(\sin x)\).</p>
 
                 <div class="navigation-box">
                     <h2>How to Navigate:</h2>
@@ -74,184 +74,6 @@
     </div>
 <div class="page" id="page-2">
     <div class="intro">
-        <p>You already know that \(\cos(-x)=\cos x\) and that \(\sin(-x)=-\sin x\).</p>
-        <p>Let's see what the relationship is between  \(\arccos(-x)\) and \(\arccos x\), and between \(\arcsin(-x)\) and \(\arcsin x\).</p>
-    </div>
-    <div class="exercise">
-        <p>Draw the graph \(y=\arccos x\) and reflect it in the \(y\)-axis.</p>
-    </div>
-    <div class="nav-gated">
-        <figure>
-            <video src="inverse_images/video6.mp4"  muted playsinline preload="auto" style="max-width: 60%;"></video>
-        </figure>
-    </div>
-    <div class="exercise">
-        <p>What is the equation of the reflected curve, and what is the average of \(\arccos x+\arccos(-x)\) for any value of \(x\)?</p>
-    </div>
-    <div class="nav-gated">
-        <figure>
-            <video src="inverse_images/video7.mp4"  muted playsinline preload="auto" style="max-width: 60%;"></video>
-        </figure>
-    </div>
-    <div class="answer">
-        <p>The reflected curve is 
-            \[y=\arccos(-x)\]
-            The curves cross the \(y\) axis at \(\arccos 0=\dfrac{\pi}{2}\), so the average \(y\) coordinate of the two crosses is \(\displaystyle\frac{\pi}{2}\).
-        </p>
-    </div>
-    <div class="exercise">
-        <p>What is \(\arccos x+\arccos(-x)\) ?</p>
-    </div>
-    <div class="answer">
-        <p>The average of the two terms is \(\dfrac{\pi}{2}\) so</p>
-        \[\arccos x+\arccos(-x)=\pi\]
-    </div>
-</div>
-<div class="page" id="page-3">
-    <div class="exercise">
-        <p>Draw the graph \(y=\arcsin x\) and reflect it in the \(x\)-axis.</p>
-    </div>
-    <div class="nav-gated">
-        <figure>
-            <video src="inverse_images/video9.mp4"  muted playsinline preload="auto" style="max-width: 60%;"></video>
-        </figure>
-    </div>
-    <div class="exercise">
-        <p>What is the equation of the reflected curve, and what is the average of \(\arcsin x+\arcsin(-x)\) for any value of \(x\)?</p>
-    </div>
-    <div class="nav-gated">
-        <figure>
-            <video src="inverse_images/video8.mp4"  muted playsinline preload="auto" style="max-width: 60%;"></video>
-        </figure>
-    </div>
-    <div class="answer">
-        <p>The reflected curve is 
-            \[y=\arcsin(-x)\]
-            The curves cross the \(y\) axis at \(0\), so the average \(y\) coordinate of the two crosses is \(0\).
-    </div>
-    <div class="exercise">
-        <p>What is \(\arcsin x+\arcsin(-x)\) ?</p>
-    </div>
-    <div class="answer">
-        <p>The average of the two terms is \(0\) so</p>
-        \[\arcsin x+\arcsin(-x)=0\]
-    </div>
-
-    
-</div>
-<div class="page" id="page-4">
-    <div class="exercise">
-        <p>Draw the graph \(y=\arctan x\) and reflect it in the \(y\)-axis.</p>
-    </div>
-    <div class="nav-gated">
-        <figure>
-            <video src="inverse_images/video10.mp4"  muted playsinline preload="auto" style="max-width: 60%;"></video>
-        </figure>
-    </div>
-    <div class="exercise">
-        <p>What is the equation of the reflected curve, and what is the average of \(\arctan x+\arctan(-x)\) for any value of \(x\)?</p>
-    </div>
-    <div class="nav-gated">
-        <figure>
-            <video src="inverse_images/video11.mp4"  muted playsinline preload="auto" style="max-width: 60%;"></video>
-        </figure>
-    </div>
-    <div class="answer">
-        <p>The reflected curve is 
-            \[y=\arctan(-x)\]
-            The curves cross the \(y\) axis at \(0\), so the average \(y\) coordinate of the two crosses is \(0\).
-    </div>
-    <div class="exercise">
-        <p>What is \(\arctan x+\arctan(-x)\) ?</p>
-    </div>
-    <div class="answer">
-        <p>The average of the two terms is \(0\) so</p>
-        \[\arctan x+\arctan(-x)=0\]
-    </div>
-
-    
-    
-</div>
-
-<div class="page" id="page-5">
-        <div class="intro">
-        <p>Next, I want to show you a generalization of the fact that angles in a triangle add up to \(180^\circ\) using arcsin and arccos functions.</p>
-    </div>
-    <div class="exercise">
-            When \(x\) is positive, what is \(\arcsin x + \arccos x\)?
-        </div>
-        <div class="nav-gated">
-            <figure>
-                <img src="inverse_images/image2.png" alt="diagram" style="max-width: 40%;">
-            </figure>
-        </div>
-        <div class="answer">
-            <p><span class="math inline">\(\arcsin x + \arccos x = \theta + \varphi = \displaystyle{\frac{\pi}{2}}\)</span> when <span class="math inline">\(x\)</span> is positive.</p>
-        </div>
-
-</div>
-
-<div class="page" id="page-6">
-        <div class="intro">
-            <p>When \(x\) is positive, we can easily see this from the right-angled triangle. The triangle doesn't really help so much for negative values of \(x\), but we can use the identities from the start of this journey or we can look at graphs for this.</p>
-        </div>
-        <div class="exercise">
-            <p>On the same set of axes, draw the graphs <span class="math inline">\(y = \arcsin x\)</span> and <span class="math inline">\(y = \arccos x\)</span></p>
-        </div>
-        
-        <div class="nav-gated">
-            <figure>
-                <img src="inverse_images/image3.png" alt="Graphs of y = sin^-1 x and y = cos^-1 x" style="max-width: 32%;">
-            </figure>
-        </div>
-        <div class="exercise">
-            <p>Where do they cross?</p>
-        </div>
-        <div class="answer">
-            <p>They cross at <span class="math inline">\(\displaystyle{\left( \frac{\sqrt{2}}{2},\frac{\pi}{4}\right)}\)</span>.</p>
-            <p>The easiest way to see this is by looking at the symmetry of the diagram.</p>
-            <p>Alternatively, note that
-            \[\sin y = \cos y \Rightarrow \tan y = 1 \Rightarrow y = \frac{\pi}{4}\].</p>
-        </div>
-        
-    </div>
-<div class="page" id="page-7">
-        <div class="exercise">
-            <p>What is the average of the \(y\) coordinates of the pink and green points?</p>
-        </div>
-
-        
-            <figure>
-                <img src="inverse_images/image54.png" alt="Graphs of y = sin^-1 x and y = cos^-1 x" style="max-width: 44%;">
-            </figure>
-        
-        <div class="answer">
-            <p>Symmetry means that the average is \(\displaystyle{\frac{\pi}{4}}\).</p>
-        </div>
-        <div class="exercise">
-            <p>Now find \(\arccos x+\arcsin x\).</p>
-        </div>
-        <div class="answer">
-            <p>If their average is \(\displaystyle{\frac{\pi}{4}}\) then their total is \(\displaystyle{\frac{\pi}{2}}\), so that for any value of \(x\), 
-                \[\arccos x+\arcsin x=\frac{\pi}{2}\]
-        </div>
-    </div>
-<div class="page" id="page-8" data-reveal-steps>
-    <div class="exercise">
-        <p>Use the identities</p>
-        \[\arccos x+\arccos(-x)=\pi\]
-        \[\arcsin x+\arcsin(-x)=0\]
-        <p>to find \(\arcsin x+\arccos x\) when \(x<0\).</p>
-    </div>
-    <div class="answer">
-        \[x<0\Rightarrow\, -x>0\]
-        <div class="step">\[\Rightarrow\, \arcsin (-x)+\arccos (-x)=\frac{\pi}{2}\]</div>
-        <div class="step">\[\Rightarrow\, -\arcsin x+\pi-\arccos x=\frac{\pi}{2}\]</div>
-        <div class="step">\[\Rightarrow\, \arcsin x+\arccos x=\frac{\pi}{2}\]</div>
-    </div>
-</div>
-<div class="page" id="page-9">
-    <div class="intro">
         <p>Next, let's see what happens when we combine circular functions with their inverses.</p>
     </div>
     <div class="exercise">
@@ -273,7 +95,7 @@
     </div>
 </div>
 
-<div class="page" id="page-10">
+<div class="page" id="page-3">
         <div class="intro">
             <p>We've seen what happens with some values. Now let's generalize.</p>
         </div>
@@ -296,7 +118,7 @@
         
 </div>
 
-<div class="page" id="page-11">
+<div class="page" id="page-4">
         <div class="exercise">
             <p>Remembering that 
                 \[\begin{aligned}
@@ -325,7 +147,7 @@
         </div>
     </div>
 
-<div class="page" id="page-12">
+<div class="page" id="page-5">
         <div class="exercise">
             <p>Draw the graph \(y=\sin(\arccos x)\)</p>
         </div>
@@ -357,7 +179,7 @@
         
 </div>
 
-<div class="page" id="page-13">
+<div class="page" id="page-6">
     <div class="intro">
         Now we know what happens if we follow an inverse sin or inverse cos with cos or sin. How about following cos or sin with inverse sin or inverse cos? First, some specific values.
     </div>
@@ -379,7 +201,7 @@
             \end{aligned}\]
         </div>
 </div>
-<div class="page" id="page-14">
+<div class="page" id="page-7">
     <div class="exercise">
         <p>Find \(\arccos(\sin\theta)\) and \(\arcsin(\cos\varphi)\)in terms of \(\theta\) or \(\varphi\) when \(0\le\theta, \varphi\le\frac{\pi}{2}\)</p>
     </div>
@@ -400,7 +222,7 @@
     </div>
     </div>
 
-<div class="page" id="page-15">
+<div class="page" id="page-8">
     <div class="intro">
         <p>For other values of \(\theta\), we still have \(\arccos(\sin\theta)+\arcsin(\sin\theta)=\displaystyle{\frac{\pi}{2}}\).</p>
     </div>
@@ -421,10 +243,7 @@
     
 </div>
 
-<div class="page" id="page-16">
-</div>
-
-<div class="page" id="page-17" data-reveal-steps>
+<div class="page" id="page-9" data-reveal-steps>
     <div class="intro">
         Now we have seen how sin and cos interact with their inverses. What about when we add tan into the mix?
     </div>
@@ -448,7 +267,7 @@
         </div>
 
     </div>
-<div class="page" id="page-18">
+<div class="page" id="page-10">
         <div class="exercise">
             <p>Find \(\sin(\arctan x)\) and \(\cos(\arctan x)\).</p>
         </div>
@@ -464,7 +283,7 @@
             \end{aligned}\]
         </div>
     </div>
-<div class="page" id="page-19" data-reveal-steps>
+<div class="page" id="page-11" data-reveal-steps>
         <div class="exercise">
             <p>Using the fact that</p>
             \[\sin(A + B) = \sin A\cos B + \cos A\sin B\]
@@ -487,45 +306,13 @@
             </div>
         </div>
     </div>
-<div class="page" id="page-20" data-reveal-steps>
-        <div class="exercise">
-            <p>Find \(\cos\left(\arcsin a + \arcsin b\right)\) and hence \(\arccos a + \arccos b\).</p>
-        </div>
-        <div class="answer" id="arccos-sum-sin">
-            \[\begin{aligned}\cos(A+B)&=\cos(\arcsin a)\cos(\arcsin b)-ab\end{aligned}\]
-            <div class="step">\[\begin{aligned}\phantom{\cos(A+B)}&=\sqrt{1-a^2}\sqrt{1-b^2}-ab\end{aligned}\]</div>
-            <div class="step">\[\begin{aligned}\Rightarrow\, \arccos a+\arccos b&=\arccos\left(\sqrt{(1-a^2)(1-b^2)}-ab\right)\end{aligned}\]</div>
-        </div>
-
-    </div>
-<div class="page" id="page-21" data-reveal-steps>
-        <div class="exercise">
-            <p>Putting \(c=\cos A\) and \(d=\cos B\), find \(\cos (A+B)\) and hence find \(\arccos c + \arccos d\).</p>
-        </div>
-        <div class="answer" id="arccos-sum-cos">
-            \[\begin{aligned}\cos(A+B)&=cd-\sin(\arccos c)\sin(\arccos d)\end{aligned}\]
-            <div class="step">\[\begin{aligned}\phantom{\cos(A+B)}&=cd-\sqrt{1-c^2}\sqrt{1-d^2}\end{aligned}\]</div>
-            <div class="step">\[\begin{aligned}\Rightarrow\, \arccos c+\arccos d&=\arccos\left(cd-\sqrt{(1-c^2)(1-d^2)}\right)\end{aligned}\]</div>
-        </div>
-
-    </div>
-<div class="page" id="page-22" data-reveal-steps>
-        <div class="exercise">
-            <p>Putting \(u=\tan A\) and \(v=\tan B\), find \(\tan (A+B)\) and hence find \(\arctan u + \arctan v\).</p>
-        </div>
-        <div class="answer" id="arctan-sum">
-            \[\tan(A+B)=\frac{\tan A+\tan B}{1-\tan A\tan B}=\frac{u+v}{1-uv}\]
-            <div class="step">\[\Rightarrow\, \arctan u+\arctan v=\arctan\frac{u+v}{1-uv}\]</div>
-        </div>
-</div>
-    <!-- Page 29: Congratulations -->
-    <div class="page" id="page-23">
+    <!-- Page 12: Congratulations -->
+    <div class="page" id="page-12">
         <div class="welcome-page">
-            <h1>Well done on completing Part 2!</h1>
+            <h1>Well done on completing Composition!</h1>
             <div class="welcome-content">
-                <p>You have explored identities, compositions, and sum formulas for the inverse circular functions —
-                including the beautiful result that \(\arcsin x + \arccos x = \frac{\pi}{2}\).</p>
-                <p>Part 3 continues with derivatives and integrals of the inverse circular functions.</p>
+                <p>You have explored compositions of the circular functions with their inverses, and found a formula for \(\arcsin a + \arcsin b\).</p>
+                <p>Next, Inverse Compound Angles finds sum formulas for arccos and arctan.</p>
 
                 <p class="welcome-author">
                     <img src="inverse_images/darklogo_circle_small.png" alt="Mathematics InSight Logo" class="welcome-logo">
@@ -533,8 +320,8 @@
                     Mathematics InSight</span>
                 </p>
                 <div class="sheet-nav">
-                    <a href="inverse_definitions.html">← Inverse Definitions</a>
-                    <a href="inverse_differentials.html">Inverse Differentials →</a>
+                    <a href="inverse_transformations.html">← Inverse Transformations</a>
+                    <a href="inverse_compound.html">Inverse Compound Angles →</a>
                 </div>
             </div>
         </div>
@@ -546,7 +333,7 @@
         <button class="nav-btn" id="firstBtn" onclick="showPage(1)">&#x25C0;&#x25C0;</button>
         <button class="nav-btn" id="prevBtn" onclick="changePage(-1)">Previous</button>
         <span class="page-indicator">
-        Page <input type="number" id="pageInput" value="1" min="1" max="23" onchange="goToPage(this.value)"> of 23
+        Page <input type="number" id="pageInput" value="1" min="1" max="12" onchange="goToPage(this.value)"> of 12
         </span>
         <button class="nav-btn" id="nextBtn" onclick="changePage(1)">Next</button>
         <button class="nav-btn" id="lastBtn" onclick="showPage(totalPages)">&#x25B6;&#x25B6;</button>
