@@ -1,4 +1,5 @@
 // Page navigation script for Insight Mathematics worksheets
+// MASTER COPY lives in static/shared/ - edit it there, then run `npm run sync:worksheets`.
 // Handles page-by-page navigation, keyboard controls, and UI interactions
 
 let currentPage = 1;
@@ -155,7 +156,9 @@ function updateScrollIndicator() {
 document.addEventListener('DOMContentLoaded', function() {
     const backNav = document.querySelector('.back-nav');
     if (backNav && window.location.protocol === 'file:') {
-        backNav.href = 'https://mathsinsight.co.uk/resources/insight-journeys/circular-functions';
+        // Opened from Finder: point the site-relative back link at the live site
+        const backHref = backNav.getAttribute('href') || '';
+        if (backHref.startsWith('/')) backNav.href = 'https://mathsinsight.co.uk' + backHref;
     }
 
     // Set total pages based on actual page count
@@ -197,7 +200,7 @@ document.addEventListener('DOMContentLoaded', function() {
     navPrompt = document.createElement('div');
     navPrompt.className = 'nav-prompt';
     var promptLogo = document.createElement('img');
-    promptLogo.src = new URL('inverse_images/darklogo_circle_small.png', window.location.href).href;
+    promptLogo.src = new URL('darklogo_circle_small.png', window.location.href).href;
     promptLogo.className = 'nav-prompt__logo';
     promptLogo.alt = '';
     var promptArrow = document.createElement('span');

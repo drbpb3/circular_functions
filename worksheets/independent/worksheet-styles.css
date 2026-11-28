@@ -1,5 +1,6 @@
 /* Insight Mathematics Worksheet Styles */
-/* Shared styles for circular functions worksheets */
+/* Shared styles for all worksheets.
+   MASTER COPY lives in static/shared/ - edit it there, then run `npm run sync:worksheets`. */
 
 :root {
     --primary: #2c3e50;
