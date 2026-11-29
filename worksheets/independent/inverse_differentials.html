@@ -366,14 +366,36 @@
     <!-- Page 7 -->
     <div class="page" id="page-7">
         <div class="intro">
-            \begin{align*}
-            \frac{\arctan(x+h)-\arctan x}{h}&=\frac{1}{h}\arctan\frac{x+h-x}{1+x(x+h)}\\[15pt]
-            &=\frac{1}{h}\arctan\frac{h}{1+x(x+h)}\\[15pt]
-            &=\frac{\left(1+x(x+h)\right)}{h\left(1+x(x+h)\right)}\arctan\frac{h}{1+x(x+h)}\\[15pt]
-            &=\frac{1}{\left(1+x(x+h)\right)}\frac{\arctan\theta}{\theta}\text{ where }\theta=\frac{h}{1+x(x+h)}\\[15pt]
-            &\to \frac{1}{1+x^2}\lim_{\theta\to 0} \frac{\arctan\theta}{\theta}\\[15pt]
-            &=\frac{1}{1+x^2}
-            \end{align*}
+            <div class="aligned-eq-block">
+                <span class="aeq-lhs">\(\displaystyle\frac{\arctan(x+h)-\arctan x}{h}\)</span>
+                <span class="aeq-op">\(=\)</span>
+                <span class="aeq-rhs">\(\displaystyle\frac{1}{h}\arctan\frac{x+h-x}{1+x(x+h)}\)</span>
+                <div class="step">
+                    <span class="aeq-lhs"></span>
+                    <span class="aeq-op">\(=\)</span>
+                    <span class="aeq-rhs">\(\displaystyle\frac{1}{h}\arctan\frac{h}{1+x(x+h)}\)</span>
+                </div>
+                <div class="step">
+                    <span class="aeq-lhs"></span>
+                    <span class="aeq-op">\(=\)</span>
+                    <span class="aeq-rhs">\(\displaystyle\frac{\left(1+x(x+h)\right)}{h\left(1+x(x+h)\right)}\arctan\frac{h}{1+x(x+h)}\)</span>
+                </div>
+                <div class="step">
+                    <span class="aeq-lhs"></span>
+                    <span class="aeq-op">\(=\)</span>
+                    <span class="aeq-rhs">\(\displaystyle\frac{1}{\left(1+x(x+h)\right)}\frac{\arctan\theta}{\theta}\text{ where }\theta=\frac{h}{1+x(x+h)}\)</span>
+                </div>
+                <div class="step">
+                    <span class="aeq-lhs"></span>
+                    <span class="aeq-op">\(\to\)</span>
+                    <span class="aeq-rhs">\(\displaystyle\frac{1}{1+x^2}\lim_{\theta\to 0} \frac{\arctan\theta}{\theta}\)</span>
+                </div>
+                <div class="step">
+                    <span class="aeq-lhs"></span>
+                    <span class="aeq-op">\(=\)</span>
+                    <span class="aeq-rhs">\(\displaystyle\frac{1}{1+x^2}\)</span>
+                </div>
+            </div>
         </div>
     </div>
 

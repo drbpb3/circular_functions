@@ -180,7 +180,7 @@
     <div class="qa-scroll">
         <div class="intro">
             <p>
-                We know that \(\sec x=\displaystyle\frac{1}{\cos x}\).
+                We know that \(\sec \theta=\displaystyle\frac{1}{\cos \theta}\).
             </p>
             <p>
                 Now we'll look for a similar relationship between
@@ -189,33 +189,15 @@
         </div>
 
         <div class="exercise">
-            <p>Putting \(x=\operatorname{arcsec}A\), what are \(\sec x\) and \(\cos x\) in terms of \(A\)?</p>
-
+            <p>Putting \(\theta=\arccos x\), find \(\cos\theta\) and \(\sec\theta\) in terms of \(x\) and hence find a relationship between \(\operatorname{arcsec}\) and \(\operatorname{arccos}\).</p>
         </div>
         <div class="answer">
-            \[\sec x=A\qquad \cos x=\frac{1}{\sec x}=\frac{1}{A}
-            \]
+            \[\begin{align*}
+            &\sec\theta = \frac{1}{\cos\theta} = \frac{1}{x} \\
+            \implies &\theta=\operatorname{arcsec} x = \arccos\frac{1}{x} 
+            \end{align*}\]
         </div>
-        <div class="exercise">
-            <p>
-                Now make \(x\) the subject of  \(\cos x=\displaystyle\frac{1}{A}\).
-            </p>
-        </div>
-        <div class="answer">
-            <p>
-                \(x=\operatorname{arccos}\displaystyle\frac{1}{A}\).
-            </p>
-        </div>
-        <div class="exercise">
-            <p>
-                What do we now know about \(\operatorname{arcsec}A\) and \(\operatorname{arccos}\displaystyle\frac{1}{A}\)?
-            </p>
-        </div>
-        <div class="answer">
-
-                \[\operatorname{arcsec}A=\operatorname{arccos}\displaystyle\frac{1}{A}\]
-
-        </div>
+        
     </div>
 
 </div>
@@ -305,7 +287,7 @@
             <img src="inverse_images/image52.png" alt="Graphs of sec inverse x and cosec inverse x">
         </figure>
         <div class="answer">
-            <p>The average of \(\operatorname{arcsec} x\) and \(\operatorname{arccosec} x\) is \(\displaystyle{\frac{\pi}{4}}\)  So</p>
+            <p>The average of \(\operatorname{arcsec} x\) and \(\operatorname{arccosec} x\) is \(\displaystyle{\frac{\pi}{4}}\). So</p>
             \[\operatorname{arcsec} x + \operatorname{arccosec}  x=
             \frac{\pi}{2}
             \]
@@ -350,7 +332,7 @@
     <!-- Page 13 -->
     <div class="page" id="page-13" data-reveal-steps>
         <div class="exercise">
-            Find the differential of \(\operatorname{arccsc} x\).
+            Find the differential of \(\operatorname{arccosec} x\).
         </div>
         <figure style="max-width: 100%; margin: 30px auto;">
             <video autoplay  muted playsinline style="max-width: 100%;"><source src="more_differentials_images/arccscderiv.mp4" alt="animation of differential of arccsc"></video>
