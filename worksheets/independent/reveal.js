@@ -58,7 +58,10 @@
             next.classList.add('div-revealed');
             setTimeout(() => next.classList.remove('div-revealed'), 400);
             playVideosIn(next);
-            const scrollTarget = next.classList.contains('nav-gated') ? (next.firstElementChild || next) : next;
+            // display:contents blocks (nav-gated, steps inside an aligned-eq-block)
+            // have no box of their own, so scroll to their first child instead
+            const hasNoBox = getComputedStyle(next).display === 'contents';
+            const scrollTarget = hasNoBox ? (next.firstElementChild || next) : next;
             scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
         } else {
             _origChangePage(1);

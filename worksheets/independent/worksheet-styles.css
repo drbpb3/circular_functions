@@ -333,6 +333,11 @@ footer a {
     display: block;
 }
 
+/* Extension pages: add class="extension" to a page div to turn the whole
+   screen pink while that page is showing */
+body { transition: background-color 0.3s ease; }
+body:has(.page.extension.active) { background: #fdeaf1; }
+
 .navigation {
     position: fixed;
     bottom: 0;
