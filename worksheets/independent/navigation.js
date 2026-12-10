@@ -78,6 +78,8 @@ function showPage(pageNum) {
         // Reset any videos on this page to the beginning (or custom start time)
         const videos = page.querySelectorAll('video');
         videos.forEach(video => {
+            // A video carried over from the previous page by a worksheet script keeps playing as is
+            if (video.hasAttribute('data-carried')) { video.removeAttribute('data-carried'); return; }
             let source = video.querySelector('source');
             const dataSrc = video.getAttribute('data-src');
 
