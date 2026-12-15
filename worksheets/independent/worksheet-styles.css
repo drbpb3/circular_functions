@@ -876,3 +876,23 @@ mjx-container[display="true"] {
    (keep the length in step with SLOW_REVEAL_MS in the page script) */
 .div-revealed-slow { animation: divReveal 1s ease; }
 .aligned-eq-block .step.div-revealed-slow > * { animation: divReveal 1s ease; }
+
+/* ── logo on a video ──
+   Add class="video-logo" to the figure of a pinned video, or wrap any other video in
+   <span class="video-logo"> to put the logo in its bottom-left corner */
+.video-logo { position: relative; }
+span.video-logo { display: inline-block; max-width: 72%; line-height: 0; }
+span.video-logo > video { max-width: 100%; }
+.video-logo::after {
+    content: '';
+    position: absolute;
+    /* inside the video's white frame (pinned: figure padding 10px; plain: video border 4px + padding 10px) */
+    left: 18px;
+    bottom: 18px;
+    width: clamp(28px, 9%, 48px);
+    aspect-ratio: 1;
+    background: url('darklogo_circle_small.png') center / contain no-repeat;
+    pointer-events: none;
+    z-index: 2; /* above the video, including one cross-fading in */
+}
+span.video-logo::after { left: 22px; bottom: 22px; }
