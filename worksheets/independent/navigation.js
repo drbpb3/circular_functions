@@ -1,3 +1,7 @@
+// One cache-buster per visit: a re-rendered video is fetched fresh on the next visit,
+// but within a visit each video is downloaded once and then reused from the cache
+var VIDEO_CB = window.VIDEO_CB || (window.VIDEO_CB = Date.now());
+
 // Page navigation script for Insight Mathematics worksheets
 // MASTER COPY lives in static/shared/ - edit it there, then run `npm run sync:worksheets`.
 // Handles page-by-page navigation, keyboard controls, and UI interactions
@@ -93,7 +97,7 @@ function showPage(pageNum) {
 
             if (source) {
                 const rawSrc = dataSrc || (source.getAttribute('src') || '').replace(/[?#].*$/, '');
-                source.setAttribute('src', rawSrc + '?cb=' + Date.now());
+                source.setAttribute('src', rawSrc + '?cb=' + VIDEO_CB);
                 const isCustomStart = video.id === 'video-page9' || video.id === 'video-page10';
                 video.addEventListener('loadedmetadata', function() {
                     video.currentTime = isCustomStart ? 11 : 0;

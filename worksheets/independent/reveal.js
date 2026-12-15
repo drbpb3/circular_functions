@@ -281,7 +281,7 @@
     // ── video hand-over between pages ──
     const XFADE_DEFAULT = 0; // ms for a cross-fade between different videos (override with data-xfade)
     const CARRIED_ATTRS = ['id', 'data-pause-at', 'data-start', 'data-continue', 'data-xfade', 'controls', 'loop'];
-    const baseSrc = v => { const s = v.querySelector('source'); return ((s && s.getAttribute('src')) || v.getAttribute('src') || '').replace(/[?#].*$/, ''); };
+    const baseSrc = v => { const s = v.querySelector('source'); return ((s && s.getAttribute('src')) || v.getAttribute('src') || v.getAttribute('data-src') || '').replace(/[?#].*$/, ''); };
 
     function swapVideos(a, b) {
         const mark = document.createComment('');
@@ -384,10 +384,39 @@
     }
 
     function loadFresh(video) {
-        const source = video.querySelector('source');
-        const fresh = baseSrc(video) + '?cb=' + Date.now();
+        let source = video.querySelector('source');
+        if (!source && !video.hasAttribute('src') && video.hasAttribute('data-src')) {
+            source = document.createElement('source');
+            source.type = 'video/mp4';
+            video.appendChild(source);
+        }
+        const fresh = baseSrc(video) + '?cb=' + (window.VIDEO_CB || Date.now());
         if (source) source.setAttribute('src', fresh); else video.setAttribute('src', fresh);
         video.load();
+    }
+
+    // Start loading the next page's other videos in the background, so they are ready
+    // when the page is shown. Videos with data-src are not loaded at all until then,
+    // so a sheet with many videos doesn't download them all at once when it opens.
+    function warmNextPageVideos(pageNum) {
+        const from = document.getElementById('page-' + pageNum);
+        const to = document.getElementById('page-' + (pageNum + 1));
+        if (!to) return;
+        const fromV = from && from.querySelector('.sticky-video video');
+        to.querySelectorAll('video').forEach(function (v) {
+            if (v.dataset.preloaded === '1') return;
+            const base = baseSrc(v);
+            if (!base) return;
+            const s = v.querySelector('source');
+            if (!s && !v.hasAttribute('data-src')) return; // src-attribute videos rely on autoplay
+            const cur = (s && s.getAttribute('src')) || v.getAttribute('src') || '';
+            if (cur.indexOf('cb=') !== -1) return; // already loaded during this visit
+            // a continuing video takes over the playing one, so it needs no loading
+            if (v.hasAttribute('data-continue') && fromV && baseSrc(fromV) === base) return;
+            v.autoplay = false; // showPage plays it when its page appears
+            v.preload = 'auto';
+            loadFresh(v);
+        });
     }
 
     // While a page is showing, quietly load the next page's hand-over video (if it is a
@@ -419,6 +448,7 @@
             // audio playing, play its first on-reveal audio so it isn't silent
             if (wasRevealing && !currentAudio) playOnRevealAudio(page);
             preloadNextVideo(pageNum);
+            warmNextPageVideos(pageNum);
         }
         goingBackward = false;
     };
