@@ -864,6 +864,17 @@ mjx-container[display="true"] {
     background: transparent;
     box-shadow: none;
 }
+/* widescreen (16:9) videos: <div class="sticky-video wide">
+   the frame is the full content width, so it lines up with the boxes below;
+   the video inside keeps an exact 16:9 shape (the frame's height follows it) */
+.sticky-video.wide figure {
+    width: 100%;
+    aspect-ratio: auto;
+}
+.sticky-video.wide figure video {
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
 /* incoming video laid over the outgoing one during a cross-fade (fills the figure's content box) */
 .sticky-video figure video.xfade-overlay {
     position: absolute;

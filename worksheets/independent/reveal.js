@@ -157,7 +157,10 @@
         }
         setCrossfadeState(page, false);
         // .video-cue blocks are revealed by their video, not by the Next queue
-        const queued = animatable.filter(div => !div.classList.contains('video-cue'));
+        // (a cue block whose data-cue is still blank is revealed by Next instead)
+        const hasCueTime = div => div.classList.contains('video-cue') &&
+            (div.dataset.cue || '').trim() !== '' && !isNaN(Number(div.dataset.cue));
+        const queued = animatable.filter(div => !hasCueTime(div));
         const hasVideoCues = !!page.querySelector('video[data-pause-at]');
         if (queued.length > 0 && !hasVideoCues) {
             queued[0].classList.remove('div-hidden');

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Combinations</title>
+    <script>
+    window.MathJax = {
+        tex: {
+            inlineMath: [['\\(', '\\)']],
+            displayMath: [['\\[', '\\]']],
+        },
+        svg: {
+            fontCache: 'global',
+            scale: 1,
+            minScale: 0.5,
+            mtextInheritFont: false,
+            merrorInheritFont: false,
+            mathmlSpacing: false,
+            skipAttributes: {},
+            exFactor: 0.5,
+            displayAlign: 'center',
+            displayIndent: '0'
+        },
+        startup: {
+            pageReady: () => {
+                return MathJax.startup.defaultPageReady();
+            }
+        },
+        options: {
+            enableMenu: false,
+            renderActions: {
+                addMenu: []
+            }
+        }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    <link rel="stylesheet" href="worksheet-styles.css">
+    <style>
+        .keep-space.div-hidden { display: block !important; visibility: hidden; }
+        figure video { width: 100%; max-width: 100%; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+        .nav-prompt.nav-blocked { opacity: 0 !important; pointer-events: none !important; }
+
+
+        /* Nav prompt: move away from right edge */
+        .nav-prompt { right: 50px; }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+<a href="/resources/insight-journeys/circular-functions" class="back-nav">
+    <span class="back-btn">←</span>
+</a>
+
+<div class="container">
+
+    <!-- Page 1: Welcome -->
+    <div class="page" id="page-1">
+        <div class="welcome-page">
+            <h1>Graph combinations</h1>
+            <div class="welcome-content">
+                <p>Slide a graph, stretch it, and something surprising happens: an awkward sum of circular functions turns into a single, simple one.</p>
+
+                <p class="welcome-tip">Try each question before you look at the answer.</p>
+
+                <p class="welcome-nav">Arrow keys or swipe to turn the page. Hover at the bottom for the page buttons.</p>
+
+                <p class="welcome-author">
+                    <img src="inverse_images/darklogo_circle_small.png" alt="Mathematics InSight Logo" class="welcome-logo">
+                    <span>Dr Brian Brooks<br>
+                    Mathematics InSight</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: scene0 -->
+    <div class="page" id="page-2">
+        <div class="intro">
+            <p>Often, this topic is referred to as the \(R,\;\alpha\) method. It's usually treated purely algebraically, but there, we will see how to think of it graphically.</p>
+            <p>Ultimately, you will still apply the idea in an algebraic way. But once you have seen the graphical point of view, it will all make much more sense.</p>
+        </div>
+    
+    </div>
+
+    <!-- Page 3: scene1 -->
+    <div class="page" id="page-3">
+        <div class="sticky-video wide">
+            <figure class="video-logo">
+                <video   autoplay muted playsinline data-pause-at="34" data-src="combinations_images/combinations_0000_section_1.mp4"></video>
+            </figure>
+        </div>
+        <div class="intro video-cue" data-cue="2">
+            <p>You are a water molecule bobbing up and down on the surface of a pond, lifted and dropped by the ripple from a pebble. </p>
+        </div>
+        <div class="exercise video-cue" data-cue="25">
+            <p>When a second pebble creates a second ripple, what will happen to you?
+            </p>
+        </div>
+        <div class="answer video-cue" data-cue="28">
+            <p>
+                You will still move up and down the dotted vertical trajectory, but your exact movement will be more complicated.</p>
+        </div>
+        <div class="intro video-cue" data-cue="29">
+            <p>
+                That's what we will be investigating on this journey.</p>
+        </div>
+    </div>
+
+    <!-- Page 4: scene2 -->
+    <div class="page" id="page-4">
+        <div class="sticky-video wide">
+            <figure class="video-logo">
+                <video  autoplay muted playsinline data-continue data-start="0" data-pause-at="9,13,15" data-src="combinations_images/combinations_0001_section_2.mp4"></video>
+            </figure>
+        </div>
+        <div class="intro video-cue" data-cue="9">
+            <p>
+                If there were only the red wave, you would be in the red dot position. If there were only the blue wave, you would be in the blue dot position.</p>
+        </div>
+        <div class="exercise video-cue" data-cue="9">
+            <p>
+                Where will you be under the influence of both waves simultaneously?</p>
+        </div>
+        <div class="answer video-cue" data-cue="13">
+            <p>
+                You will be at the yellow dot, whose height is the sum of the heights of the blue and red dots.</p>
+        </div>
+        
+    </div>
+
+    <!-- Page 5: scene3 -->
+    <div class="page" id="page-5">
+        <div class="sticky-video wide">
+            <figure class="video-logo">
+                <video  autoplay muted playsinline data-continue data-pause-at="3,9,14,20,22" data-src="combinations_images/combinations_0002_section_3.mp4"></video>
+            </figure>
+        </div>
+        <div class="exercise video-cue" data-cue="3">
+            <p>
+                Where will the yellow dot be now?</p>
+        </div>
+        <div class="exercise video-cue" data-cue="9">
+            <p>
+                And now?</p>
+        </div>
+        <div class="exercise video-cue" data-cue="14">
+            <p>
+                And now?</p>
+        </div>
+        <div class="exercise video-cue" data-cue="20">
+            <p>
+                And now?</p>
+        </div>
+        <div class="exercise video-cue" data-cue="21">
+            <p>Can you visualize the trajectory of the yellow dot as the ripples continue?</p>
+        </div>
+    </div>
+
+    <!-- Page 6: scene4 -->
+    <div class="page" id="page-6">
+        <div class="sticky-video wide">
+            <figure class="video-logo">
+                <video  autoplay muted playsinline data-continue data-pause-at="" data-src="combinations_images/combinations_0003_section_4.mp4"></video>
+            </figure>
+        </div>
+        <div class="intro video-cue" data-cue="14">
+            <p>Next, we will see how to combine the equations of the red and blue waves to find the equation of the resulting yellow wave.</p>
+        </div>
+        
+        
+    </div>
+
+    <!-- Page 7: scene5 -->
+    <div class="page" id="page-7">
+        <div class="sticky-video wide">
+            <figure class="video-logo">
+                <video  autoplay muted playsinline data-pause-at="" data-src="combinations_images/combinations_0004_section_5.mp4"></video>
+            </figure>
+        </div>
+        <div class="exercise video-cue" data-cue="6">
+            <p>What are the equations of the red and blue waves?
+                </p>
+        </div>
+        <div class="answer video-cue" data-cue="">
+            <p></p>\[\color{#E73223}y=\sin x\]</p>
+        </div>
+        <div class="answer video-cue" data-cue="">
+            <p>\[\color{#2189A1}y=\cos x\]
+                </p>
+        </div>
+        
+        <div class="exercise video-cue" data-cue="">
+            <p>What is the equation of the yellow curve?</p>
+        </div>
+        <div class="answer video-cue" data-cue="">
+            <p>\[\color{#CC9200}\boldsymbol{y=\sin x+\cos x}\]</p>
+        </div>
+    </div>
+
+    <!-- Page 8: scene6a -->
+    <div class="page" id="page-8">
+        <div class="sticky-video wide">
+            <figure class="video-logo">
+                <video  autoplay muted playsinline data-pause-at="0.1,0.2,1,8,14, 16, 16.2, 19" data-src="combinations_images/combinations_0005_section_6.mp4"></video>
+            </figure>
+        </div>
+        <div class="exercise video-cue" data-cue="0">
+            <p>What is the value of \(x\) between \(0^\circ\) and \(90^\circ\) when the yellow curve takes its maximum value, and what is that maximum value?</p>
+        </div>
+        <div class="answer video-cue" data-cue="0.2">
+            <p>The first maximum point on the yellow curve corresponds to the point at which the red and blue curves intersect, which is at \(x=45^\circ\), and the maximum value is \[\sin 45^\circ+\cos 45^\circ=\frac{\sqrt 2}{2}+\frac{\sqrt 2}{2}=\sqrt 2\]</p>
+        </div>
+        <div class="exercise video-cue" data-cue="1">
+            <p>What translation and stretch will transform the blue graph \(y=\cos x\) to the yellow graph \(y=\sin x+\cos x\)?</p>
+        </div>
+        <div class="answer video-cue" data-cue="3">
+            <p>A translation right by \(45^\circ\) and a stretch parallel to the \(y\) axis scale factor \(\sqrt 2\).</p>
+        </div>
+        <div class="intro video-cue" data-cue="8.2">
+            <p>Let's look at those transformations again.</p>
+        </div>
+        <div class="exercise video-cue" data-cue="14">
+            <p>What is the equation of the graph that results from translating \(y=\cos x\) to the right by \(45^\circ\)?</p>
+        </div>
+        <div class="answer video-cue" data-cue="16">
+            <p>\(y=\cos\left(x-45^\circ\right)\).</p>
+        </div>
+        <div class="exercise video-cue" data-cue="16.2">
+            <p>What is the equation of the graph that results from stretching \(y=\cos \left(x-45^\circ\right)\) parallel to the \(y\) axis by \(\sqrt 2\)?</p>
+        </div>
+        <div class="answer video-cue" data-cue="19">
+            <p>\(y=\sqrt 2\cos\left(x-45^\circ\right)\).</p>
+        </div>
+    </div>
+
+    <!-- Page 9: scene6a (continued) -->
+    <div class="page" id="page-9">
+        <div class="sticky-video wide">
+            <figure class="video-logo">
+                <video  autoplay muted playsinline data-continue data-start="19" data-pause-at="19.1,19.2,19.3,19.4" data-src="combinations_images/combinations_0005_section_6.mp4"></video>
+            </figure>
+        </div>
+        <div class="exercise video-cue" data-cue="19.1">
+            <p>What do we now know about the curves \(y=\sqrt 2\cos\left(x-45^\circ\right)\) and \(y=\sin x+\cos x\)?</p>
+        </div>
+        <div class="answer video-cue" data-cue="19.2">
+            <p>They are the same! So \[\sin x+\cos x=\sqrt 2\cos\left(x-45^\circ\right)\]
+            </p>
+        </div>
+        <div class="exercise video-cue" data-cue="19.3">
+            <p>Use a compound angle formula to expand \[\sqrt 2\cos\left(x-45^\circ\right)\].</p>
+        </div>
+        <div class="answer video-cue" data-cue="19.4">
+            <p>\[\begin{align*}
+                \sqrt 2\cos\left(x-45^\circ\right)&=\sqrt{2}\left(\cos x\cos 45^\circ+\sin x\sin 45^\circ\right)\\[15pt]
+                &=\sqrt{2}\left(\frac{1}{\sqrt 2}\cos x+\frac{1}{\sqrt 2}\sin x\right)\\[15pt]
+                &=\cos x+\sin x
+                \end{align*}\]
+            </p>
+        </div>
+    </div>
+
+    <!-- Page 10: scene6a (continued) -->
+    <div class="page" id="page-10">
+        <div class="sticky-video wide">
+            <figure class="video-logo">
+                <video  autoplay muted playsinline data-continue data-start="19.5" data-pause-at="25, 33,33.1,33.2" data-src="combinations_images/combinations_0005_section_6.mp4"></video>
+            </figure>
+        </div>
+        <div class="intro video-cue" data-cue="21">
+            <p>Let's undo these translations and look for alternative pairs of transformations.</p>
+        </div>
+        <div class="answer video-cue" data-cue="25">
+            <p>What transformations take \(y=\cos x\) to \(y=\sqrt 2\cos\left(x-405^\circ\right)\)?</p>
+        </div>
+        <div class="answer video-cue" data-cue="26">
+            <p>A translation right by \(405^\circ\) and a stretch as before.</p>
+        </div>
+        <div class="exercise video-cue" data-cue="33">
+            <p>Expand \[\sqrt 2\cos\left(x-405^\circ\right)\]</p>
+        </div>
+        <div class="answer video-cue" data-cue="33.1">
+            <p>\[\begin{align*}
+                \sqrt 2\cos\left(x-405^\circ\right)&=\sqrt{2}\left(\cos x\cos 405^\circ+\sin x\sin 405^\circ\right)\\[15pt]
+                &=\sqrt{2}\left(\frac{1}{\sqrt 2}\cos x+\frac{1}{\sqrt 2}\sin x\right)\\[15pt]
+                &=\cos x+\sin x
+                \end{align*}\]
+        </div>
+        <div class="intro video-cue" data-cue="33.2">
+            <p>We'll undo the transformations again, and look for an alternative with a left translation.</p>
+        </div>
+        
+    </div>
+
+    <!-- Page 11: scene6b -->
+    <div class="page" id="page-11">
+        <div class="sticky-video wide">
+            <figure class="video-logo">
+                <video  autoplay muted playsinline 
+                data-continue
+                data-start="33.2" data-pause-at="40,49, 58, 62, 66" data-src="combinations_images/combinations_0005_section_6.mp4"></video>
+            </figure>
+        </div>
+        <div class="exercise video-cue" data-cue="40">
+            <p>What pair of transformations involving a left translation will take the blue graph to the yellow, and what is the equation of the translated graph? </p>
+        </div>
+        <div class="answer video-cue" data-cue="41">
+            <p>Translate left by \(315^\circ\) followed by the usual stretch to get \[y=\sqrt 2\cos \left(x+315^\circ\right)\] </p>
+        </div>
+        <div class="exercise video-cue" data-cue="58">
+            <p>What pair of transformations involving a right translation and a stretch with a negative scale factor will take the blue graph to the yellow, and what is the equation of the translated graph?</p>
+        </div>
+        <div class="answer video-cue" data-cue="60">
+            <p>Translate right by \(225^\circ\) followed by a stretch parallel to the \(y\) axis scale factor \(-\sqrt 2\) to get \[y=-\sqrt 2\cos \left(x-225^\circ\right)\].  </p>
+        </div>
+        <div class="exercise video-cue" data-cue="62">
+            <p>Expand the brackets in each of the last two transformed equations.</p>
+        </div>
+        <div class="answer video-cue" data-cue="62">
+            <p>They both simplify to \(y=\cos x+\sin x).</p>
+        </div>
+
+
+    </div>
+
+
+    <!-- Page 12: scene7 -->
+    <div class="page" id="page-12">
+        <div class="sticky-video wide">
+            <figure class="video-logo">
+                <video  autoplay muted playsinline data-continue data-pause-at="3.6, 8, 23, 39, 55.6" data-src="combinations_images/combinations_0006_section_7.mp4"></video>
+            </figure>
+        </div>
+        <div class="exercise video-cue" data-cue="3.6">
+            <p>Now watch four different pairs of transformations of the graph \(y=\sin x\) to the graph \(y=\cos x+\sin x\). In each case, write down the equations of the transformed graphs, then expand and simplify each one.</p>
+        </div>
+        <div class="answer video-cue" data-cue="8">
+            <p>\[y=\sqrt 2\sin\left(x+45^\circ\right)\]</p>
+        </div>
+        <div class="answer video-cue" data-cue="23">
+            <p>\[y=\sqrt 2\sin\left(x-315^\circ\right)\]</p>
+        </div>
+        <div class="answer video-cue" data-cue="39">
+            <p>\[y=\sqrt 2\sin\left(x+405^\circ\right)\]</p>
+        </div>
+        <div class="answer video-cue" data-cue="55.6">
+            <p>\[y=-\sqrt 2\sin\left(x-225^\circ\right)\]</p>
+        </div>
+    </div>
+
+    <!-- Page 13: scene8 -->
+    <div class="page" id="page-13">
+        
+        <div class="sticky-video wide">
+            <figure class="video-logo">
+                <video autoplay muted playsinline data-pause-at="" data-src="combinations_images/combinations_0007_section_8.mp4"></video>
+            </figure>
+        </div>
+        
+    </div>
+
+    <!-- Page 14: End -->
+    <div class="page" id="page-14">
+        <div class="welcome-page">
+            <h1>Well done!</h1>
+            <div class="welcome-content">
+                <p>Add a sine and a cosine and you get a single wave, shifted and stretched. What looked like awkward algebra is really just a transformation.</p>
+
+                <p class="welcome-author">
+                    <img src="inverse_images/darklogo_circle_small.png" alt="Mathematics InSight Logo" class="welcome-logo">
+                    <span>Dr Brian Brooks<br>
+                    Mathematics InSight</span>
+                </p>
+                <div class="sheet-nav">
+                    <a href="compound.html">← Compound Angles</a>
+                    <a href="/resources/videos/differentiation-of-sine">Differentials →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="navigation">
+    <button class="nav-btn" id="firstBtn" onclick="showPage(1)">&#x25C0;&#x25C0;</button>
+    <button class="nav-btn" id="prevBtn" onclick="changePage(-1)">Previous</button>
+    <span class="page-indicator">
+        Page <input type="number" id="pageInput" value="1" min="1" max="20" onchange="goToPage(this.value)"> of 20
+    </span>
+    <button class="nav-btn" id="nextBtn" onclick="changePage(1)">Next</button>
+    <button class="nav-btn" id="lastBtn" onclick="showPage(totalPages)">&#x25B6;&#x25B6;</button>
+</div>
+
+<script src="navigation.js"></script>
+<script>
+// navigation.js sets the nav-prompt logo to an absolute path (/darklogo_circle.png).
+// Override with a relative path so it works regardless of how the file is served.
+document.addEventListener('DOMContentLoaded', function () {
+    var logo = document.querySelector('.nav-prompt__logo');
+    if (logo) logo.src = 'inverse_images/darklogo_circle_small.png';
+});
+</script>
+<script src="reveal.js"></script>
+
+</body>
+</html>
