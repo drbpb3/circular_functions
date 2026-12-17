@@ -45,6 +45,9 @@
 
         /* Nav prompt: move away from right edge */
         .nav-prompt { right: 50px; }
+
+        /* Extra space before a step that starts a new group of working */
+        .aligned-eq-block .step.step-gap:not(.step-hidden) > * { margin-top: 3em; }
     </style>
 </head>
 <body oncontextmenu="return false;">
@@ -236,7 +239,7 @@
     </div>
 
     <!-- Page 9: scene6a (continued) -->
-    <div class="page" id="page-9">
+    <div class="page" id="page-9" data-reveal-steps>
         <div class="sticky-video wide">
             <figure class="video-logo">
                 <video  autoplay muted playsinline data-continue data-start="19" data-pause-at="19.1,19.2,19.3,19.4" data-src="combinations_images/combinations_0005_section_6.mp4"></video>
@@ -253,17 +256,26 @@
             <p>Use a compound angle formula to expand \[\sqrt 2\cos\left(x-45^\circ\right)\].</p>
         </div>
         <div class="answer video-cue" data-cue="19.4">
-            <p>\[\begin{align*}
-                \sqrt 2\cos\left(x-45^\circ\right)&=\sqrt{2}\left(\cos x\cos 45^\circ+\sin x\sin 45^\circ\right)\\[15pt]
-                &=\sqrt{2}\left(\frac{1}{\sqrt 2}\cos x+\frac{1}{\sqrt 2}\sin x\right)\\[15pt]
-                &=\cos x+\sin x
-                \end{align*}\]
-            </p>
+            <div class="aligned-eq-block">
+                <span class="aeq-lhs">\(\sqrt 2\cos\left(x-45^\circ\right)\)</span>
+                <span class="aeq-op">\(=\)</span>
+                <span class="aeq-rhs">\(\sqrt{2}\left(\cos x\cos 45^\circ+\sin x\sin 45^\circ\right)\)</span>
+                <div class="step">
+                    <span class="aeq-lhs">\(\)</span>
+                    <span class="aeq-op">\(=\)</span>
+                    <span class="aeq-rhs">\(\sqrt{2}\left(\frac{1}{\sqrt 2}\cos x+\frac{1}{\sqrt 2}\sin x\right)\)</span>
+                </div>
+                <div class="step">
+                    <span class="aeq-lhs">\(\)</span>
+                    <span class="aeq-op">\(=\)</span>
+                    <span class="aeq-rhs">\(\cos x+\sin x\)</span>
+                </div>
+            </div>
         </div>
     </div>
 
     <!-- Page 10: scene6a (continued) -->
-    <div class="page" id="page-10">
+    <div class="page" id="page-10" data-reveal-steps>
         <div class="sticky-video wide">
             <figure class="video-logo">
                 <video  autoplay muted playsinline data-continue data-start="19.5" data-pause-at="25, 33,33.1,33.2" data-src="combinations_images/combinations_0005_section_6.mp4"></video>
@@ -282,12 +294,21 @@
             <p>Expand \[\sqrt 2\cos\left(x-405^\circ\right)\]</p>
         </div>
         <div class="answer video-cue" data-cue="33.1">
-            <p>\[\begin{align*}
-                \sqrt 2\cos\left(x-405^\circ\right)&=\sqrt{2}\left(\cos x\cos 405^\circ+\sin x\sin 405^\circ\right)\\[15pt]
-                &=\sqrt{2}\left(\frac{1}{\sqrt 2}\cos x+\frac{1}{\sqrt 2}\sin x\right)\\[15pt]
-                &=\cos x+\sin x
-                \end{align*}\]
-        </div>
+            <div class="aligned-eq-block">
+                <span class="aeq-lhs">\(\sqrt 2\cos\left(x-405^\circ\right)\)</span>
+                <span class="aeq-op">\(=\)</span>
+                <span class="aeq-rhs">\(\sqrt{2}\left(\cos x\cos 405^\circ+\sin x\sin 405^\circ\right)\)</span>
+                <div class="step">
+                    <span class="aeq-lhs">\(\)</span>
+                    <span class="aeq-op">\(=\)</span>
+                    <span class="aeq-rhs">\(\sqrt{2}\left(\frac{1}{\sqrt 2}\cos x+\frac{1}{\sqrt 2}\sin x\right)\)</span>
+                </div>
+                <div class="step">
+                    <span class="aeq-lhs">\(\)</span>
+                    <span class="aeq-op">\(=\)</span>
+                    <span class="aeq-rhs">\(\cos x+\sin x\)</span>
+                </div>
+            </div></div>
         <div class="intro video-cue" data-cue="33.2">
             <p>We'll undo the transformations again, and look for an alternative with a left translation.</p>
         </div>
@@ -355,14 +376,114 @@
         
         <div class="sticky-video wide">
             <figure class="video-logo">
-                <video autoplay muted playsinline data-pause-at="" data-src="combinations_images/combinations_0007_section_8.mp4"></video>
+                <video controls autoplay muted playsinline data-pause-at="7,8,10,15, 16,21,21.4" data-src="combinations_images/combinations_0007_section_8.mp4"></video>
             </figure>
+        </div>
+        <div class="intro video-cue" data-cue="7">
+            <p>Here are two new "ripples", this time with different amplitudes. Their equations are \[y=3\cos x\qquad y=-\sqrt 3\sin x\]</p>
+            <p>Remember that their combined effect on, for example, a water molecule is the sum of their individual effects.</p>
+        </div>
+        <div class="exercise video-cue" data-cue="8">
+            <p>Can you visualize the curve \(y=3\cos x-\sqrt 3\sin x\) obtained by adding the \(y\) coordinates of the two curves?</p>
+        </div>
+        <div class="intro video-cue" data-cue="10">
+            <p>The yellow combination curve looks like another sine or cosine wave. We'll see if we can figure out some tranformations that take the graph \(y=\cos x\) to the graph \(y=3\cos x-\sqrt 3\sin x\).</p>
+        </div>
+        <div class="exercise video-cue" data-cue="15">
+            <p>Can you visualize a pair of tranformations that will be needed?</p>
+        </div>
+        <div class="answer video-cue" data-cue="15.4">
+            <p>A left translation and a \(y\) stretch will do the trick, but we don't know how far to translate or the scale factor for the stretch.</p>
+        </div>
+         
+        <div class="exercise video-cue" data-cue="21">
+            <p>If the translation is left by \(\alpha\) and the stretch scale is \(R\), what is the equation of the transformed curve?</p>
+        </div>
+        <div class="answer video-cue" data-cue="21.4">
+            <p>\[y=R\cos(x+\alpha\)\]</p>
+        </div>
+    </div>
+
+    <!-- Page 14: scene8a -->
+    <div class="page" id="page-14" data-reveal-steps>
+        
+        <div class="sticky-video wide">
+            <figure class="video-logo">
+                <video controls autoplay muted 
+                data-continue data-start="21.4" data-pause-at="21.5, 21.6, 21.7, 21.8, 21.9, 22" data-src="combinations_images/combinations_0007_section_8.mp4"></video>
+            </figure>
+        </div>
+        <div class="exercise video-cue" data-cue="21.5">
+            <p>Expand the brackets in \(R\cos(x+\alpha)\).</p>
+        </div>
+        <div class="answer video-cue" data-cue="21.6">
+            <p>\[R\cos(x+\alpha)=R\cos x\cos\alpha-R\sin x\sin\alpha\]</p>
+        </div>
+        <div class="exercise video-cue" data-cue="21.7">
+            <p>By substituting values \(0\) and \(90^\circ\) for \(x\) in the equation \[R\cos(x+\alpha)=R\cos x\cos\alpha-R\sin x\sin\alpha\] find \(R\cos\alpha\) and \(R\sin\alpha\).</p>
+        </div>
+        <div class="answer video-cue" data-cue="21.8">
+            <p>\[R\cos\alpha=3\qquad R\sin\alpha=\sqrt 3\]</p>
+        </div>
+        <div class="exercise video-cue" data-cue="21.9">
+            <p>Use these two equations to find \(\tan\alpha\) and \(R^2\), and then use these values to find \(\alpha\) and \(R\).</p>
+        </div>
+        <div class="answer video-cue" data-cue="22">
+            <div class="aligned-eq-block">
+                <span class="aeq-lhs">\(\displaystyle \tan\alpha\)</span>
+                <span class="aeq-op">\(=\)</span>
+                <span class="aeq-rhs">\(\displaystyle \frac{R\sin\alpha}{R\cos\alpha}\)</span>
+                <div class="step">
+                    <span class="aeq-lhs">\(\)</span>
+                    <span class="aeq-op">\(=\)</span>
+                    <span class="aeq-rhs">\(\displaystyle \frac{\sqrt 3}{3}\)</span>
+                </div>
+                <div class="step">
+                    <span class="aeq-lhs">\(\displaystyle \implies\alpha\)</span>
+                    <span class="aeq-op">\(=\)</span>
+                    <span class="aeq-rhs">\(\displaystyle 30^\circ\)</span>
+                </div>
+                <div class="step step-gap">
+                    <span class="aeq-lhs">\(\displaystyle R^2\)</span>
+                    <span class="aeq-op">\(=\)</span>
+                    <span class="aeq-rhs">\(\displaystyle R^2\left(\cos^2\alpha+\sin^2\alpha\right)\)</span>
+                </div>
+                <div class="step">
+                    <span class="aeq-lhs">\(\)</span>
+                    <span class="aeq-op">\(=\)</span>
+                    <span class="aeq-rhs">\(\displaystyle (R\cos\alpha)^2+(R\sin\alpha)^2\)</span>
+                </div>
+                <div class="step">
+                    <span class="aeq-lhs">\(\)</span>
+                    <span class="aeq-op">\(=\)</span>
+                    <span class="aeq-rhs">\(\displaystyle 9+3=12\)</span>
+                </div>
+                <div class="step">
+                    <span class="aeq-lhs">\(\displaystyle \implies R\)</span>
+                    <span class="aeq-op">\(=\)</span>
+                    <span class="aeq-rhs">\(\displaystyle \sqrt{12}=2\sqrt{3}\)</span>
+                </div>
+            </div>
         </div>
         
     </div>
+    <!-- Page 15: scene8a -->
+    <div class="page" id="page-15" data-reveal-steps>
+        
+        <div class="sticky-video wide">
+            <figure class="video-logo">
+                <video controls autoplay muted 
+                data-continue data-start="22" data-pause-at="" data-src="combinations_images/combinations_0007_section_8.mp4"></video>
+            </figure>
+        </div>
+        <div class="intro video-cue" data-cue="23">
+            <p>Just for fun, here are some alternative pairs of transformations that will also work, including some with negative \(R\) and some starting with \(\sin x\).</p>
+            <p>Enjoy figuring out the corresponding transformed equations.</p>
+        </div>
+        
 
-    <!-- Page 14: End -->
-    <div class="page" id="page-14">
+    <!-- Page 16: End -->
+    <div class="page" id="page-16">
         <div class="welcome-page">
             <h1>Well done!</h1>
             <div class="welcome-content">

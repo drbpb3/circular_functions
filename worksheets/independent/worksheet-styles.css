@@ -747,6 +747,7 @@ mjx-container[display="true"] {
     row-gap: 0;
     margin: 1em auto;
     align-items: center;
+    justify-content: center;
     overflow-x: auto;
 }
 .aligned-eq-block .step { display: contents; }
