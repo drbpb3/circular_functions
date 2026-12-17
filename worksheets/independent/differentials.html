@@ -72,24 +72,6 @@
             opacity: 0.7;
             pointer-events: none;
         }
-        /* At each reflection point: the video pauses and a logo appears; click it to go on */
-        .mux-frame .mux-resume {
-            position: absolute;
-            inset: 0;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            background: rgba(0,0,0,0.25);
-        }
-        .mux-frame.reflecting .mux-resume { display: flex; }
-        .mux-frame .mux-resume img {
-            width: 64px;
-            height: 64px;
-            border-radius: 50%;
-            cursor: pointer;
-            transition: transform 0.2s ease;
-        }
-        .mux-frame .mux-resume img:hover { transform: scale(1.1); }
     </style>
 </head>
 <body oncontextmenu="return false;">
@@ -107,7 +89,7 @@
             <div class="welcome-content">
                 <p>Why is the gradient of \(y=\sin x\) given by \(\cos x\)? This video builds the answer up from pictures, one step at a time.</p>
 
-                <p class="welcome-tip">The video stops at each reflection point. Think about what you've just seen, then click the logo to carry on.</p>
+                <p class="welcome-tip">The video stops at each reflection point. Think about what you've just seen, then press Next to carry on.</p>
 
                 <p class="welcome-nav">Arrow keys or swipe to turn the page. Hover at the bottom for the page buttons.</p>
 
@@ -123,7 +105,7 @@
     <!-- Page 2: the video (streamed from Mux) -->
     <div class="page" id="page-2" data-no-reveal>
         <div class="mux-frame" id="mux-frame">
-            <!-- data-pause-at: reflection points (s); the video stops at each and waits for a click on the logo -->
+            <!-- data-pause-at: reflection points (s); the video stops at each and Next carries it on -->
             <mux-player
                 id="mux-video"
                 playback-id="D68DEYvo6pMe4tOfgBuBJ4CB301ExhymGkgtbpInDk400"
@@ -133,9 +115,6 @@
                 disable-picture-in-picture
             ></mux-player>
             <img class="mux-logo" src="inverse_images/darklogo_circle_small.png" alt="">
-            <div class="mux-resume">
-                <img src="inverse_images/darklogo_circle_small.png" alt="Click to continue" id="mux-resume-btn">
-            </div>
         </div>
     </div>
 
@@ -182,19 +161,32 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 <script src="reveal.js"></script>
 <script>
-// Reflection points for the Mux video, and pausing it whenever page 2 isn't showing.
-// (navigation.js and reveal.js only look after plain <video> tags, so the Mux player
-// is handled here.)
+// The Mux video on page 2, driven by the usual Next controls (nav prompt, arrow keys, side
+// arrow): Next starts the video, and carries it on after each reflection point. While it
+// is playing, the nav prompt is hidden and Next does nothing. Once the video has finished,
+// Next moves on to the last page. (navigation.js and reveal.js only look after plain
+// <video> tags, so the Mux player is handled here.)
 (function () {
     'use strict';
-    const frame = document.getElementById('mux-frame');
     const player = document.getElementById('mux-video');
-    const resumeBtn = document.getElementById('mux-resume-btn');
     const page = document.getElementById('page-2');
     const points = (player.dataset.pauseAt || '').split(/[\s,]+/).filter(Boolean).map(Number)
         .filter(n => !isNaN(n)).sort((a, b) => a - b);
     let done = [];      // reflection points already stopped at
     let lastTime = 0;
+
+    const onVideoPage = () => page.classList.contains('active');
+    const playing = () => !player.paused && !player.ended;
+
+    // Hide the nav prompt (and grey out the touch-screen forward arrow) while it plays
+    function syncNav() {
+        const blocked = onVideoPage() && playing();
+        const prompt = document.querySelector('.nav-prompt');
+        if (prompt) prompt.classList.toggle('nav-blocked', blocked);
+        const sideNext = document.querySelector('.side-nav-next');
+        if (sideNext && onVideoPage()) sideNext.disabled = blocked;
+    }
+    ['play', 'playing', 'pause', 'ended'].forEach(type => player.addEventListener(type, syncNav));
 
     player.addEventListener('timeupdate', function () {
         const t = player.currentTime;
@@ -205,23 +197,45 @@ document.addEventListener('DOMContentLoaded', function () {
             if (t >= p && t < p + 1 && !done.includes(p)) {
                 done.push(p);
                 player.pause();
-                frame.classList.add('reflecting');
                 break;
             }
         }
     });
-    // Carrying on with the player's own play button also clears the logo
-    player.addEventListener('play', function () { frame.classList.remove('reflecting'); });
-    resumeBtn.addEventListener('click', function () {
-        frame.classList.remove('reflecting');
-        player.play().catch(() => {});
-    });
+
+    function resume() {
+        player.play().catch(function () {
+            // Sound not allowed yet: start muted rather than not at all
+            player.muted = true;
+            player.play().catch(() => {});
+        });
+    }
+
+    // Next on the video page: start / carry on if paused, nothing while playing,
+    // the next page once it has finished
+    const _changePage = window.changePage;
+    window.changePage = function (delta) {
+        if (delta > 0 && onVideoPage() && !player.ended) {
+            if (player.paused) resume();
+            return;
+        }
+        _changePage.apply(this, arguments);
+    };
+    // The touch-screen forward arrow normally skips straight to the next page, so catch its
+    // clicks first and route them the same way while the video still has some way to go
+    document.addEventListener('click', function (e) {
+        if (!e.target.closest || !e.target.closest('.side-nav-next')) return;
+        if (onVideoPage() && !player.ended) {
+            e.stopImmediatePropagation();
+            if (player.paused) resume();
+        }
+    }, true);
 
     // Pause when the student turns away from page 2
     const _showPage = window.showPage;
     window.showPage = function (n) {
         _showPage.apply(this, arguments);
-        if (!page.classList.contains('active')) player.pause();
+        if (!onVideoPage()) player.pause();
+        syncNav();
     };
 }());
 </script>
