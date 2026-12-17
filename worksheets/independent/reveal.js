@@ -26,6 +26,8 @@
 //                              (or jumps to the next pause if it is still playing)
 //     .video-cue data-cue="11" on a block: revealed when the video reaches that time
 //     data-start="47"          on the video: start (and loop back) there instead of 0
+//     data-fast-until="30"     on the video: play at double speed until 30 s, then normal speed
+//                              (data-fast-rate="3" for a different speed)
 //     data-continue            on the next page's video: carry on without a blink. Same file:
 //                              the playing video moves to the next page. Different file:
 //                              it cross-fades (data-xfade="800" ms on that video, default 0).
@@ -206,6 +208,26 @@
         }
     }
 
+    // ── fast-forward: data-fast-until ──
+    // Read live from the element on every time update, so it also follows a carried video
+    // onto the next page. Only videos it has sped up are put back to normal speed, so a
+    // speed chosen with the video's own controls is otherwise left alone.
+    function applyFastForward(e) {
+        const v = e.target;
+        if (!(v instanceof HTMLVideoElement)) return;
+        const until = Number(v.dataset.fastUntil);
+        const fast = !!until && v.currentTime < until;
+        if (fast) {
+            const rate = Number(v.dataset.fastRate) || 2;
+            if (v.playbackRate !== rate) v.playbackRate = rate;
+            v.dataset.fastOn = '1';
+        } else if (v.dataset.fastOn) {
+            v.playbackRate = 1;
+            delete v.dataset.fastOn;
+        }
+    }
+    ['timeupdate', 'play', 'seeked'].forEach(type => document.addEventListener(type, applyFastForward, true));
+
     // ── video pause points and cues ──
     let videoCue = null;
 
@@ -283,7 +305,7 @@
 
     // ── video hand-over between pages ──
     const XFADE_DEFAULT = 0; // ms for a cross-fade between different videos (override with data-xfade)
-    const CARRIED_ATTRS = ['id', 'data-pause-at', 'data-start', 'data-continue', 'data-xfade', 'controls', 'loop'];
+    const CARRIED_ATTRS = ['id', 'data-pause-at', 'data-start', 'data-fast-until', 'data-fast-rate', 'data-continue', 'data-xfade', 'controls', 'loop'];
     const baseSrc = v => { const s = v.querySelector('source'); return ((s && s.getAttribute('src')) || v.getAttribute('src') || v.getAttribute('data-src') || '').replace(/[?#].*$/, ''); };
 
     function swapVideos(a, b) {
