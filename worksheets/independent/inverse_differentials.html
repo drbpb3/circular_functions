@@ -81,8 +81,8 @@
             padding-bottom: 0;
         }
         #page-2.active > figure,
-        #page-3.active > .exercise, #page-3.active > figure,
-        #page-4.active > .exercise, #page-4.active > figure,
+        #page-3.active > figure,
+        #page-4.active > figure,
         #page-8.active > .nav-gated, #page-8.active > .nav-gated > figure { flex-shrink: 0; }
         #page-2 .qa-scroll, #page-3 .qa-scroll, #page-4 .qa-scroll, #page-8 .qa-scroll {
             flex: 1;
@@ -177,13 +177,13 @@
 
     <!-- Page 3 -->
     <div class="page" id="page-3" data-nav-gate-video="p3-video">
-        <div class="exercise">
-            Find the differential of \(\arccos x\).
-        </div>
         <figure style="max-width: 100%; margin: 30px auto;">
             <video id="p3-video" autoplay loop muted playsinline data-stop="23" style="max-width: 100%;"><source src="more_differentials_images/arccosderiv.mp4" alt="animation of differential of arccos"></video>
         </figure>
         <div class="qa-scroll">
+            <div class="exercise">
+                Find the differential of \(\arccos x\).
+            </div>
             <div class="answer">
                 \[\begin{aligned}y&=\arccos x\implies x=\cos y\end{aligned}\]
                 <div class="step">\[\begin{aligned}\implies \frac{\mathrm{d}x}{\mathrm{d}y}&=-\sin y\end{aligned}\]</div>
@@ -197,13 +197,13 @@
 
     <!-- Page 4 -->
     <div class="page" id="page-4" data-nav-gate-video="p4-video">
-        <div class="exercise">
-            Find the differential of \(\arctan x\).
-        </div>
         <figure style="max-width: 100%; margin: 30px auto;">
             <video id="p4-video" autoplay muted playsinline data-stop="23" style="max-width: 100%;"><source src="more_differentials_images/arctanderiv.mp4" alt="animation of differential of arctan"></video>
         </figure>
         <div class="qa-scroll">
+            <div class="exercise">
+                Find the differential of \(\arctan x\).
+            </div>
             <div class="answer">
                 \[\begin{aligned}y&=\arctan x\implies x=\tan y\end{aligned}\]
                 <div class="step">\[\begin{aligned}\implies \frac{\mathrm{d}x}{\mathrm{d}y}&=\sec^2 y\end{aligned}\]</div>

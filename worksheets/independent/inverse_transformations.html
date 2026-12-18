@@ -37,6 +37,24 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
     <link rel="stylesheet" href="worksheet-styles.css">
+    <style>
+        /* Pages 5-7: the picture sits above the exercise; it scrolls up with the page
+           until it reaches the top of the screen, then stays there while the boxes
+           below scroll beneath it */
+        .sticky-image {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: #fafafa;   /* the page background, so boxes are hidden as they pass under */
+            padding: 10px 0;
+        }
+        .sticky-image figure { margin: 0 auto; }
+        .sticky-image img { max-height: 45vh; width: auto; }
+        /* no drop shadow on boxes that pass under the picture: it would peek out below it */
+        .page:has(.sticky-image) .intro,
+        .page:has(.sticky-image) .exercise,
+        .page:has(.sticky-image) .answer { box-shadow: none; }
+    </style>
 </head>
 <body oncontextmenu="return false;">
 
@@ -101,11 +119,11 @@
 </div>
 <div class="page" id="page-3">
     <div class="exercise">
-        <p>Draw the graph \(y=\arcsin x\) and reflect it in the \(x\)-axis.</p>
+        <p>Draw the graph \(y=\arcsin x\) and reflect it in the \(y\)-axis.</p>
     </div>
     <div class="nav-gated">
         <figure>
-            <video src="inverse_images/video9.mp4"  muted playsinline preload="auto" style="max-width: 60%;"></video>
+            <video src="inverse_images/video12.mp4"  muted playsinline preload="auto" style="max-width: 60%;"></video>
         </figure>
     </div>
     <div class="exercise">
@@ -169,13 +187,15 @@
         <div class="intro">
         <p>Next, I want to show you a generalization of the fact that angles in a triangle add up to \(180^\circ\) using arcsin and arccos functions.</p>
     </div>
+        <div class="nav-gated">
+            <div class="sticky-image">
+                <figure>
+                    <img src="inverse_images/image2.png" alt="diagram" style="max-width: 40%;">
+                </figure>
+            </div>
+        </div>
     <div class="exercise">
             When \(x\) is positive, what is \(\arcsin x + \arccos x\)?
-        </div>
-        <div class="nav-gated">
-            <figure>
-                <img src="inverse_images/image2.png" alt="diagram" style="max-width: 40%;">
-            </figure>
         </div>
         <div class="answer">
             <p><span class="math inline">\(\arcsin x + \arccos x = \theta + \varphi = \displaystyle{\frac{\pi}{2}}\)</span> when <span class="math inline">\(x\)</span> is positive.</p>
@@ -187,18 +207,19 @@
         <div class="intro">
             <p>When \(x\) is positive, we can easily see this from the right-angled triangle. The triangle doesn't really help so much for negative values of \(x\), but we can use the identities from the start of this journey or we can look at graphs for this.</p>
         </div>
-        <div class="exercise">
-            <p>On the same set of axes, draw the graphs <span class="math inline">\(y = \arcsin x\)</span> and <span class="math inline">\(y = \arccos x\)</span></p>
-        </div>
-        
         <div class="nav-gated">
-            <figure>
-                <img src="inverse_images/image3.png" alt="Graphs of y = sin^-1 x and y = cos^-1 x" style="max-width: 32%;">
-            </figure>
+            <div class="sticky-image">
+                <figure>
+                    <img src="inverse_images/image3.png" alt="Graphs of y = sin^-1 x and y = cos^-1 x" style="max-width: 32%;">
+                </figure>
+            </div>
         </div>
         <div class="exercise">
+            <p>Here are the graphs <span class="math inline">\(y = \arcsin x\)</span> and <span class="math inline">\(y = \arccos x\)</span></p>
             <p>Where do they cross?</p>
         </div>
+        
+        
         <div class="answer">
             <p>They cross at <span class="math inline">\(\displaystyle{\left( \frac{\sqrt{2}}{2},\frac{\pi}{4}\right)}\)</span>.</p>
             <p>The easiest way to see this is by looking at the symmetry of the diagram.</p>
@@ -208,14 +229,16 @@
         
     </div>
 <div class="page" id="page-7">
+        <div class="sticky-image">
+            <figure>
+                <img src="inverse_images/image54.png" alt="Graphs of y = sin^-1 x and y = cos^-1 x" style="max-width: 44%;">
+            </figure>
+        </div>
         <div class="exercise">
             <p>What is the average of the \(y\) coordinates of the pink and green points?</p>
         </div>
 
         
-            <figure>
-                <img src="inverse_images/image54.png" alt="Graphs of y = sin^-1 x and y = cos^-1 x" style="max-width: 44%;">
-            </figure>
         
         <div class="answer">
             <p>Symmetry means that the average is \(\displaystyle{\frac{\pi}{4}}\).</p>

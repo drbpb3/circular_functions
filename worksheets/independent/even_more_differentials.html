@@ -137,7 +137,7 @@
 
     <div class="page" id="page-4">
         <figure>
-            <video muted playsinline preload="none" data-src="even_more_differentials_images/video2.mp4" style="width: 100%;"></video>
+            <video muted playsinline preload="none"  data-src="even_more_differentials_images/video2.mp4" style="width: 100%;"></video>
         </figure>
         <div class="page-scroll">
             <div class="exercise">
@@ -264,6 +264,27 @@
         }
     }
 
+    // data-end-early="1" on a video: it stops that many seconds before the end of the file,
+    // checked on every frame so the stop is exact
+    function endPoint(video) {
+        return video.duration - (Number(video.dataset.endEarly) || 0);
+    }
+    function stopEarly(video) {
+        if (!video.dataset.endEarly) return () => {};
+        let live = true, handle = null;
+        function check() {
+            if (!live) return;
+            if (!video.paused && isFinite(video.duration) && video.currentTime >= endPoint(video)) video.pause();
+            handle = video.requestVideoFrameCallback ? video.requestVideoFrameCallback(check) : requestAnimationFrame(check);
+        }
+        check();
+        return () => {
+            live = false;
+            if (handle === null) return;
+            if (video.cancelVideoFrameCallback) video.cancelVideoFrameCallback(handle); else cancelAnimationFrame(handle);
+        };
+    }
+
     function setupPage3Timing(page, video) {
         if (!video) return;
         const am = Array.from(page.querySelectorAll('div.exercise, div.answer'));
@@ -299,7 +320,8 @@
 
         function onSeeked() { applyState(video.currentTime); }
         video.addEventListener('seeked', onSeeked);
-        page3Cleanup = function () { cleanups.forEach(fn => fn()); cleanups.length = 0; video.removeEventListener('seeked', onSeeked); };
+        const stopEarlyCleanup = stopEarly(video);
+        page3Cleanup = function () { cleanups.forEach(fn => fn()); cleanups.length = 0; video.removeEventListener('seeked', onSeeked); stopEarlyCleanup(); };
 
         applyState(video.currentTime);
     }
@@ -414,9 +436,125 @@
             } else {
                 revealEl(next);
             }
+        } else if (currentPage === 3) {
+            continueToPage4();
         } else {
             _origChangePage(1);
         }
+    }
+
+    // ── page 3 -> page 4: one continuous video ──
+    // While page 3 is showing, page 4's video loads quietly in the background. At the end of
+    // page 3, Next fades out page 3's boxes, waits until page 4's video has its first frame
+    // ready, then swaps the pages without the usual page fade, so the video carries straight on.
+    const HANDOVER_FADE_MS = 400;
+    function lazyLoad(video) {
+        if (video.dataset.preloaded) return;
+        let source = video.querySelector('source');
+        if (!source) {
+            source = document.createElement('source');
+            source.type = 'video/mp4';
+            video.appendChild(source);
+        }
+        source.setAttribute('src', video.getAttribute('data-src') + '?cb=' + (window.VIDEO_CB || Date.now()));
+        video.preload = 'auto';
+        video.load();
+        video.dataset.preloaded = '1';
+    }
+    function preloadPage4Video() {
+        const v4 = document.querySelector('#page-4 video');
+        if (v4) lazyLoad(v4);
+    }
+    // A still of page 3's final frame laid over page 4's video, so nothing blanks while the
+    // browser paints the newly shown video's first frame
+    function coverWithStill(fromVideo, toVideo) {
+        if (!fromVideo || !fromVideo.videoWidth) return null;
+        const r = fromVideo.getBoundingClientRect();
+        const c = document.createElement('canvas');
+        c.width = fromVideo.videoWidth; c.height = fromVideo.videoHeight;
+        try { c.getContext('2d').drawImage(fromVideo, 0, 0, c.width, c.height); } catch (e) { return null; }
+        c.style.cssText = 'position:absolute;left:0;top:0;width:' + r.width + 'px;height:' + r.height +
+                          'px;pointer-events:none;z-index:1;';
+        const holder = toVideo.parentElement;
+        if (getComputedStyle(holder).position === 'static') holder.style.position = 'relative';
+        holder.appendChild(c);
+        return c;
+    }
+    function removeStillOnceDrawn(video, still) {
+        // page 4 is showing now: sit exactly over its picture, inside the white padding and
+        // green border, so the frame itself stays put through the fade
+        const cs = getComputedStyle(video);
+        const padL = parseFloat(cs.paddingLeft), padT = parseFloat(cs.paddingTop);
+        still.style.left = (video.offsetLeft + video.clientLeft + padL) + 'px';
+        still.style.top = (video.offsetTop + video.clientTop + padT) + 'px';
+        still.style.width = (video.clientWidth - padL - parseFloat(cs.paddingRight)) + 'px';
+        still.style.height = (video.clientHeight - padT - parseFloat(cs.paddingBottom)) + 'px';
+        let done = false;
+        // cross-fade: p3's final frame fades out over p4's video as it starts
+        // (length in ms from data-xfade on p4's video, as on the other sheets)
+        const xfade = Number(video.dataset.xfade) || 0;
+        function remove() {
+            if (done) return; done = true;
+            requestAnimationFrame(() => {
+                still.style.transition = 'opacity ' + xfade + 'ms ease-in-out';
+                still.style.opacity = '0';
+                setTimeout(() => still.remove(), xfade + 50);
+            });
+        }
+        if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(remove);
+        else video.addEventListener('timeupdate', remove, { once: true });
+        setTimeout(remove, 1000);
+    }
+    let handingOver = false;
+    function continueToPage4() {
+        if (handingOver) return;
+        const from = document.getElementById('page-3');
+        const to = document.getElementById('page-4');
+        const v4 = to && to.querySelector('video');
+        if (!from || !v4) { _origChangePage(1); return; }
+        handingOver = true;
+        preloadPage4Video();
+        // Visited before (back from page 4 part-way through): page 4 starts again from the beginning
+        if (v4.currentTime > 0) { v4.pause(); v4.currentTime = 0; }
+        const boxes = from.querySelector('.page-scroll');
+        if (boxes) { boxes.style.transition = 'opacity ' + HANDOVER_FADE_MS + 'ms ease'; boxes.style.opacity = '0'; }
+        let swapped = false;
+        function swap() {
+            if (swapped) return;
+            swapped = true;
+            const still = coverWithStill(from.querySelector('video'), v4);
+            v4.setAttribute('data-carried', ''); // navigation.js: don't reload it
+            v4.dataset.handover = '1';           // showPage below: don't rewind it either
+            window.showPage(4);
+            to.style.transition = 'none';        // no page fade: the video is already showing
+            to.style.opacity = '1';
+            if (boxes) { boxes.style.transition = ''; boxes.style.opacity = ''; }
+            handingOver = false;
+            if (still) removeStillOnceDrawn(v4, still);
+        }
+        function whenReady() {
+            // HAVE_CURRENT_DATA or better: a frame is ready to show
+            if (v4.readyState >= 2 && !v4.seeking) swap();
+            else v4.addEventListener(v4.seeking ? 'seeked' : 'loadeddata', whenReady, { once: true });
+        }
+        setTimeout(whenReady, HANDOVER_FADE_MS);
+        setTimeout(swap, 5000); // don't hang for ever if the video never loads
+    }
+
+    // Paused on its final frame (navigation.js has just reloaded it, so wait for its length)
+    function showLastFrame(video) {
+        function toEnd() {
+            video.pause();
+            if (isFinite(video.duration)) video.currentTime = Math.max(0, endPoint(video) - 0.05);
+        }
+        video.pause();
+        if (video.readyState >= 1) toEnd();
+        else video.addEventListener('loadedmetadata', toEnd, { once: true });
+        // navigation.js asked it to play while loading: stop that too (only for the next
+        // couple of seconds, so a later forward visit can still play it)
+        function stop() { video.pause(); }
+        video.addEventListener('playing', stop, { once: true });
+        setTimeout(() => video.removeEventListener('playing', stop), 2000);
     }
 
     window.showPage = function (pageNum, revealAll) {
@@ -426,12 +564,22 @@
         _origShowPage(pageNum);
         const page = document.getElementById('page-' + pageNum);
         if (page) {
-            const isBackward = !!revealAll;
+            // Going back (Previous / left arrow) shows the page as it was left: every box
+            // showing and the video paused on its last frame, as on the other sheets
+            const isBackward = !!revealAll || goingBackward;
             initPageReveal(page, isBackward);
             const videos = Array.from(page.querySelectorAll('video'));
-            videos.forEach(v => { v.pause(); v.currentTime = 0; });
+            videos.forEach(v => {
+                // a handed-over video is already at its first frame: rewinding it again
+                // would blank it for a moment
+                if (v.dataset.handover) { delete v.dataset.handover; return; }
+                v.pause(); v.currentTime = 0;
+            });
             const visibleVideo = videos.find(v => !v.closest('.div-hidden'));
-            if (visibleVideo) {
+            if (isBackward) {
+                videos.forEach(showLastFrame);
+                updateNavBlocked();
+            } else if (visibleVideo) {
                 visibleVideo.play().catch(() => {});
             } else {
                 updateNavBlocked();
@@ -439,6 +587,7 @@
             if (pageNum === 3 && !isBackward) {
                 setupPage3Timing(page, visibleVideo || videos[0]);
             }
+            if (pageNum === 3) preloadPage4Video();
             if (pageNum === 4 && !isBackward) {
                 setupPage4Timing(page, visibleVideo || videos[0]);
             }

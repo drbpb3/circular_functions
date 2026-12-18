@@ -54,6 +54,33 @@
         .crossfade-container { display: grid; }
         .crossfade-container > * { grid-area: 1 / 1; min-width: 0; }
 
+        /* Pages 2 and 7 (class pinned-media): the picture stays at
+           the top of the screen and the boxes scroll beneath it in their own area. The
+           page itself never scrolls (clip, not hidden), so revealing a box only scrolls
+           the box area. Page 7's picture still appears after its question
+           (reveal-defer-first, see the script below). */
+        .page.pinned-media.active {
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 40px);
+            overflow: clip;
+            padding-bottom: 0;
+        }
+        .page.pinned-media.active > :not(.qa-scroll),
+        .page.pinned-media.active > .nav-gated > * { flex-shrink: 0; }
+        .page.pinned-media .nav-gated img {
+            display: block;
+            max-height: 48vh;
+            width: auto;
+            margin: 0 auto;
+        }
+        .page.pinned-media .qa-scroll {
+            flex: 1;
+            overflow-y: auto;
+            min-height: 0;
+            padding-bottom: 80px;
+        }
+
         /* Page 9 (merged with old page 10): pin the image and let everything
            else — including the original page-9 exercise — scroll below it.
            The crossfade figure uses reveal-defer-first (see script below) to
@@ -118,40 +145,41 @@
     </div>
 
     <!-- Page 2 -->
-    <div class="page" id="page-2" data-reveal-steps>
-        <h2 class="chapter">integrals using inverse circular functions</h2>
+    <div class="page pinned-media" id="page-2" data-reveal-steps>
         <div class="nav-gated">
             <figure>
                 <img src="inverse_images/image203.png" alt="integral" style="max-width:48%">
             </figure>
         </div>
-        <div class="exercise">
-            <p>Find the shaded area.</p>
-        </div>
-        <div class="answer">
-            <div class="aligned-eq-block">
-                <span class="aeq-lhs">\(\dfrac{\mathrm{d}}{\mathrm{d}x}\arcsin x\)</span>
-                <span class="aeq-op">\(=\)</span>
-                <span class="aeq-rhs">\(\dfrac{1}{\sqrt{1-x^2}}\)</span>
-                <div class="step">
-                    <span class="aeq-lhs">\(\implies\displaystyle\int \dfrac{1}{\sqrt{1-x^2}}\;\mathrm{d}x\)</span>
+        <div class="qa-scroll">
+            <div class="exercise">
+                <p>Find the shaded area.</p>
+            </div>
+            <div class="answer">
+                <div class="aligned-eq-block">
+                    <span class="aeq-lhs">\(\dfrac{\mathrm{d}}{\mathrm{d}x}\arcsin x\)</span>
                     <span class="aeq-op">\(=\)</span>
-                    <span class="aeq-rhs">\(\arcsin x+c\)</span>
-                </div>
-                <div class="step">
-                    <span class="aeq-lhs">\(\implies\text{area}\)</span>
-                    <span class="aeq-op">\(=\)</span>
-                    <span class="aeq-rhs">\(\displaystyle\int_0^1 \dfrac{1}{\sqrt{1-x^2}}\;\mathrm{d}x\)</span>
-                </div>
-                <div class="step">
-                    <span class="aeq-lhs"></span>
-                    <span class="aeq-op">\(=\)</span>
-                    <span class="aeq-rhs">\(\bigg[\arcsin x\bigg]_0^1\)</span>
-                </div>
-                <div class="step">
-                    <span class="aeq-lhs"></span>
-                    <span class="aeq-op">\(=\)</span>
-                    <span class="aeq-rhs">\(\dfrac{\pi}{2}\)</span>
+                    <span class="aeq-rhs">\(\dfrac{1}{\sqrt{1-x^2}}\)</span>
+                    <div class="step">
+                        <span class="aeq-lhs">\(\implies\displaystyle\int \dfrac{1}{\sqrt{1-x^2}}\;\mathrm{d}x\)</span>
+                        <span class="aeq-op">\(=\)</span>
+                        <span class="aeq-rhs">\(\arcsin x+c\)</span>
+                    </div>
+                    <div class="step">
+                        <span class="aeq-lhs">\(\implies\text{area}\)</span>
+                        <span class="aeq-op">\(=\)</span>
+                        <span class="aeq-rhs">\(\displaystyle\int_0^1 \dfrac{1}{\sqrt{1-x^2}}\;\mathrm{d}x\)</span>
+                    </div>
+                    <div class="step">
+                        <span class="aeq-lhs"></span>
+                        <span class="aeq-op">\(=\)</span>
+                        <span class="aeq-rhs">\(\bigg[\arcsin x\bigg]_0^1\)</span>
+                    </div>
+                    <div class="step">
+                        <span class="aeq-lhs"></span>
+                        <span class="aeq-op">\(=\)</span>
+                        <span class="aeq-rhs">\(\dfrac{\pi}{2}\)</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -318,41 +346,44 @@
     </div>
 
     <!-- Page 7 -->
-    <div class="page" id="page-7" data-reveal-steps>
-        <div class="exercise">
-            <p>Find the shaded area.</p>
-        </div>
-        <div class="nav-gated">
+    <div class="page pinned-media" id="page-7" data-reveal-steps>
+        <div class="nav-gated reveal-defer-first">
             <figure>
                 <img src="inverse_images/image204.png" alt="integral" style="max-width:84%">
             </figure>
         </div>
-        <div class="answer">
-            <div class="aligned-eq-block">
-                <span class="aeq-lhs">\(\dfrac{\mathrm{d}}{\mathrm{d}x}\arctan x\)</span>
-                <span class="aeq-op">\(=\)</span>
-                <span class="aeq-rhs">\(\dfrac{1}{1+x^2}\)</span>
-                <div class="step">
-                    <span class="aeq-lhs">\(\implies\displaystyle\int \dfrac{1}{1+x^2}\;\mathrm{d}x\)</span>
+        <div class="qa-scroll">
+            <div class="exercise">
+                <p>Find the shaded area.</p>
+            </div>
+            <div class="answer">
+                <div class="aligned-eq-block">
+                    <span class="aeq-lhs">\(\dfrac{\mathrm{d}}{\mathrm{d}x}\arctan x\)</span>
                     <span class="aeq-op">\(=\)</span>
-                    <span class="aeq-rhs">\(\arctan x+c\)</span>
-                </div>
-                <div class="step">
-                    <span class="aeq-lhs">\(\implies\text{area}\)</span>
-                    <span class="aeq-op">\(=\)</span>
-                    <span class="aeq-rhs">\(\displaystyle\int_0^\infty \dfrac{1}{1+x^2}\;\mathrm{d}x\)</span>
-                </div>
-                <div class="step">
-                    <span class="aeq-lhs"></span>
-                    <span class="aeq-op">\(=\)</span>
-                    <span class="aeq-rhs">\(\bigg[\arctan x\bigg]_0^\infty\)</span>
-                </div>
-                <div class="step">
-                    <span class="aeq-lhs"></span>
-                    <span class="aeq-op">\(=\)</span>
-                    <span class="aeq-rhs">\(\dfrac{\pi}{2}\)</span>
+                    <span class="aeq-rhs">\(\dfrac{1}{1+x^2}\)</span>
+                    <div class="step">
+                        <span class="aeq-lhs">\(\implies\displaystyle\int \dfrac{1}{1+x^2}\;\mathrm{d}x\)</span>
+                        <span class="aeq-op">\(=\)</span>
+                        <span class="aeq-rhs">\(\arctan x+c\)</span>
+                    </div>
+                    <div class="step">
+                        <span class="aeq-lhs">\(\implies\text{area}\)</span>
+                        <span class="aeq-op">\(=\)</span>
+                        <span class="aeq-rhs">\(\displaystyle\int_0^\infty \dfrac{1}{1+x^2}\;\mathrm{d}x\)</span>
+                    </div>
+                    <div class="step">
+                        <span class="aeq-lhs"></span>
+                        <span class="aeq-op">\(=\)</span>
+                        <span class="aeq-rhs">\(\bigg[\arctan x\bigg]_0^\infty\)</span>
+                    </div>
+                    <div class="step">
+                        <span class="aeq-lhs"></span>
+                        <span class="aeq-op">\(=\)</span>
+                        <span class="aeq-rhs">\(\dfrac{\pi}{2}\)</span>
+                    </div>
                 </div>
             </div>
+
         </div>
     </div>
 
