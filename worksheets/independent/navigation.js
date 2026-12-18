@@ -2,6 +2,97 @@
 // but within a visit each video is downloaded once and then reused from the cache
 var VIDEO_CB = window.VIDEO_CB || (window.VIDEO_CB = Date.now());
 
+// Slow, eased scrolling on every sheet (the same feel as reveal.js's slowScrollToShow):
+// any smooth scrollIntoView or element.scrollTo call made by a sheet's own script glides
+// over SLOW_SCROLL_MS with an ease in and out, instead of the browser's quick smooth
+// scroll. It scrolls the nearest scrolling box (e.g. a qa-scroll area under a pinned
+// figure), or the window. Instant scrolls are left alone, and any manual scroll by the
+// reader stops the glide.
+(function () {
+    'use strict';
+    const SLOW_SCROLL_MS = 1100;
+    const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const running = new Map(); // scroller -> animation frame id
+
+    function stopAll() { running.forEach(id => cancelAnimationFrame(id)); running.clear(); }
+    ['wheel', 'touchstart'].forEach(ev => window.addEventListener(ev, stopAll, { passive: true }));
+
+    function glide(scroller, targetTop) {
+        const isWin = scroller === window;
+        const startTop = isWin ? window.scrollY : scroller.scrollTop;
+        const maxTop = isWin
+            ? Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
+            : Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+        const target = Math.min(maxTop, Math.max(0, targetTop));
+        if (running.has(scroller)) cancelAnimationFrame(running.get(scroller));
+        if (Math.abs(target - startTop) < 1) { running.delete(scroller); return; }
+        const t0 = performance.now();
+        (function step(now) {
+            const t = Math.min(1, (now - t0) / SLOW_SCROLL_MS);
+            const y = startTop + (target - startTop) * easeInOutCubic(t);
+            if (isWin) window.scrollTo(0, y); else scroller.scrollTop = y;
+            if (t < 1) running.set(scroller, requestAnimationFrame(step));
+            else running.delete(scroller);
+        })(t0);
+    }
+
+    // Every box between the element and the window that can scroll vertically, innermost
+    // first, then the window (like the browser's own scrollIntoView)
+    function scrollersOf(el) {
+        const list = [];
+        for (let p = el.parentElement; p && p !== document.body && p !== document.documentElement; p = p.parentElement) {
+            const oy = getComputedStyle(p).overflowY;
+            if ((oy === 'auto' || oy === 'scroll') && p.scrollHeight > p.clientHeight) list.push(p);
+        }
+        list.push(window);
+        return list;
+    }
+
+    const nativeScrollIntoView = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (opts) {
+        if (!opts || typeof opts !== 'object' || opts.behavior !== 'smooth') {
+            return nativeScrollIntoView.apply(this, arguments);
+        }
+        const r = this.getBoundingClientRect();
+        let shift = 0; // how far the inner scrolls will already have moved the element up
+        scrollersOf(this).forEach(scroller => {
+            let viewTop, viewH, current, maxTop;
+            if (scroller === window) {
+                const pad = getComputedStyle(document.documentElement);
+                const padTop = parseFloat(pad.scrollPaddingTop) || 0;
+                const padBottom = parseFloat(pad.scrollPaddingBottom) || 0;
+                viewTop = padTop; viewH = window.innerHeight - padTop - padBottom; current = window.scrollY;
+                maxTop = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            } else {
+                const b = scroller.getBoundingClientRect();
+                viewTop = b.top + scroller.clientTop; viewH = scroller.clientHeight; current = scroller.scrollTop;
+                maxTop = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+            }
+            const top = r.top - shift - viewTop, bottom = top + r.height;
+            let delta;
+            switch (opts.block || 'start') {
+                case 'center': delta = top + r.height / 2 - viewH / 2; break;
+                case 'end': delta = bottom - viewH; break;
+                case 'nearest':
+                    delta = top < 0 ? top : bottom > viewH ? (r.height > viewH ? top : bottom - viewH) : 0;
+                    break;
+                default: delta = top; // 'start'
+            }
+            const target = Math.min(maxTop, Math.max(0, current + delta));
+            glide(scroller, target);
+            shift += target - current;
+        });
+    };
+
+    const nativeElementScrollTo = Element.prototype.scrollTo;
+    Element.prototype.scrollTo = function (opts) {
+        if (!opts || typeof opts !== 'object' || opts.behavior !== 'smooth' || opts.top === undefined) {
+            return nativeElementScrollTo.apply(this, arguments);
+        }
+        glide(this, opts.top);
+    };
+}());
+
 // Page navigation script for Insight Mathematics worksheets
 // MASTER COPY lives in static/shared/ - edit it there, then run `npm run sync:worksheets`.
 // Handles page-by-page navigation, keyboard controls, and UI interactions

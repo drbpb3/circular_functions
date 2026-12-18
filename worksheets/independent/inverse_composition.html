@@ -103,8 +103,8 @@
         <div class="answer">
             <p>From the diagram</p>
             \[\begin{aligned}
-            &x>0\Rightarrow\cos(\arcsin x) = \cos\theta=\sqrt{1-x^2}\\[6pt]
-            &x>0\Rightarrow\sin(\arccos x) = \cos\varphi=\sqrt{1-x^2}\\
+            &x>0\implies\cos(\arcsin x) = \cos\theta=\sqrt{1-x^2}\\[6pt]
+            &x>0\implies\sin(\arccos x) = \cos\varphi=\sqrt{1-x^2}\\
             \end{aligned}\]
         </div>
         
@@ -122,8 +122,8 @@
         </div>
         <div class="answer">
             \[\begin{aligned}
-            &x<0\Rightarrow -x> 0 \Rightarrow \cos(\arcsin x) = \cos(-\arcsin(-x))=\cos(\arcsin(-x))=\sqrt{1-x^2}\\
-            &x<0\Rightarrow -x> 0 \Rightarrow \sin(\arccos x) = \sin(\pi-\arccos(-x))=\sin(\arccos(-x))=\sqrt{1-x^2}
+            &x<0\implies -x> 0 \implies \cos(\arcsin x) = \cos(-\arcsin(-x))=\cos(\arcsin(-x))=\sqrt{1-x^2}\\
+            &x<0\implies -x> 0 \implies \sin(\arccos x) = \sin(\pi-\arccos(-x))=\sin(\arccos(-x))=\sqrt{1-x^2}
             \end{aligned}\]
         </div>
         <div class="key-concept">
@@ -155,7 +155,7 @@
         <div class="answer">  
                 \[\begin{align*}
                 x^2+y^2=1\text{ and }\theta=\arccos x\\[12pt]
-                \Rightarrow\,x^2+\sin^2(\arccos x)=1
+                \impliesx^2+\sin^2(\arccos x)=1
                 \end{align*}\]
         </div>
         <div class="exercise">
@@ -165,7 +165,7 @@
             <p>\((x,\,y)=(\sin\varphi, \,\cos\varphi)\) also lies on the unit circle, so </p>
             \[\begin{align*}
                 x^2+y^2=1\text{ and }\theta=\arcsin x\\[12pt]
-                \Rightarrow\,x^2+\cos^2(\arcsin x)=1
+                \impliesx^2+\cos^2(\arcsin x)=1
                 \end{align*}\]
         </div>
         
@@ -228,8 +228,8 @@
     </div>
     <div class="answer">
         \[\begin{align*}
-        &y=\arcsin(\sin x) \Rightarrow\,\sin y=\sin x\\[12pt]
-        \Rightarrow \,&x-y=(2n-1)\pi\text{ or }x+y=2n\pi
+        &y=\arcsin(\sin x) \implies\sin y=\sin x\\[12pt]
+        \implies \,&x-y=(2n-1)\pi\text{ or }x+y=2n\pi
         \end{align*}\]
     </div>
     
@@ -250,12 +250,12 @@
         <div class="answer">
             \[\tan(\arcsin x) = \frac{x}{\sqrt{1-x^2}}, \quad 0 \leq x < 1\]
             <div class="step">\[\tan(\arccos x) = \frac{\sqrt{1-x^2}}{x}, \quad 0 < x \leq 1\]</div>
-            <div class="step">\[-1 < x\leq 0 \Rightarrow\, -\frac{\pi}{2}< \arcsin x\leq 0\]</div>
-            <div class="step">\[\Rightarrow\, \tan(\arcsin x)< 0\]</div>
-            <div class="step">\[\Rightarrow\, \tan(\arcsin x)=\frac{x}{\sqrt{1-x^2}}\]</div>
-            <div class="step">\[-1 \leq x< 0 \Rightarrow\, \frac{\pi}{2}\leq \arccos x< \pi\]</div>
-            <div class="step">\[\Rightarrow\, \tan(\arccos x)< 0\]</div>
-            <div class="step">\[\Rightarrow\, \tan(\arccos x)=\frac{\sqrt{1-x^2}}{x}\]</div>
+            <div class="step">\[-1 < x\leq 0 \implies -\frac{\pi}{2}< \arcsin x\leq 0\]</div>
+            <div class="step">\[\implies \tan(\arcsin x)< 0\]</div>
+            <div class="step">\[\implies \tan(\arcsin x)=\frac{x}{\sqrt{1-x^2}}\]</div>
+            <div class="step">\[-1 \leq x< 0 \implies \frac{\pi}{2}\leq \arccos x< \pi\]</div>
+            <div class="step">\[\implies \tan(\arccos x)< 0\]</div>
+            <div class="step">\[\implies \tan(\arccos x)=\frac{\sqrt{1-x^2}}{x}\]</div>
         </div>
 
     </div>
@@ -285,11 +285,11 @@
         <div class="answer" id="arcsin-sum">
             \[\begin{aligned}\sin(A + B) &= \sin A\cos B + \cos A\sin B\end{aligned}\]
             <div class="step">\[A=\arcsin a\quad\text{and}\quad B=\arcsin b\]</div>
-            <div class="step">\[\begin{aligned}\Rightarrow\quad\sin(\arcsin a + \arcsin b)
+            <div class="step">\[\begin{aligned}\implies\quad\sin(\arcsin a + \arcsin b)
                 &= \sin(\arcsin a)\cos(\arcsin b) + \cos(\arcsin a)\sin(\arcsin b)\end{aligned}\]</div>
-            <div class="step">\[\begin{aligned}\phantom{\Rightarrow\quad\sin(\arcsin a + \arcsin b)}
+            <div class="step">\[\begin{aligned}\phantom{\implies\quad\sin(\arcsin a + \arcsin b)}
                 &= a\sqrt{1 - b^{2}} + b\sqrt{1 - a^{2}}\end{aligned}\]</div>
-            <div class="step">\[\begin{aligned}\Rightarrow\quad\arcsin a + \arcsin b
+            <div class="step">\[\begin{aligned}\implies\quad\arcsin a + \arcsin b
                 &= \arcsin\left(a\sqrt{1 - b^{2}} + b\sqrt{1 - a^{2}}\right)\end{aligned}\]</div>
             <div class="step">
                 <p>although this isn't quite right if \(\arcsin a+\arcsin b\gt\frac{\pi}{2}\) or \(\le-\frac{\pi}{2}\)</p>

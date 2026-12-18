@@ -231,7 +231,7 @@
             </div>
             <div class="step">\[\int_0^\pi \sin^2 x \, \mathrm{d}x=\frac{\pi}{2} < 2=\int_0^\pi \sin x \, \mathrm{d}x\] 
             </div>
-            <div class="step">When \(0 < x < \pi,\quad 0 < \sin x < 1 \quad \Rightarrow \sin^2 x < \sin x\),
+            <div class="step">When \(0 < x < \pi,\quad 0 < \sin x < 1 \quad \implies \sin^2 x < \sin x\),
             so the area on the \(\sin^2\) graph must be less than the area on the \(\sin\) graph.
             </div>
         </div>
@@ -240,12 +240,12 @@
             <p>\[u = \sin x \quad \frac{\mathrm{d}v}{\mathrm{d}x} = \sin x\]</p>
             <div class="step">\[\frac{\mathrm{d}u}{\mathrm{d}x} = \cos x \quad v = -\cos x\]</div>
             <div class="working-block">
-                <div class="step">\[\begin{aligned}\phantom{\Rightarrow 2{}}\int \sin^2 x \, \mathrm{d}x &= -\sin x \cos x + \int \cos x \cos x \, \mathrm{d}x\end{aligned}\]</div>
-                <div class="step">\[\begin{aligned}\phantom{\Rightarrow 2\int \sin^2 x \, \mathrm{d}x} &= -\frac{1}{2}\sin 2x + \int \cos^2 x \, \mathrm{d}x\end{aligned}\]</div>
-                <div class="step">\[\begin{aligned}\phantom{\Rightarrow 2\int \sin^2 x \, \mathrm{d}x} &= -\frac{1}{2}\sin 2x + \int 1 - \sin^2 x \, \mathrm{d}x\end{aligned}\]</div>
-                <div class="step">\[\begin{aligned}\phantom{\Rightarrow 2\int \sin^2 x \, \mathrm{d}x} &= -\frac{1}{2}\sin 2x + x - \int \sin^2 x \, \mathrm{d}x\end{aligned}\]</div>
-                <div class="step">\[\begin{aligned}\Rightarrow 2\int \sin^2 x \, \mathrm{d}x &= x - \frac{1}{2}\sin 2x+c\end{aligned}\]</div>
-                <div class="step">\[\begin{aligned}\Rightarrow \phantom{2{}}\int \sin^2 x \, \mathrm{d}x &= \frac{x}{2} - \frac{1}{4}\sin 2x+c'\end{aligned}\]</div>
+                <div class="step">\[\begin{aligned}\phantom{\implies 2{}}\int \sin^2 x \, \mathrm{d}x &= -\sin x \cos x + \int \cos x \cos x \, \mathrm{d}x\end{aligned}\]</div>
+                <div class="step">\[\begin{aligned}\phantom{\implies 2\int \sin^2 x \, \mathrm{d}x} &= -\frac{1}{2}\sin 2x + \int \cos^2 x \, \mathrm{d}x\end{aligned}\]</div>
+                <div class="step">\[\begin{aligned}\phantom{\implies 2\int \sin^2 x \, \mathrm{d}x} &= -\frac{1}{2}\sin 2x + \int 1 - \sin^2 x \, \mathrm{d}x\end{aligned}\]</div>
+                <div class="step">\[\begin{aligned}\phantom{\implies 2\int \sin^2 x \, \mathrm{d}x} &= -\frac{1}{2}\sin 2x + x - \int \sin^2 x \, \mathrm{d}x\end{aligned}\]</div>
+                <div class="step">\[\begin{aligned}\implies 2\int \sin^2 x \, \mathrm{d}x &= x - \frac{1}{2}\sin 2x+c\end{aligned}\]</div>
+                <div class="step">\[\begin{aligned}\implies \phantom{2{}}\int \sin^2 x \, \mathrm{d}x &= \frac{x}{2} - \frac{1}{4}\sin 2x+c'\end{aligned}\]</div>
             </div>
         </div>
         </div><!-- end crossfade-container -->
@@ -297,7 +297,7 @@
         </div>
         <div class="answer">
             <p>Alternatively, there is always substitution:</p>
-            <p>\[u = \cos x \Rightarrow \frac{\mathrm{d}u}{\mathrm{d}x} = -\sin x\]</p>
+            <p>\[u = \cos x \implies \frac{\mathrm{d}u}{\mathrm{d}x} = -\sin x\]</p>
 
             <div class="working-block">
                 <div class="step">\[\begin{aligned}\int_0^{\frac{\pi}{2}} \sin x \cos^2 x \, \mathrm{d}x &= \int_1^0 \sin x \cos^2 x \frac{\mathrm{d}x}{\mathrm{d}u} \, \mathrm{d}u\end{aligned}\]</div>
@@ -336,7 +336,7 @@
         <div class="answer">
 
             <p>When \(0 < x < \pi\),</p>
-            <p>\[0 < \sin x < 1 \quad \Rightarrow \sin^3 x < \sin^2 x < \sin x\] which explains why</p>
+            <p>\[0 < \sin x < 1 \quad \implies \sin^3 x < \sin^2 x < \sin x\] which explains why</p>
             <p>\[\int_0^\pi \sin^3 x \, \mathrm{d}x < \int_0^\pi \sin^2 x \, \mathrm{d}x < \int_0^\pi \sin x \, \mathrm{d}x\]</p>
         </div>
     </div>
@@ -444,7 +444,7 @@
         <div class="answer">
             <div class="working-block">
                 <div>\[\begin{aligned}u &= \sin x\end{aligned}\]</div>
-                <div class="step">\[\begin{aligned}\Rightarrow \frac{\mathrm{d}u}{\mathrm{d}x} &= \cos x\end{aligned}\]</div>
+                <div class="step">\[\begin{aligned}\implies \frac{\mathrm{d}u}{\mathrm{d}x} &= \cos x\end{aligned}\]</div>
             </div>
             <div class="working-block">
                 <div class="step">\[\begin{aligned}\int \sec x \, \mathrm{d}x &= \int \frac{1}{\cos x} \frac{\mathrm{d}x}{\mathrm{d}u} \, \mathrm{d}u\end{aligned}\]</div>
@@ -475,8 +475,8 @@
         <div class="answer">
             <div class="working-block">
                 <div>\[\begin{aligned}u &= \sec x + \tan x\end{aligned}\]</div>
-                <div class="step">\[\begin{aligned}\Rightarrow \frac{\mathrm{d}u}{\mathrm{d}x} &= \sec x \tan x + \sec^2 x\end{aligned}\]</div>
-                <div class="step">\[\begin{aligned}\phantom{\Rightarrow \frac{\mathrm{d}u}{\mathrm{d}x}} &= u \sec x\end{aligned}\]</div>
+                <div class="step">\[\begin{aligned}\implies \frac{\mathrm{d}u}{\mathrm{d}x} &= \sec x \tan x + \sec^2 x\end{aligned}\]</div>
+                <div class="step">\[\begin{aligned}\phantom{\implies \frac{\mathrm{d}u}{\mathrm{d}x}} &= u \sec x\end{aligned}\]</div>
             </div>
             <div class="working-block">
                 <div class="step">\[\begin{aligned}\int \sec x \, \mathrm{d}x &= \int \sec x \frac{\mathrm{d}x}{\mathrm{d}u} \, \mathrm{d}u\end{aligned}\]</div>
@@ -512,8 +512,8 @@
                 <div>\[\begin{aligned}\left(\frac{1 + \sin x}{\cos x}\right)^2 &= \frac{(1 + \sin x)^2}{1 - \sin^2 x}\end{aligned}\]</div>
                 <div class="step">\[\begin{aligned}\phantom{\left(\frac{1 + \sin x}{\cos x}\right)^2} &= \frac{(1 + \sin x)^2}{(1 + \sin x)(1 - \sin x)}\end{aligned}\]</div>
                 <div class="step">\[\begin{aligned}\phantom{\left(\frac{1 + \sin x}{\cos x}\right)^2} &= \frac{1 + \sin x}{1 - \sin x}\end{aligned}\]</div>
-                <div class="step">\[\begin{aligned}\Rightarrow \ln\left|\frac{1 + \sin x}{\cos x}\right|^2 &= \ln\left|\frac{1 + \sin x}{1 - \sin x}\right|\end{aligned}\]</div>
-                <div class="step">\[\begin{aligned}\Rightarrow 2\ln\left|\frac{1 + \sin x}{\cos x}\right| &= \ln\left|\frac{1 + \sin x}{1 - \sin x}\right|\end{aligned}\]</div>
+                <div class="step">\[\begin{aligned}\implies \ln\left|\frac{1 + \sin x}{\cos x}\right|^2 &= \ln\left|\frac{1 + \sin x}{1 - \sin x}\right|\end{aligned}\]</div>
+                <div class="step">\[\begin{aligned}\implies 2\ln\left|\frac{1 + \sin x}{\cos x}\right| &= \ln\left|\frac{1 + \sin x}{1 - \sin x}\right|\end{aligned}\]</div>
             </div>
             <p class="teacher-note">Yes, they are!</p>
         </div>
@@ -549,10 +549,10 @@
         <div class="answer">
             \[\begin{aligned}
                 t &= \tan \frac{x}{2}\\[12pt]
-                \Rightarrow \tan x &= \frac{2\tan \frac{x}{2}}{1 - \tan^2 \frac{x}{2}} = \frac{2t}{1 - t^2}\\[12pt]
-                \Rightarrow \cos x &= \frac{1 - t^2}{1 + t^2} \quad \text{and} \quad \sin x = \frac{2t}{1 + t^2}\\[12pt]
+                \implies \tan x &= \frac{2\tan \frac{x}{2}}{1 - \tan^2 \frac{x}{2}} = \frac{2t}{1 - t^2}\\[12pt]
+                \implies \cos x &= \frac{1 - t^2}{1 + t^2} \quad \text{and} \quad \sin x = \frac{2t}{1 + t^2}\\[12pt]
                 \frac{\mathrm{d}t}{\mathrm{d}x} &= \frac{1}{2}\sec^2 \frac{x}{2} = \frac{1 + t^2}{2}\\[12pt]
-                \Rightarrow \frac{\mathrm{d}x}{\mathrm{d}t} &= \frac{2}{1 + t^2}
+                \implies \frac{\mathrm{d}x}{\mathrm{d}t} &= \frac{2}{1 + t^2}
                 \end{aligned}\]
         </div>
     </div>
@@ -584,7 +584,7 @@
                 &= \frac{1 + 2t + t^2}{1 - t^2}\\[12pt]
                 &= \frac{(1 + t)^2}{(1 - t)(1 + t)}\\[12pt]
                 &= \frac{1 + t}{1 - t}\\[12pt]
-                \Rightarrow \ln|\sec x + \tan x| &= \ln\left|\frac{1 + t}{1 - t}\right|
+                \implies \ln|\sec x + \tan x| &= \ln\left|\frac{1 + t}{1 - t}\right|
                 \end{aligned}\]
         </div>
     </div>

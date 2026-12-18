@@ -53,18 +53,49 @@
         /* Stack children in the same grid cell for crossfade */
         .crossfade-container { display: grid; }
         .crossfade-container > * { grid-area: 1 / 1; min-width: 0; }
-        /* Page 5: pin the reference image and let only the exercises/answers
-           below it scroll, in their own scroll region (same approach as
-           reciprocals.html pages 4-6) */
-        #page-5.active {
+        /* Pages with a video or picture (class pinned-media): it stays at the top of the
+           screen, at most half the window high, and the boxes scroll beneath it in their
+           own area. The page itself never scrolls (clip, not hidden), so revealing a box
+           only scrolls the box area. */
+        .page.pinned-media.active {
             display: flex;
             flex-direction: column;
             height: calc(100vh - 40px);
-            overflow: hidden;
+            overflow: clip;
             padding-bottom: 0;
         }
-        #page-5.active > figure { flex-shrink: 0; }
-        #page-5 .qa-scroll {
+        .page.pinned-media.active > :first-child { flex-shrink: 0; margin: 10px auto 20px !important; }
+        .page.pinned-media > :first-child video,
+        .page.pinned-media > :first-child img {
+            display: block;
+            max-height: 48vh;
+            width: auto;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+        /* Pages 7, 9 and 10 keep their picture under the question, at the same size as
+           the pinned pictures (e.g. page 8) */
+        #page-7 figure img,
+        #page-9 figure img,
+        #page-10 figure img {
+            display: block;
+            max-height: 48vh;
+            width: auto;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+        #page-7 .crossfade-container,
+        #page-7 figure,
+        #page-9 figure,
+        #page-10 figure {
+            width: fit-content;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        /* Page 6's picture is wide, so a lower height keeps it from dominating */
+        #page-6 > :first-child img { max-height: 32vh; }
+        .page.pinned-media .qa-scroll {
             flex: 1;
             overflow-y: auto;
             min-height: 0;
@@ -102,10 +133,10 @@
     <div class="intro">
         We've worked through the basic circular functions: sin, cos, and tan. We've worked through the reciprocal circular functions: cosec, sec, and cot. We've worked on the inverses of the basic functions: arcsin, arccos, and arctan. Surely that's plenty? Yes it is, especially when we've worked through them all in such depth. But if you are still just a little bit interested to see more, we could work on the inverses of the reciprocal functions: arccosec, arcsec, arccot. Strictly for interest only, though!
     </div>
+</div>
 
-    <div class="exercise" data-reveal-with-next>
-        Here is the graph \(y=\sec x\). Draw this graph, and, on the same set of axes, draw the graph \(x=\sec y\).
-    </div>
+<!-- Page 3: graph of sec x with the exercise; Next cross-fades to the graph with x = sec y added -->
+<div class="page pinned-media" id="page-3">
     <div class="crossfade-container">
         <figure class="reveal-paired">
             <img src="inverse_images/image102.png" alt="Graph of sec x">
@@ -114,23 +145,27 @@
             <img src="inverse_images/image103.png" alt="Graphs of sec x and sec inverse x">
         </figure>
     </div>
-        <!--<p style="text-align: center;"><strong>graphs of \(\boldsymbol{\operatorname{arcsec} x}\), \(\boldsymbol{\operatorname{arccosec} x}\), and \(\boldsymbol{\operatorname{arccot} x}\)</strong></p>
-        <p class="intro">The graph of \(y = \arccos x\) is shown as a reminder. Its domain is \([-1, 1]\) and its range is \([0, \pi]\).</p>
-        <figure>
-            <img src="inverse_images/image42.png" alt="Graph of cos inverse x">
-        </figure>
-        <div class="exercise">
-            <p>The function \(\sec x\) is the reciprocal of \(\cos x\). Using the domain and range of \(\arccos x\) as a guide:</p>
-            <p>(a) &nbsp; What should the range of \(\operatorname{arcsec} x\) be?</p>
-            <p>(b) &nbsp; What value must be excluded from this range? (Hint: when is \(\sec x\) undefined?)</p>
-            <p>(c) &nbsp; What is the domain of \(\operatorname{arcsec} x\)?</p>
+    <div class="qa-scroll">
+
+        <div class="exercise reveal-instant">
+            Here is the graph \(y=\sec x\). Draw this graph, and, on the same set of axes, draw the graph \(x=\sec y\).
         </div>
-    </div>-->
+            <!--<p style="text-align: center;"><strong>graphs of \(\boldsymbol{\operatorname{arcsec} x}\), \(\boldsymbol{\operatorname{arccosec} x}\), and \(\boldsymbol{\operatorname{arccot} x}\)</strong></p>
+            <p class="intro">The graph of \(y = \arccos x\) is shown as a reminder. Its domain is \([-1, 1]\) and its range is \([0, \pi]\).</p>
+            <figure>
+                <img src="inverse_images/image42.png" alt="Graph of cos inverse x">
+            </figure>
+            <div class="exercise">
+                <p>The function \(\sec x\) is the reciprocal of \(\cos x\). Using the domain and range of \(\arccos x\) as a guide:</p>
+                <p>(a) &nbsp; What should the range of \(\operatorname{arcsec} x\) be?</p>
+                <p>(b) &nbsp; What value must be excluded from this range? (Hint: when is \(\sec x\) undefined?)</p>
+                <p>(c) &nbsp; What is the domain of \(\operatorname{arcsec} x\)?</p>
+            </div>
+        </div>-->
+
     </div>
-<div class="page" id="page-3">
-    <div class="exercise">
-        Why is the graph \(x=\sec y\) not the same as the graph \(y=\mathrm{arcsec} \,x\)?
-    </div>
+</div>
+<div class="page pinned-media" id="page-4">
     <div class="crossfade-container" style="max-width: 72%; margin: 30px auto;">
         <figure>
             <video autoplay loop muted playsinline style="max-width: 100%;"><source src="inverse_images/video5.mp4" alt="Graph showing intersections with sec"></video>
@@ -143,37 +178,38 @@
         </figure>
     </div>
 
-    <div class="answer">
-        For the graph to represent a function, the vertical line must only ever intersect the graph at a single point.
+    <div class="qa-scroll">
+        <div class="exercise">
+            Why is the graph \(x=\sec y\) not the same as the graph \(y=\mathrm{arcsec} \,x\)?
+        </div>
+        <div class="answer">
+            For the graph to represent a function, the vertical line must only ever intersect the graph at a single point.
+        </div>
+        <div class="exercise">
+            <p>How can we choose part of the graph \(x=\sec y\) to create a sensible graph of the function \(y=\operatorname{arcsec}x\)?</p>
+        </div>
     </div>
-    <div class="exercise">
-        <p>How can we choose part of the graph \(x=\sec y\) to create a sensible graph of the function</p>
-         <p>\(y=\operatorname{arcsec}x\)?</p>
-    </div>
-
 </div>
 
-<div class="page" id="page-4" data-reveal-steps>
-    
-        <figure>
+<div class="page pinned-media" id="page-5" data-reveal-steps>
+    <figure>
             <img src="inverse_images/image104.png" alt="Graphs of sec x and sec inverse x">
         </figure>
-    
+    <div class="qa-scroll">
+        <div class="exercise">
+            If this is the graph \(y=\mathrm{arcsec}\,x\), what are the domain and the range of the function arcsec?
+        </div>
 
-    <div class="exercise">
-        If this is the graph \(y=\mathrm{arcsec}\,x\), what are the domain and the range of the function arcsec?
+        <div class="answer">
+            \[\begin{aligned}
+            &\text{Domain: } (-\infty,-1]\cup[1,\infty)\\[6pt]
+            &\text{Range: } \left[0,\, \pi\right]\setminus\left\{\frac{\pi}{2}\right\}
+            \end{aligned}\]
+        </div>
     </div>
-
-    <div class="answer">
-        \[\begin{aligned}
-        &\text{Domain: } (-\infty,-1]\cup[1,\infty)\\[6pt]
-        &\text{Range: } \left[0,\, \pi\right]\setminus\left\{\frac{\pi}{2}\right\}
-        \end{aligned}\]
-    </div>
-
 </div>
 
-<div class="page" id="page-5" data-reveal-steps>
+<div class="page pinned-media" id="page-6" data-reveal-steps>
     <figure>
         <img src="inverse_images/image240.png" alt="Graphs of sec x and sec inverse x">
     </figure>
@@ -203,7 +239,7 @@
 </div>
 
 
-<div class="page" id="page-6">
+<div class="page" id="page-7">
     <div class="exercise">
         Draw the graphs \(y=\mathrm{cosec}\,x\) and \(x=\mathrm{cosec}\,y\) on the same set of axes.
     </div>
@@ -219,22 +255,24 @@
         How can we choose part of the graph \(x=\mathrm{cosec}\, y\) to create a sensible graph of the function \(y=\mathrm{arccosec}\,x\)?
     </div>
 </div>
-<div class="page" id="page-7">
-
-    <div class="exercise">
-        What are the domain and range of the function arccosec?
-    </div>
+<div class="page pinned-media" id="page-8">
     <figure>
         <img src="inverse_images/image210.png" alt="Graphs of sec x and sec inverse x">
     </figure>
-    <div class="answer">
-    \[\begin{aligned}
-        &\text{Domain: } (-\infty,-1]\cup[1,\infty)\\[6pt]
-        &\text{Range: } \left[-\tfrac{\pi}{2},\, \tfrac{\pi}{2}\right]\setminus\{0\}
-        \end{aligned}\]
+    <div class="qa-scroll">
+        <div class="exercise">
+            What are the domain and range of the function arccosec?
+        </div>
+
+        <div class="answer">
+        \[\begin{aligned}
+            &\text{Domain: } (-\infty,-1]\cup[1,\infty)\\[6pt]
+            &\text{Range: } \left[-\tfrac{\pi}{2},\, \tfrac{\pi}{2}\right]\setminus\{0\}
+            \end{aligned}\]
+        </div>
     </div>
 </div>
-<div class="page" id="page-8">
+<div class="page" id="page-9">
         <div class="exercise">
             <p>Draw the graphs \(y=\cot x\) and \(x=\cot y\).</p>
         </div>
@@ -244,7 +282,7 @@
             </figure>
         </div>
     </div>
-<div class="page" id="page-9">
+<div class="page" id="page-10">
     <div class="exercise">
         <p>Use this to draw the graph \(y=\mathrm{arccot}\,x\)</p>
     </div>
@@ -261,137 +299,154 @@
         </div>
 
     </div>
-<div class="page" id="page-10">
-    <div class="exercise">
-        <p>The graphs of \(y = \operatorname{arccot} x\) and \(y = \arctan x\) are shown together below.</p>
-
-        <p>What symmetry do you observe? Use it to state the value of \(\operatorname{arccot} x + \arctan x\).</p>
-    </div>
+<div class="page pinned-media" id="page-11">
     <figure>
         <img src="inverse_images/image222.png" alt="Graphs of cot inverse x and tan inverse x">
     </figure>
-    <div class="answer">
-        <p>The average of \(\operatorname{arccot} x\) and \(\arctan x\) is\(\displaystyle{\frac{\pi}{4}}\). So</p>
-        \[\operatorname{arccot} x + \arctan x=\frac{\pi}{2}
-        \]
-    </div>
-    </div>
-<div class="page" id="page-11">
+    <div class="qa-scroll">
         <div class="exercise">
-            <p>The graphs of \(y = \operatorname{arcsec} x\) and \(y = \operatorname{arccosec} x\) are shown together below.</p>
+            <p>The graphs of \(y = \operatorname{arccot} x\) and \(y = \arctan x\) are shown together below.</p>
 
-            <p>What symmetry do you observe? Use it to state the value of \(\operatorname{arcsec} x + \operatorname{arccosec} x\).</p>
-
+            <p>What symmetry do you observe? Use it to state the value of \(\operatorname{arccot} x + \arctan x\).</p>
         </div>
-        <figure>
-            <img src="inverse_images/image52.png" alt="Graphs of sec inverse x and cosec inverse x">
-        </figure>
+
         <div class="answer">
-            <p>The average of \(\operatorname{arcsec} x\) and \(\operatorname{arccosec} x\) is \(\displaystyle{\frac{\pi}{4}}\). So</p>
-            \[\operatorname{arcsec} x + \operatorname{arccosec}  x=
-            \frac{\pi}{2}
+            <p>The average of \(\operatorname{arccot} x\) and \(\arctan x\) is\(\displaystyle{\frac{\pi}{4}}\). So</p>
+            \[\operatorname{arccot} x + \arctan x=\frac{\pi}{2}
             \]
         </div>
+
     </div>
+</div>
+<div class="page pinned-media" id="page-12">
+    <figure>
+            <img src="inverse_images/image52.png" alt="Graphs of sec inverse x and cosec inverse x">
+        </figure>
+    <div class="qa-scroll">
+            <div class="exercise">
+                <p>The graphs of \(y = \operatorname{arcsec} x\) and \(y = \operatorname{arccosec} x\) are shown together below.</p>
+
+                <p>What symmetry do you observe? Use it to state the value of \(\operatorname{arcsec} x + \operatorname{arccosec} x\).</p>
+
+            </div>
+
+            <div class="answer">
+                <p>The average of \(\operatorname{arcsec} x\) and \(\operatorname{arccosec} x\) is \(\displaystyle{\frac{\pi}{4}}\). So</p>
+                \[\operatorname{arcsec} x + \operatorname{arccosec}  x=
+                \frac{\pi}{2}
+                \]
+            </div>
+
+    </div>
+</div>
 
     <!-- Page 12 -->
-    <div class="page" id="page-12" data-reveal-steps>
-        <div class="exercise">
-            Find the differential of \(\operatorname{arcsec} x\).
-        </div>
+    <div class="page pinned-media" id="page-13" data-reveal-steps>
         <figure style="max-width: 100%; margin: 30px auto;">
-            <video autoplay  muted playsinline style="max-width: 100%;"><source src="more_differentials_images/arcsecderiv.mp4" alt="animation of differential of arcsec"></video>
+            <video  autoplay  muted playsinline style="max-width: 100%;"><source src="more_differentials_images/arcsecderiv.mp4" alt="animation of differential of arcsec"></video>
         </figure>
-        <div class="answer">
-            <div class="aligned-eq-block">
-                <span class="aeq-lhs">\(y = \operatorname{arcsec}x \Rightarrow x\)</span>
-                <span class="aeq-op">\(=\)</span>
-                <span class="aeq-rhs">\(\sec y\)</span>
-                <div class="step">
-                    <span class="aeq-lhs">\(\Rightarrow\dfrac{\mathrm{d}x}{\mathrm{d}y}\)</span>
+        <div class="qa-scroll">
+            <div class="exercise">
+                Find the differential of \(\operatorname{arcsec} x\).
+            </div>
+            <div class="answer">
+                <div class="aligned-eq-block">
+                    <span class="aeq-lhs">\(y = \operatorname{arcsec}x \implies x\)</span>
                     <span class="aeq-op">\(=\)</span>
-                    <span class="aeq-rhs">\(\sec y\tan y\)</span>
-                </div>
-                <div class="step">
-                    <span class="aeq-lhs">\(\Rightarrow\dfrac{\mathrm{d}y}{\mathrm{d}x}\)</span>
-                    <span class="aeq-op">\(=\)</span>
-                    <span class="aeq-rhs">\(\pm\dfrac{1}{x\sqrt{1-x^2}}\)</span>
-                </div>
-                <div class="step">
-                    <span class="aeq-full">but gradient is always positive</span>
-                </div>
-                <div class="step">
-                    <span class="aeq-lhs">\(\Rightarrow\dfrac{\mathrm{d}y}{\mathrm{d}x}\)</span>
-                    <span class="aeq-op">\(=\)</span>
-                    <span class="aeq-rhs">\(\dfrac{1}{|x|\sqrt{1-x^2}}=\dfrac{1}{\sqrt{x^2(1-x^2)}}\)</span>
+                    <span class="aeq-rhs">\(\sec y\)</span>
+                    <div class="step">
+                        <span class="aeq-lhs">\(\implies\dfrac{\mathrm{d}x}{\mathrm{d}y}\)</span>
+                        <span class="aeq-op">\(=\)</span>
+                        <span class="aeq-rhs">\(\sec y\tan y\)</span>
+                    </div>
+                    <div class="step">
+                        <span class="aeq-lhs">\(\implies\dfrac{\mathrm{d}y}{\mathrm{d}x}\)</span>
+                        <span class="aeq-op">\(=\)</span>
+                        <span class="aeq-rhs">\(\pm\dfrac{1}{x\sqrt{1-x^2}}\)</span>
+                    </div>
+                    <div class="step">
+                        <span class="aeq-full">but gradient is always positive</span>
+                    </div>
+                    <div class="step">
+                        <span class="aeq-lhs">\(\implies\dfrac{\mathrm{d}y}{\mathrm{d}x}\)</span>
+                        <span class="aeq-op">\(=\)</span>
+                        <span class="aeq-rhs">\(\dfrac{1}{|x|\sqrt{1-x^2}}=\dfrac{1}{\sqrt{x^2(1-x^2)}}\)</span>
+                    </div>
                 </div>
             </div>
+    
         </div>
     </div>
 
     <!-- Page 13 -->
-    <div class="page" id="page-13" data-reveal-steps>
-        <div class="exercise">
-            Find the differential of \(\operatorname{arccosec} x\).
-        </div>
+    <div class="page pinned-media" id="page-14" data-reveal-steps>
         <figure style="max-width: 100%; margin: 30px auto;">
             <video autoplay  muted playsinline style="max-width: 100%;"><source src="more_differentials_images/arccscderiv.mp4" alt="animation of differential of arccsc"></video>
         </figure>
-        <div class="answer">
-            <div class="aligned-eq-block">
-                <span class="aeq-lhs">\(y = \operatorname{arccosec}x \Rightarrow x\)</span>
-                <span class="aeq-op">\(=\)</span>
-                <span class="aeq-rhs">\(\operatorname{cosec} y\)</span>
-                <div class="step">
-                    <span class="aeq-lhs">\(\Rightarrow\dfrac{\mathrm{d}x}{\mathrm{d}y}\)</span>
+        <div class="qa-scroll">
+            <div class="exercise">
+                Find the differential of \(\operatorname{arccosec} x\).
+            </div>
+            <div class="answer">
+                <div class="aligned-eq-block">
+                    <span class="aeq-lhs">\(y = \operatorname{arccosec}x \implies x\)</span>
                     <span class="aeq-op">\(=\)</span>
-                    <span class="aeq-rhs">\(-\operatorname{cosec} y\cot y\)</span>
-                </div>
-                <div class="step">
-                    <span class="aeq-lhs">\(\Rightarrow\dfrac{\mathrm{d}y}{\mathrm{d}x}\)</span>
-                    <span class="aeq-op">\(=\)</span>
-                    <span class="aeq-rhs">\(\pm\dfrac{1}{x\sqrt{1-x^2}}\)</span>
-                </div>
-                <div class="step">
-                    <span class="aeq-full">but gradient is always negative</span>
-                </div>
-                <div class="step">
-                    <span class="aeq-lhs">\(\Rightarrow\dfrac{\mathrm{d}y}{\mathrm{d}x}\)</span>
-                    <span class="aeq-op">\(=\)</span>
-                    <span class="aeq-rhs">\(-\dfrac{1}{|x|\sqrt{1-x^2}}=-\dfrac{1}{\sqrt{x^2(1-x^2)}}\)</span>
+                    <span class="aeq-rhs">\(\operatorname{cosec} y\)</span>
+                    <div class="step">
+                        <span class="aeq-lhs">\(\implies\dfrac{\mathrm{d}x}{\mathrm{d}y}\)</span>
+                        <span class="aeq-op">\(=\)</span>
+                        <span class="aeq-rhs">\(-\operatorname{cosec} y\cot y\)</span>
+                    </div>
+                    <div class="step">
+                        <span class="aeq-lhs">\(\implies\dfrac{\mathrm{d}y}{\mathrm{d}x}\)</span>
+                        <span class="aeq-op">\(=\)</span>
+                        <span class="aeq-rhs">\(\pm\dfrac{1}{x\sqrt{1-x^2}}\)</span>
+                    </div>
+                    <div class="step">
+                        <span class="aeq-full">but gradient is always negative</span>
+                    </div>
+                    <div class="step">
+                        <span class="aeq-lhs">\(\implies\dfrac{\mathrm{d}y}{\mathrm{d}x}\)</span>
+                        <span class="aeq-op">\(=\)</span>
+                        <span class="aeq-rhs">\(-\dfrac{1}{|x|\sqrt{1-x^2}}=-\dfrac{1}{\sqrt{x^2(1-x^2)}}\)</span>
+                    </div>
                 </div>
             </div>
+    
         </div>
     </div>
 
     <!-- Page 14 -->
-    <div class="page" id="page-14" data-reveal-steps>
-        <div class="exercise">
-            Find the differential of \(\operatorname{arccot} x\).
-        </div>
+    <div class="page pinned-media" id="page-15" data-reveal-steps>
         <figure style="max-width: 100%; margin: 30px auto;">
             <video autoplay  muted playsinline style="max-width: 100%;"><source src="more_differentials_images/arccotderiv.mp4" alt="animation of differential of arccot"></video>
         </figure>
-        <div class="answer">
-            <div class="aligned-eq-block">
-                <span class="aeq-lhs">\(y = \operatorname{arccot}x \Rightarrow x\)</span>
-                <span class="aeq-op">\(=\)</span>
-                <span class="aeq-rhs">\(\cot y\)</span>
-                <div class="step">
-                    <span class="aeq-lhs">\(\Rightarrow\dfrac{\mathrm{d}x}{\mathrm{d}y}\)</span>
+        <div class="qa-scroll">
+            <div class="exercise">
+                Find the differential of \(\operatorname{arccot} x\).
+            </div>
+            <div class="answer">
+                <div class="aligned-eq-block">
+                    <span class="aeq-lhs">\(y = \operatorname{arccot}x \implies x\)</span>
                     <span class="aeq-op">\(=\)</span>
-                    <span class="aeq-rhs">\(-\operatorname{cosec}^2 y\)</span>
-                </div>
-                <div class="step">
-                    <span class="aeq-lhs">\(\Rightarrow\dfrac{\mathrm{d}y}{\mathrm{d}x}\)</span>
-                    <span class="aeq-op">\(=\)</span>
-                    <span class="aeq-rhs">\(-\dfrac{1}{\operatorname{cosec}^2 y}=-\dfrac{1}{1+x^2}\)</span>
+                    <span class="aeq-rhs">\(\cot y\)</span>
+                    <div class="step">
+                        <span class="aeq-lhs">\(\implies\dfrac{\mathrm{d}x}{\mathrm{d}y}\)</span>
+                        <span class="aeq-op">\(=\)</span>
+                        <span class="aeq-rhs">\(-\operatorname{cosec}^2 y\)</span>
+                    </div>
+                    <div class="step">
+                        <span class="aeq-lhs">\(\implies\dfrac{\mathrm{d}y}{\mathrm{d}x}\)</span>
+                        <span class="aeq-op">\(=\)</span>
+                        <span class="aeq-rhs">\(-\dfrac{1}{\operatorname{cosec}^2 y}=-\dfrac{1}{1+x^2}\)</span>
+                    </div>
                 </div>
             </div>
+    
         </div>
     </div>
 
-<div class="page" id="page-15" data-reveal-steps>
+<div class="page" id="page-16" data-reveal-steps>
 
             <div class="exercise">
                 <p>Find (using integration by parts) \[\int_1^2 \operatorname{arcsec}x\,\mathrm{d}x\]</p>
@@ -462,11 +517,9 @@
             </div>
             <div class="answer">
                 <div class="aligned-eq-block">
-                    <div class="step">
-                        <span class="aeq-lhs">\(\displaystyle\int_1^2 \operatorname{arcsec}x\,\mathrm{d}x\)</span>
-                        <span class="aeq-op">\(=\)</span>
-                        <span class="aeq-rhs">\(\Big[x\operatorname{arcsec}x\Big]_1^2-\displaystyle\int_1^2 \frac{1}{\sqrt{x^2-1}}\,\mathrm{d}x\)</span>
-                    </div>
+                    <span class="aeq-lhs">\(\displaystyle\int_1^2 \operatorname{arcsec}x\,\mathrm{d}x\)</span>
+                    <span class="aeq-op">\(=\)</span>
+                    <span class="aeq-rhs">\(\Big[x\operatorname{arcsec}x\Big]_1^2-\displaystyle\int_1^2 \frac{1}{\sqrt{x^2-1}}\,\mathrm{d}x\)</span>
                     <div class="step">
                         <span class="aeq-lhs"></span>
                         <span class="aeq-op">\(=\)</span>
@@ -475,7 +528,7 @@
                 </div>
             </div>
     </div>
-<div class="page" id="page-16" data-reveal-steps>
+<div class="page" id="page-17" data-reveal-steps>
 
             <div class="exercise">
                 <p>Find, using integration by parts then substitution (or substitution followed by parts) \[\int_{-2}^{-1} \operatorname{arcsec}x\,\mathrm{d}x\]</p>
@@ -546,11 +599,9 @@
             </div>
             <div class="answer">
                 <div class="aligned-eq-block">
-                    <div class="step">
-                        <span class="aeq-lhs">\(\displaystyle\int_{-2}^{-1} \operatorname{arcsec}x\,\mathrm{d}x\)</span>
-                        <span class="aeq-op">\(=\)</span>
-                        <span class="aeq-rhs">\(\Big[x\operatorname{arcsec}x\Big]_{-2}^{-1}-\displaystyle\int_{-2}^{-1} \frac{1}{\sqrt{x^2-1}}\,\mathrm{d}x\)</span>
-                    </div>
+                    <span class="aeq-lhs">\(\displaystyle\int_{-2}^{-1} \operatorname{arcsec}x\,\mathrm{d}x\)</span>
+                    <span class="aeq-op">\(=\)</span>
+                    <span class="aeq-rhs">\(\Big[x\operatorname{arcsec}x\Big]_{-2}^{-1}-\displaystyle\int_{-2}^{-1} \frac{1}{\sqrt{x^2-1}}\,\mathrm{d}x\)</span>
                     <div class="step">
                         <span class="aeq-lhs"></span>
                         <span class="aeq-op">\(=\)</span>
@@ -559,7 +610,7 @@
                 </div>
             </div>
     </div>
-<div class="page" id="page-17" data-reveal-steps>
+<div class="page" id="page-18" data-reveal-steps>
 
             <div class="exercise">
                 <p>Find (using integration by parts) \[\int_1^2 \operatorname{arccosec}x\,\mathrm{d}x\]</p>
@@ -587,11 +638,9 @@
             </div>
             <div class="answer">
                 <div class="aligned-eq-block">
-                    <div class="step">
-                        <span class="aeq-lhs">\(\displaystyle\int_1^2 \operatorname{arccosec}x\,\mathrm{d}x\)</span>
-                        <span class="aeq-op">\(=\)</span>
-                        <span class="aeq-rhs">\(\Big[x\operatorname{arccosec}x\Big]_1^2+\displaystyle\int_1^2 \frac{1}{\sqrt{x^2-1}}\,\mathrm{d}x\)</span>
-                    </div>
+                    <span class="aeq-lhs">\(\displaystyle\int_1^2 \operatorname{arccosec}x\,\mathrm{d}x\)</span>
+                    <span class="aeq-op">\(=\)</span>
+                    <span class="aeq-rhs">\(\Big[x\operatorname{arccosec}x\Big]_1^2+\displaystyle\int_1^2 \frac{1}{\sqrt{x^2-1}}\,\mathrm{d}x\)</span>
                     <div class="step">
                         <span class="aeq-lhs"></span>
                         <span class="aeq-op">\(=\)</span>
@@ -600,7 +649,7 @@
                 </div>
             </div>
     </div>
-<div class="page" id="page-18" data-reveal-steps>
+<div class="page" id="page-19" data-reveal-steps>
 
             <div class="exercise">
                 <p>Find (using integration by parts) \[\int_{-2}^{-1} \operatorname{arccosec}x\,\mathrm{d}x\]</p>
@@ -628,11 +677,9 @@
             </div>
             <div class="answer">
                 <div class="aligned-eq-block">
-                    <div class="step">
-                        <span class="aeq-lhs">\(\displaystyle\int_{-2}^{-1} \operatorname{arccosec}x\,\mathrm{d}x\)</span>
-                        <span class="aeq-op">\(=\)</span>
-                        <span class="aeq-rhs">\(\Big[x\operatorname{arccosec}x\Big]_{-2}^{-1}+\displaystyle\int_{-2}^{-1} \frac{1}{\sqrt{x^2-1}}\,\mathrm{d}x\)</span>
-                    </div>
+                    <span class="aeq-lhs">\(\displaystyle\int_{-2}^{-1} \operatorname{arccosec}x\,\mathrm{d}x\)</span>
+                    <span class="aeq-op">\(=\)</span>
+                    <span class="aeq-rhs">\(\Big[x\operatorname{arccosec}x\Big]_{-2}^{-1}+\displaystyle\int_{-2}^{-1} \frac{1}{\sqrt{x^2-1}}\,\mathrm{d}x\)</span>
                     <div class="step">
                         <span class="aeq-lhs"></span>
                         <span class="aeq-op">\(=\)</span>
@@ -641,7 +688,7 @@
                 </div>
             </div>
     </div>
-<div class="page" id="page-19" data-reveal-steps>
+<div class="page" id="page-20" data-reveal-steps>
 
         <div class="exercise">
             <p>Find (using integration by parts) \[\int \operatorname{arccot}x\,\mathrm{d}x\]</p>
@@ -673,7 +720,7 @@
 
 
     <!-- Page 20: Congratulations -->
-    <div class="page" id="page-20">
+    <div class="page" id="page-21">
         <div class="welcome-page">
             <h1>Congratulations! You have stuck with me to the very end. That takes persistence, commitment, resilience, dedication, and discipline. You obviously have it all.</h1>
             <div class="welcome-content">
@@ -700,7 +747,7 @@
         <button class="nav-btn" id="firstBtn" onclick="showPage(1)">&#x25C0;&#x25C0;</button>
         <button class="nav-btn" id="prevBtn" onclick="changePage(-1)">Previous</button>
         <span class="page-indicator">
-        Page <input type="number" id="pageInput" value="1" min="1" max="20" onchange="goToPage(this.value)"> of 20
+        Page <input type="number" id="pageInput" value="1" min="1" max="21" onchange="goToPage(this.value)"> of 21
         </span>
         <button class="nav-btn" id="nextBtn" onclick="changePage(1)">Next</button>
         <button class="nav-btn" id="lastBtn" onclick="showPage(totalPages)">&#x25B6;&#x25B6;</button>
