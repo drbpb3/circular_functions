@@ -84,10 +84,26 @@
             overflow-y: visible;
             padding-bottom: 12px;
         }
-        /* Steps inside page-scroll use display:none so the answer box grows as they reveal */
-        .page-scroll .aligned-eq-block .step.step-hidden { display: none; }
         .page.active figure video {
             max-width: 84%;
+        }
+        /* Page 7: tanderiv.mp4 has an older logo drawn into the film itself. The usual logo,
+           on a solid circle of the video's green, sits exactly over it (the film's logo is
+           centred 7.89% across and 85.79% down the picture, 8.3% of its width across).
+           The picture sits inside the video's 4px border + 10px padding. */
+        .logo-cover { position: relative; display: inline-block; max-width: 80%; line-height: 0; }
+        .page.active .logo-cover > video { max-width: 100%; }
+        .logo-cover::after {
+            content: '';
+            position: absolute;
+            left: calc(14px + (100% - 28px) * 0.0789);
+            top: calc(14px + (100% - 28px) * 0.8579);
+            width: calc((100% - 28px) * 0.0875);
+            aspect-ratio: 1;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: url('darklogo_circle_small.png') center / contain no-repeat, #2d5a27;
+            pointer-events: none;
         }
     </style>
 </head>
@@ -340,7 +356,7 @@
             This video demonstrates the differential of \(\tan x\).
         </div>
         <figure>
-            <video autoplay muted playsinline style="max-width: 80%"><source src="more_differentials_images/tanderiv.mp4" alt="animation of differential of tan"></video>
+            <span class="logo-cover"><video autoplay muted playsinline><source src="more_differentials_images/tanderiv.mp4" alt="animation of differential of tan"></video></span>
         </figure>
         <div class="page-scroll">
             <div class="exercise">
@@ -653,10 +669,12 @@ document.querySelectorAll('video').forEach(function (v) {
                 }
             }
             // When an answer inside .page-scroll is revealed, also show its first step immediately
-            // (but not when the video is also resuming on this same nav event)
+            // (but not when the video is also resuming on this same nav event, and not when the
+            // answer's first line already sits outside the steps, so it shows with the box)
             if (next.classList.contains('answer') && next.closest('.page-scroll') &&
                     revealQueue.length > 0 && revealQueue[0].classList.contains('step') &&
                     revealQueue[0].closest('.answer') === next &&
+                    !revealQueue[0].previousElementSibling &&
                     !(videoResumeNode !== null && revealsUntilResume === 0)) {
                 const firstStep = revealQueue.shift();
                 firstStep.classList.remove('step-hidden');

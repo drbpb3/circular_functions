@@ -314,17 +314,10 @@
         </div>
     </div>
 
-    <!-- Page 12: scene8 -->
+    <!-- Page 12: scene6 then scene8, joined into one video (the text appears as scene8 begins) -->
     <div class="page" id="page-12">
         <figure>
-            <video autoplay muted playsinline src="compound_images/compound_0011_scene6.mp4"></video>
-        </figure>
-    </div>
-
-    <!-- Page 13: scene8 -->
-    <div class="page" id="page-13">
-        <figure>
-            <video autoplay muted playsinline src="compound_images/compound_0012_scene8.mp4"></video>
+            <video autoplay muted playsinline src="compound_images/compound_0011_scene6_8.mp4" data-intro-at="20.87"></video>
         </figure>
         <div class="intro">
             <p>Now we can write the blue vector in two ways.</p>
@@ -333,8 +326,9 @@
 
     </div>
 
-    <!-- Page 14 -->
-    <div class="page" id="page-14" data-reveal-steps>
+    <!-- Page 13 -->
+    <div class="page" id="page-13" data-reveal-steps>
+        <div class="page-scroll">
         <div class="exercise">
             <p>Now we have established that</p>
             \begin{align*}
@@ -350,7 +344,6 @@
             \end{align*}
 
         </div>
-        <div class="page-scroll">
         <div class="answer">
             <div class="aligned-eq-block">
                 <span class="aeq-lhs">\(\sin(A-B)\)</span>
@@ -408,8 +401,9 @@
         </div>
     </div>
 
-    <!-- Page 15 -->
-    <div class="page" id="page-15" data-reveal-steps>
+    <!-- Page 14 -->
+    <div class="page" id="page-14" data-reveal-steps>
+        <div class="page-scroll">
         <div class="exercise">
             <p>By putting \(\sin(A+B)\) and \(\sin(A-B)\) together, find formulas for \(\sin A\cos B\) and \(\cos A\sin B\)</p>
         </div>
@@ -453,11 +447,13 @@
                 </div>
             </div>
         </div>
+    </div>
     
     
 
-    <!-- Page 16 -->
-    <div class="page" id="page-16" data-reveal-steps>
+    <!-- Page 15 -->
+    <div class="page" id="page-15" data-reveal-steps>
+        <div class="page-scroll">
         <div class="exercise">
             <p>By putting \(\cos(A+B)\) and \(\cos(A-B)\) together, find formulas for \(\cos A\cos B\) and \(\sin A\sin B\)</p>
         </div>
@@ -500,10 +496,11 @@
                 </div>
             </div>
         </div>
+        </div>
     </div>
 
-    <!-- Page 17: End -->
-    <div class="page" id="page-17">
+    <!-- Page 16: End -->
+    <div class="page" id="page-16">
         <div class="welcome-page">
             <h1>Congratulations!</h1>
             <div class="welcome-content">
@@ -528,7 +525,7 @@
     <button class="nav-btn" id="firstBtn" onclick="showPage(1)">&#x25C0;&#x25C0;</button>
     <button class="nav-btn" id="prevBtn" onclick="changePage(-1)">Previous</button>
     <span class="page-indicator">
-        Page <input type="number" id="pageInput" value="1" min="1" max="17" onchange="goToPage(this.value)"> of 17
+        Page <input type="number" id="pageInput" value="1" min="1" max="16" onchange="goToPage(this.value)"> of 16
     </span>
     <button class="nav-btn" id="nextBtn" onclick="changePage(1)">Next</button>
     <button class="nav-btn" id="lastBtn" onclick="showPage(totalPages)">&#x25B6;&#x25B6;</button>
@@ -1277,6 +1274,26 @@ document.addEventListener('DOMContentLoaded', function () {
                 revealQueue = [];
                 visibleVideo.play().catch(() => {});
                 setupPage12(visibleVideo, p12intro1, p12exercise, p12answer, p12intro3);
+            } else if (visibleVideo && forwardVisit && visibleVideo.dataset.introAt) {
+                // joined video (page 12): its text box appears when the second part begins
+                const at = parseFloat(visibleVideo.dataset.introAt);
+                const intro = page.querySelector('.intro');
+                if (intro) {
+                    intro.classList.add('div-hidden');
+                    revealQueue = revealQueue.filter(el => el !== intro);
+                    const v = visibleVideo;
+                    activeTimeHandlerVid = v;
+                    activeTimeHandlerRef = function () {
+                        if (v.currentTime < at) return;
+                        v.removeEventListener('timeupdate', activeTimeHandlerRef);
+                        activeTimeHandlerVid = null; activeTimeHandlerRef = null;
+                        intro.classList.remove('div-hidden');
+                        intro.classList.add('div-revealed');
+                        setTimeout(() => intro.classList.remove('div-revealed'), 400);
+                    };
+                    v.addEventListener('timeupdate', activeTimeHandlerRef);
+                }
+                visibleVideo.play().catch(() => {});
             } else if (visibleVideo && forwardVisit) {
                 if (visibleVideo.dataset.playbackRate) visibleVideo.playbackRate = parseFloat(visibleVideo.dataset.playbackRate);
                 visibleVideo.play().catch(() => {});
