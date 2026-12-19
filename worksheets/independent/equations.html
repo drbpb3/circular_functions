@@ -68,7 +68,8 @@
         /* Images stay fixed at the top while content below them scrolls */
         .page.active > figure,
         .page.active > .image-stack,
-        .page.active > .two-column {
+        .page.active > .two-column,
+        .page.active > .sticky-row {
             position: sticky;
             top: 0;
             background: #fafafa;
@@ -292,7 +293,7 @@
         </div>
         
         </div>
-        <div style="display: flex; justify-content: space-between;">
+        <div class="sticky-row" style="display: flex; justify-content: space-between;">
             <figure style="flex: 1; margin: 0 10px;">
                 <img src="equations_images/image8.png" alt="Unit circle with x = -0.7 line" style="max-width: 100%;">
             </figure>
@@ -394,7 +395,7 @@
             <span style="flex: 1; text-align: center;">\(\alpha - 360\)</span>
         </div>
         </div>
-        <div style="display: flex; justify-content: space-between;">
+        <div class="sticky-row" style="display: flex; justify-content: space-between;">
             <figure style="flex: 1; margin: 0 10px;">
                 <img src="equations_images/image11.png" alt="Unit circle with x = -0.7 line" style="max-width: 100%;">
             </figure>

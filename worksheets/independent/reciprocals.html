@@ -40,14 +40,14 @@
     <style>
         video { cursor: pointer; }
         .nav-prompt.nav-blocked { opacity: 0 !important; animation: none !important; pointer-events: none !important; }
-        #page-2.active, #page-4.active, #page-5.active, #page-6.active {
+        #page-2.active, #page-3.active, #page-4.active, #page-5.active, #page-6.active {
             display: flex;
             flex-direction: column;
             height: calc(100vh - 40px);
             overflow: hidden;
             padding-bottom: 0;
         }
-        #page-4.active figure, #page-5.active figure, #page-6.active figure { flex-shrink: 0; }
+        #page-3.active figure, #page-4.active figure, #page-5.active figure, #page-6.active figure { flex-shrink: 0; }
         /* Page 2: keep the heading and the whole video on screen; the
            exercise/intro divs scroll in the area beneath it */
         #page-2.active > h2, #page-2.active > figure { flex-shrink: 0; }
@@ -76,6 +76,7 @@
             padding-bottom: 80px;
         }
     </style>
+    <script src="video-controls.js"></script>
 </head>
 <body oncontextmenu="return false;">
 
@@ -108,8 +109,6 @@
     <!-- Page 2: Overview animation -->
     <div class="page" id="page-2">
         
-        <h2 class="chapter">Reciprocal circular functions</h2>
-
         <figure>
             <video id="p2-video" src="reciprocals_images/seccsccot.mp4" autoplay playsinline style="width:100%;max-width:100%;"></video>
         </figure>
@@ -136,13 +135,15 @@
         <figure>
             <img src="reciprocals_images/image1.png" alt="unit circle with new functions" style="max-width: 100%">
         </figure>
+        <div class="qa-scroll">
         <div class="exercise">
-            <p>What would Pythagoras say about each of the right-angled triangles in this diagram?.</p>
+            <p>What would Pythagoras say about each of the right-angled triangles in this diagram?</p>
         </div>
         <div class="answer">
             <div class="step">\[1+\tan^2\theta=\sec^2\theta\]</div>
             <div class="step">\[1+\cot^2\theta=\mathrm{cosec}^2\,\theta\]</div>
             <div class="step">\[\mathrm{cosec}^2\,\theta+\sec^2\theta=(\tan\theta+\cot\theta)^2\]</div>
+        </div>
         </div>
     </div>
     <!-- Page 4: graphs1 -->
@@ -592,6 +593,15 @@ document.addEventListener('DOMContentLoaded', function () {
                         }
                     };
                     v.addEventListener('timeupdate', stopFn);
+                    // timeupdate only comes about four times a second (late by up to a second
+                    // at double speed), so also check on every frame where the browser allows
+                    if (v.requestVideoFrameCallback) {
+                        const tick = function () {
+                            if (v.currentTime >= stopTime) { stopFn(); return; }
+                            v.requestVideoFrameCallback(tick);
+                        };
+                        v.requestVideoFrameCallback(tick);
+                    }
                 }
             });
             // Play on-reveal audio

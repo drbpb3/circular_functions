@@ -69,6 +69,7 @@
         }
         .nav-prompt.nav-blocked { opacity: 0 !important; animation: none !important; pointer-events: none !important; }
     </style>
+    <script src="video-controls.js"></script>
 </head>
 <body oncontextmenu="return false;">
 
@@ -101,14 +102,12 @@
     <!-- Page 2: Overview animation -->
     <div class="page" id="page-2" data-page-name="overview">
         <audio src="graphs_audio/audio1.mp3"></audio>
-        <h2 class="chapter">Graphs of the circular functions</h2>
-
         <div class="intro">
             <p>You know only too well that we can draw graphs like \(y=\sin x\), \(y=\cos x\), and \(y=\tan x\). The question is, what is the relationship between these graphs and the unit circle? You can watch a fancy animation like this</p>
         </div>
 
         <figure>
-            <video id="p2-video" src="graphs_images/graphsfromcircle.mp4" autoplay playsinline style="width:100%;"></video>
+            <video id="p2-video" data-logo="cover" src="graphs_images/graphsfromcircle.mp4" autoplay playsinline style="width:100%;"></video>
         </figure>
 
         <div class="intro reveal-instant" id="p2-second-intro">
@@ -125,7 +124,7 @@
         </div>
 
         <figure>
-            <video id="p3-video" src="graphs_images/singraph.mp4" playsinline style="width:100%;"></video>
+            <video id="p3-video" data-logo src="graphs_images/singraph.mp4" playsinline style="width:100%;"></video>
         </figure>
         <div class="qa-exercises">
 
@@ -164,7 +163,7 @@
         </div>
 
         <figure>
-            <video id="p4-video" src="graphs_images/cosgraph.mp4" autoplay playsinline style="width:100%;"></video>
+            <video id="p4-video" data-logo src="graphs_images/cosgraph.mp4" autoplay playsinline style="width:100%;"></video>
         </figure>
 
         <div class="qa-exercises">
@@ -200,7 +199,7 @@
         </div>
 
         <figure>
-            <video id="p5-video" src="graphs_images/tangraph.mp4" autoplay playsinline style="width:100%;"></video>
+            <video id="p5-video" data-logo src="graphs_images/tangraph.mp4" autoplay playsinline style="width:100%;"></video>
         </figure>
         <div class="exercise reveal-instant div-hidden" id="p5-ex1">
             <p>How does the position of the blue cross on the \(y\) axis relate to the yellow radius?</p>
@@ -221,7 +220,7 @@
     <div class="page" id="page-6" data-page-name="sin-symmetry">
         
         <figure>
-            <video id="p6-video" src="graphs_images/sintransformations.mp4" playsinline style="max-width:84%;"></video>
+            <video id="p6-video" data-logo src="graphs_images/sintransformations.mp4" playsinline style="max-width:84%;"></video>
         </figure>
         <div class="qa-exercises">
             <div class="exercise reveal-instant div-hidden" id="p6-ex1">
@@ -253,7 +252,7 @@
     <div class="page" id="page-7" data-page-name="cos-symmetry">
 
         <figure>
-            <video id="p7-video" src="graphs_images/costransformations.mp4" playsinline style="max-width:84%;"></video>
+            <video id="p7-video" data-logo src="graphs_images/costransformations.mp4" playsinline style="max-width:84%;"></video>
         </figure>
         <div class="qa-exercises">
             <div class="exercise reveal-instant div-hidden" id="p7-ex1">
@@ -284,7 +283,7 @@
     <!-- Page 8: tan symmetry -->
     <div class="page" id="page-8" data-page-name="tan-symmetry">
         <figure>
-            <video id="p8-video" src="graphs_images/tantransformations.mp4" playsinline style="max-width:84%;"></video>
+            <video id="p8-video" data-logo src="graphs_images/tantransformations.mp4" playsinline style="max-width:84%;"></video>
         </figure>
         <div class="qa-exercises">
             <div class="exercise reveal-instant div-hidden" id="p8-ex1">
