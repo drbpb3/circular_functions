@@ -564,19 +564,19 @@ li {
     color: rgba(44, 62, 80, 0.8);
 }
 
-/* Mobile nav bar: lighter background, hide prev/next (side arrows cover those) */
+/* Mobile nav bar: lighter background; single-arrow previous/next buttons (one page at a
+   time), no jump-to-first/last buttons */
 .touch-device .navigation {
     background: rgba(44, 62, 80, 0.75);
 }
 
-.touch-device #prevBtn,
-.touch-device #nextBtn {
+.touch-device #firstBtn,
+.touch-device #lastBtn {
     display: none;
 }
 
-/* First/last buttons transparent on mobile so emoji box blends into nav bar */
-.touch-device #firstBtn,
-.touch-device #lastBtn {
+.touch-device #prevBtn,
+.touch-device #nextBtn {
     background: transparent;
 }
 
@@ -798,6 +798,31 @@ mjx-container[display="true"] {
     line-height: 1;
     color: var(--accent);
 }
+/* Phones: the Next icon (logo and arrow) sits in the top-right corner, matching the back
+   button in the top-left: same height, same inset, same slate background. It pulses
+   gently so it catches the eye when it's time to go on. Tablets and computers keep it
+   at the right-hand edge, halfway down. */
+@media (max-width: 600px) {
+    .touch-device .nav-prompt {
+        top: max(15px, env(safe-area-inset-top));
+        right: max(15px, env(safe-area-inset-right));
+        transform: none;
+        height: 40px;
+        box-sizing: border-box;
+        padding: 0 13px 0 6px;
+        gap: 5px;
+        background: rgba(44, 62, 80, 0.85);
+        border-radius: 20px;
+        z-index: 1001;
+        animation: navPromptPulsePhone 2s ease-in-out infinite;
+    }
+    .touch-device .nav-prompt__logo { width: 28px; height: 28px; }
+    .touch-device .nav-prompt__arrow { color: white; font-size: 1em; }
+}
+@keyframes navPromptPulsePhone {
+    0%, 100% { opacity: 0.55; }
+    50%       { opacity: 1; }
+}
 @keyframes navPromptPulse {
     0%, 100% { opacity: 0.1; }
     50%       { opacity: 0.9; }
@@ -824,7 +849,7 @@ mjx-container[display="true"] {
 /* ── pinned (sticky) video ──
    Wrap a page's <figure><video> in <div class="sticky-video"> to keep the video
    at the top of the screen while the divs below it scroll underneath. Used with the
-   video-cue / page hand-over scripts in definitions_new.html. */
+   video-cue / page hand-over scripts in definitions.html. */
 .sticky-video {
     position: sticky;
     top: 0;

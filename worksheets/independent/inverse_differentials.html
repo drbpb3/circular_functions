@@ -460,13 +460,6 @@
 
 <script src="navigation.js"></script>
 <script>
-document.querySelectorAll('video').forEach(function (v) {
-    v.addEventListener('click', function () {
-        v.controls = true;
-        v.play();
-    }, { once: true });
-});
-
 // data-stop: pause a video once it reaches a given time, until something
 // (data-resume-video, below) explicitly resumes it.
 document.querySelectorAll('video[data-stop]').forEach(function (video) {

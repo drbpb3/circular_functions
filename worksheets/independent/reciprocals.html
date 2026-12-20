@@ -279,13 +279,6 @@
 
 <script src="navigation.js"></script>
 <script>
-document.querySelectorAll('video').forEach(function (v) {
-    v.addEventListener('click', function () {
-        v.controls = true;
-        v.play();
-    }, { once: true });
-});
-
 // Page 2: three-stage pause sequence
 var p2waitingForExercise = false;
 var p2waitingForResume = false;

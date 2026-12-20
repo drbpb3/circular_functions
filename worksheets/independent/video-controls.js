@@ -116,7 +116,10 @@
         const p = pictureBox(v);
         t.btn.style.zIndex = z;
         t.btn.style.left = (p.x + p.w - 8) + 'px';
-        t.btn.style.top = (p.y + 8) + 'px';
+        // On phones the Next icon sits in the screen's top-right corner, so the button
+        // goes to the picture's bottom-right corner instead, out of its way
+        const phone = document.body.classList.contains('touch-device') && window.matchMedia('(max-width: 600px)').matches;
+        t.btn.style.top = (phone ? p.y + p.h - 8 - (t.btn.offsetHeight || 26) : p.y + 8) + 'px';
         if (t.logo) {
             t.logo.style.zIndex = z;
             if (t.logo.classList.contains('video-logo-cover')) {
@@ -176,7 +179,8 @@
 
     // ── 3. Next only when the video has stopped ──
     function videoPlaying() {
-        return Array.from(document.querySelectorAll('.page.active video')).some(function (v) {
+        // (a video shown full screen on a phone counts too)
+        return Array.from(document.querySelectorAll('.page.active video, .lightbox-holder video')).some(function (v) {
             const background = v.loop && !v.hasAttribute('data-pause-at') && !v.hasAttribute('data-stop');
             return !v.paused && !v.ended && !background && v.offsetWidth > 0;
         });
@@ -199,10 +203,10 @@
             e.stopImmediatePropagation();
         }
     }, true);
-    // The pulsing logo and the touch-screen side arrow
+    // The pulsing logo, the touch-screen side arrow and the phone bottom bar's single arrow
     window.addEventListener('click', function (e) {
         if (!videoPlaying()) return;
-        if (e.target.closest && e.target.closest('.nav-prompt, .side-nav-next')) {
+        if (e.target.closest && e.target.closest('.nav-prompt, .side-nav-next, .touch-device #nextBtn')) {
             e.preventDefault();
             e.stopImmediatePropagation();
         }

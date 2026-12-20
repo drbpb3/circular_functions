@@ -133,6 +133,7 @@ function hideNavPromptTemporarily() {
 }
 
 function showPage(pageNum) {
+    if (window.closeVideoLightbox) window.closeVideoLightbox();
     if (nav) nav.classList.remove('visible');
     // Stop audio from the previous page
     if (currentAudio) {
@@ -306,6 +307,7 @@ document.addEventListener('DOMContentLoaded', function() {
     navPrompt.appendChild(promptLogo);
     navPrompt.appendChild(promptArrow);
     navPrompt.addEventListener('click', function() {
+        if (window.closeVideoLightbox) window.closeVideoLightbox();
         hideNavPromptTemporarily();
         changePage(1);
     });
@@ -448,10 +450,13 @@ if (nav) {
     document.body.appendChild(prevArrow);
     document.body.appendChild(nextArrow);
 
-    const scrollIndicator = document.createElement('div');
-    scrollIndicator.className = 'scroll-down-indicator';
-    scrollIndicator.innerHTML = '&#x25BE;';
-    document.body.appendChild(scrollIndicator);
+    // The bottom bar's Previous/Next become single arrows (first/last are hidden by the CSS)
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    if (prevBtn) { prevBtn.innerHTML = '&#x25C0;'; prevBtn.setAttribute('aria-label', 'Previous page'); }
+    if (nextBtn) { nextBtn.innerHTML = '&#x25B6;'; nextBtn.setAttribute('aria-label', 'Next page'); }
+
+    // (The bouncing scroll-down arrow at the bottom of the screen has been retired)
 
     window.addEventListener('scroll', updateScrollIndicator, { passive: true });
 
@@ -471,6 +476,7 @@ if (nav) {
 
         if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > minSwipeDistance) {
             if (deltaX < 0) {
+                if (window.closeVideoLightbox) window.closeVideoLightbox();
                 hideNavPromptTemporarily();
                 changePage(1);   // Swipe left → next page
             } else {
@@ -494,32 +500,37 @@ if (nav) {
         overlay.appendChild(closeBtn);
 
         var inner = document.createElement('div');
-        inner.style.cssText = 'max-width:95vw;max-height:90vh;display:flex;align-items:center;justify-content:center;';
+        inner.className = 'lightbox-holder';
+        inner.style.cssText = 'position:relative;max-width:95vw;max-height:90vh;display:flex;align-items:center;justify-content:center;';
         overlay.appendChild(inner);
         document.body.appendChild(overlay);
 
-        var lbVideo = null;
+        // A video is not copied: the page's own video is lifted into the overlay and put
+        // back when it closes, so it keeps its place in the film, its pause points, stop
+        // and start times, its speed, and the page's rules about when Next works
+        var lifted = null;   // { video, marker, style }
+
+        function putVideoBack() {
+            if (!lifted) return;
+            var L = lifted;
+            lifted = null;
+            if (L.marker.parentNode) L.marker.parentNode.replaceChild(L.video, L.marker);
+            if (L.style === null) L.video.removeAttribute('style'); else L.video.setAttribute('style', L.style);
+            L.video.dispatchEvent(new Event('playing')); // video-controls.js: put its button back too
+        }
 
         function openLightbox(el) {
+            putVideoBack();
             inner.innerHTML = '';
-            lbVideo = null;
             if (el.tagName === 'VIDEO') {
-                var v = document.createElement('video');
-                v.style.cssText = 'max-width:95vw;max-height:85vh;border-radius:8px;';
-                v.muted = true;
-                v.loop = el.loop;
-                v.controls = true;
-                var srcEl = el.querySelector('source');
-                if (srcEl) {
-                    var s = document.createElement('source');
-                    s.src = srcEl.src;
-                    v.appendChild(s);
-                } else if (el.src) {
-                    v.src = el.src;
-                }
-                inner.appendChild(v);
-                lbVideo = v;
-                v.play().catch(function () {});
+                var marker = document.createComment('video shown full screen');
+                lifted = { video: el, marker: marker, style: el.getAttribute('style') };
+                el.parentNode.replaceChild(marker, el);
+                el.setAttribute('style', 'display:block;width:auto;height:auto;max-width:95vw;max-height:85vh;' +
+                    'margin:0;padding:0;border:0;border-radius:8px;box-shadow:none;background:transparent;object-fit:contain;');
+                inner.appendChild(el);
+                el.play().catch(function () {});   // carries on from where it was
+                el.dispatchEvent(new Event('playing'));
             } else {
                 var img = document.createElement('img');
                 img.src = el.src;
@@ -535,9 +546,11 @@ if (nav) {
         function closeLightbox() {
             overlay.style.opacity = '0';
             overlay.style.pointerEvents = 'none';
-            if (lbVideo) { lbVideo.pause(); lbVideo = null; }
-            setTimeout(function () { inner.innerHTML = ''; }, 250);
+            putVideoBack();
+            setTimeout(function () { if (!lifted) inner.innerHTML = ''; }, 250);
         }
+        // a page change closes it first, so the video goes back to its own page
+        window.closeVideoLightbox = function () { if (lifted) closeLightbox(); };
 
         closeBtn.addEventListener('click', function (e) { e.stopPropagation(); closeLightbox(); });
         overlay.addEventListener('click', closeLightbox);

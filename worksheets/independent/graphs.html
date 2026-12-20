@@ -340,13 +340,6 @@
  
 <script src="navigation.js"></script>
 <script>
-document.querySelectorAll('video').forEach(function (v) {
-    v.addEventListener('click', function () {
-        v.controls = true;
-        v.play();
-    }, { once: true });
-});
-
 var p2videoEnded = false;
 
 // Page 3: flag set when video pauses at 13s, cleared on resume or page change
