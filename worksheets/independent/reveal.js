@@ -297,9 +297,11 @@
         if (videoCue.waiting) {
             videoCue.waiting = false;
             videoCue.video.play().catch(() => {});
-        } else {
-            pauseAtNextCue(videoCue);
+        } else if (videoCue.video.paused || videoCue.video.ended) {
+            // stopped somewhere other than a pause point: carry on playing
+            videoCue.video.play().catch(() => {});
         }
+        // while it plays, Next does nothing: it waits for the next pause point
         return true;
     }
 
@@ -333,6 +335,47 @@
         to.style.opacity = '1';
     }
 
+    // A still of a video's current frame, taken just before it moves to the next page.
+    // The browser can take a frame or so to paint a video in its new place, which shows
+    // as a blink; the still covers it until the video has drawn itself again.
+    function takeStill(video) {
+        if (!video || !video.videoWidth) return null;
+        const c = document.createElement('canvas');
+        c.width = video.videoWidth; c.height = video.videoHeight;
+        try { c.getContext('2d').drawImage(video, 0, 0, c.width, c.height); } catch (e) { return null; }
+        c.style.cssText = 'position:absolute;pointer-events:none;z-index:2;';
+        return c;
+    }
+    function coverUntilDrawn(video, still) {
+        if (!still || !video.parentNode) return;
+        const parent = video.parentNode;
+        if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+        // over the picture itself, allowing for padding and letterboxing (object-fit: contain)
+        const cs = getComputedStyle(video);
+        const padL = parseFloat(cs.paddingLeft) || 0, padT = parseFloat(cs.paddingTop) || 0;
+        let x = video.offsetLeft + video.clientLeft + padL, y = video.offsetTop + video.clientTop + padT;
+        let w = video.clientWidth - padL - (parseFloat(cs.paddingRight) || 0);
+        let h = video.clientHeight - padT - (parseFloat(cs.paddingBottom) || 0);
+        const ar = still.width / still.height;
+        if (w / h > ar) { const pw = h * ar; x += (w - pw) / 2; w = pw; } else { const ph = w / ar; y += (h - ph) / 2; h = ph; }
+        Object.assign(still.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px', borderRadius: cs.borderRadius });
+        parent.appendChild(still);
+        // Remove it once the video has drawn two frames of its own, and not before 100 ms
+        const t0 = performance.now();
+        let done = false;
+        function remove() {
+            if (done) return; done = true;
+            const wait = Math.max(0, 100 - (performance.now() - t0));
+            setTimeout(() => requestAnimationFrame(() => still.remove()), wait);
+        }
+        if (video.requestVideoFrameCallback) {
+            video.requestVideoFrameCallback(() => video.requestVideoFrameCallback(remove));
+        } else {
+            video.addEventListener('timeupdate', remove, { once: true });
+        }
+        setTimeout(remove, 800);
+    }
+
     // Returns true if it has taken over the move to the next page
     function continueVideoAdvance() {
         if (transitioning) return true;
@@ -351,9 +394,11 @@
         setTimeout(function () {
             transitioning = false;
             restore();
+            const still = takeStill(fromV);
             swapVideos(fromV, toV);
             fromV.setAttribute('data-carried', ''); // tells navigation.js not to reload it
             showWithoutPageFade(to, nextNum);
+            coverUntilDrawn(fromV, still);
             fromV.play().catch(() => {});
         }, FADE);
         return true;
@@ -371,6 +416,31 @@
         const preloaded = toV.dataset.preloaded === '1';
         delete toV.dataset.preloaded;
         if (!preloaded) loadFresh(toV);
+
+        // No cross-fade: leave the incoming video where it is (moving a video makes Safari
+        // blank it for a moment). A still of the outgoing frame covers it while the pages
+        // swap, and it starts playing underneath.
+        if (!xfade) {
+            let swapped = false;
+            const swapNow = function () {
+                if (swapped) return;
+                swapped = true;
+                const start = Number(toV.dataset.start) || 0;
+                if (Math.abs(toV.currentTime - start) > 0.05) toV.currentTime = start;
+                const still = takeStill(fromV);
+                transitioning = false;
+                restore();
+                toV.setAttribute('data-carried', ''); // tells navigation.js not to reload it
+                showWithoutPageFade(to, nextNum);
+                coverUntilDrawn(toV, still);
+                toV.play().catch(() => {});
+            };
+            // HAVE_CURRENT_DATA or better: a frame is ready to show
+            if (toV.readyState >= 2) swapNow();
+            else toV.addEventListener('loadeddata', swapNow, { once: true });
+            setTimeout(swapNow, 5000); // don't hang for ever if the video never loads
+            return true;
+        }
 
         // Lay it over the outgoing video, invisible to start with
         const home = toV.parentNode, homeNext = toV.nextSibling;
@@ -394,12 +464,14 @@
         function finish() {
             transitioning = false;
             restore();
+            const still = takeStill(toV);
             home.insertBefore(toV, homeNext);
             toV.classList.remove('xfade-overlay');
             toV.style.transition = '';
             toV.style.opacity = '';
             toV.setAttribute('data-carried', ''); // tells navigation.js not to reload it
             showWithoutPageFade(to, nextNum);
+            coverUntilDrawn(toV, still);
         }
         // HAVE_CURRENT_DATA or better: a frame is ready to show
         if (toV.readyState >= 2) begin();

@@ -17,7 +17,8 @@
 // 3. Next only when the video has stopped
 //    While a video on the page is playing, the pulsing logo on the right is hidden, and
 //    the right arrow / space bar, swipe left and the touch-screen side arrow do nothing.
-//    They come back when it pauses or ends. Looping videos don't count. The page buttons
+//    They come back when it pauses or ends. Looping background animations don't count,
+//    but a looping video with pause points (data-pause-at or data-stop) does. The page buttons
 //    in the bar at the bottom always work, as a way out.
 //
 // 4. Logos
@@ -37,18 +38,25 @@
 
     // Scripts set playbackRate as usual; the video actually plays at that speed times the
     // button's multiplier, and reading playbackRate gives back the page's own speed
+    // (if a browser won't allow this, the speed button is left out and everything else still works)
     const proto = HTMLMediaElement.prototype;
-    const native = Object.getOwnPropertyDescriptor(proto, 'playbackRate');
+    let native = null;
     const base = new WeakMap();
-    Object.defineProperty(proto, 'playbackRate', {
-        configurable: true,
-        get() { return base.has(this) ? base.get(this) : native.get.call(this); },
-        set(v) { base.set(this, v); native.set.call(this, v * mult); }
-    });
+    try {
+        const d = Object.getOwnPropertyDescriptor(proto, 'playbackRate');
+        if (d && d.get && d.set && d.configurable) {
+            Object.defineProperty(proto, 'playbackRate', {
+                configurable: true,
+                get() { return base.has(this) ? base.get(this) : d.get.call(this); },
+                set(v) { base.set(this, v); d.set.call(this, v * mult); }
+            });
+            native = d;
+        }
+    } catch (e) { native = null; }
     // load() puts a video back to its default speed
     document.addEventListener('loadstart', function (e) {
         const v = e.target;
-        if (v.tagName !== 'VIDEO') return;
+        if (v.tagName !== 'VIDEO' || !native) return;
         base.set(v, v.defaultPlaybackRate);
         native.set.call(v, v.defaultPlaybackRate * mult);
     }, true);
@@ -56,7 +64,7 @@
     const tracked = []; // { video, btn, logo }
 
     function applySpeed() {
-        document.querySelectorAll('video').forEach(function (v) {
+        if (native) document.querySelectorAll('video').forEach(function (v) {
             const b = base.has(v) ? base.get(v) : native.get.call(v);
             base.set(v, b);
             native.set.call(v, b * mult);
@@ -128,7 +136,10 @@
     function placeAll() { tracked.forEach(place); }
 
     function track(v) {
-        if (v.closest('.no-video-controls') || v.hasAttribute('data-no-speed')) return;
+        if (!native || v.closest('.no-video-controls') || v.hasAttribute('data-no-speed')) {
+            trackTiming(v);
+            return;
+        }
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'speed-btn';
@@ -145,8 +156,11 @@
             v.addEventListener(ev, function () { place(t); });
         });
         place(t);
+        trackTiming(v);
+    }
 
-        // ── 2. timing: a 'timeupdate' on every frame while it plays ──
+    // ── 2. timing: a 'timeupdate' on every frame while it plays ──
+    function trackTiming(v) {
         if (v.requestVideoFrameCallback) {
             let ticking = false;
             const tick = function () {
@@ -163,7 +177,8 @@
     // ── 3. Next only when the video has stopped ──
     function videoPlaying() {
         return Array.from(document.querySelectorAll('.page.active video')).some(function (v) {
-            return !v.paused && !v.ended && !v.loop && v.offsetWidth > 0;
+            const background = v.loop && !v.hasAttribute('data-pause-at') && !v.hasAttribute('data-stop');
+            return !v.paused && !v.ended && !background && v.offsetWidth > 0;
         });
     }
     function updatePlaying() {
@@ -178,7 +193,7 @@
     window.addEventListener('keydown', function (e) {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
         const typing = e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA');
-        if (!typing && (e.key === 's' || e.key === 'S') && tracked.length) { e.preventDefault(); toggleSpeed(); return; }
+        if (!typing && (e.key === 's' || e.key === 'S') && tracked.length && native) { e.preventDefault(); toggleSpeed(); return; }
         if (!typing && (e.key === ' ' || e.key === 'ArrowRight') && videoPlaying()) {
             e.preventDefault();
             e.stopImmediatePropagation();
@@ -203,8 +218,10 @@
     }, { capture: true, passive: true });
 
     document.addEventListener('DOMContentLoaded', function () {
-        document.querySelectorAll('.page video').forEach(track);
-        applySpeed();
+        document.querySelectorAll('.page video').forEach(function (v) {
+            try { track(v); } catch (e) { console.error('video-controls:', e); }
+        });
+        try { applySpeed(); } catch (e) { console.error('video-controls:', e); }
         updatePlaying();
         window.addEventListener('resize', placeAll);
         // pages fade in and boxes reveal: settle positions once they have
