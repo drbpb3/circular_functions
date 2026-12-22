@@ -75,6 +75,45 @@
             background: #fafafa;
             z-index: 5;
         }
+        /* a narrow stuck image stack gets a full-width band of page colour, so the
+           boxes scrolling underneath don't show at its sides */
+        .page.active > .image-stack {
+            padding-bottom: 10px;
+            box-shadow: 0 0 0 100vmax #fafafa;
+            clip-path: inset(0 -100vmax);
+        }
+        /* phones: the rows of five options on two lines (three, then two) */
+        @media (max-width: 600px) {
+            .answer-options[style*="flex"] { flex-wrap: wrap; justify-content: center; row-gap: 18px; padding-left: 0; }
+            .answer-options[style*="flex"] > span { flex: 0 0 33.33% !important; }
+            /* p5's two long lists of solutions, smaller so each fits on one line */
+            #page-5 .answer mjx-container[display="true"] { font-size: 72%; }
+            /* single images and image stacks as wide as the boxes */
+            .page > figure, .page > .image-stack { max-width: 100% !important; }
+            .page > figure img { width: 100%; max-width: 100%; }
+        }
+        /* phones: a side-by-side pair of images becomes a gallery, one image at a time
+           sliding in from the right on a loop (built by the script at the end) */
+        .gallery { display: block !important; overflow: hidden; padding-bottom: 22px; }
+        .gallery-track {
+            display: flex;
+            animation: gallery-slide 9s ease-in-out infinite;
+        }
+        .gallery-track > figure {
+            flex: 0 0 100% !important;
+            margin: 0 !important;
+            padding: 0 3px;
+            box-sizing: border-box;
+        }
+        .gallery-track > figure img { width: 100%; max-width: 100% !important; }
+        @keyframes gallery-slide {
+            0%, 40%  { transform: translateX(0); }
+            50%, 90% { transform: translateX(-100%); }
+            100%     { transform: translateX(-200%); }   /* the copy of the first image */
+        }
+        @media (max-width: 370px) {
+            #page-5 .answer mjx-container[display="true"] { font-size: 64%; }
+        }
     </style>
 </head>
 <body oncontextmenu="return false;">
@@ -107,7 +146,6 @@
 
     <!-- Page 2 -->
     <div class="page" id="page-2">
-        <h2 class="chapter">Solving equations with circular functions</h2>
         <div class="intro" data-reveal-group="1">
             <audio data-trigger="on-reveal" src="equations_audio/mp3s/audio1.mp3"></audio>
             <p>We'll start by going back to something very familiar from right-angled triangles and then see how to extend this to solving equations with our new more general circular functions.</p>
@@ -137,19 +175,19 @@
             <audio data-trigger="on-reveal" src="equations_audio/mp3s/audio4.mp3"></audio>
             <p>Now we know one solution to the equation \(\sin\theta=0.4\). Next, we'll see how to find other solutions to the same equation.</p>
         </div>
-        <div class="exercise layout-preserve-hidden">
-            <audio data-trigger="on-reveal" src="equations_audio/mp3s/audio5.mp3"></audio>
-            <p>The \(y\) coordinate of the blue point is \(0.4\). Find another point on the circle with the same \(y\) coordinate as the blue point. Use this new point to find another solution to the equation \(\sin\theta=0.4\).</p>
-        </div>
-        <div class="image-stack layout-preserve-hidden" data-reveal-with-prev style="max-width:64%; margin-left:auto; margin-right:auto;">
+        <div class="image-stack layout-preserve-hidden" data-reveal-with-next style="max-width:min(64%, 45vh); margin-left:auto; margin-right:auto;">
             <img src="equations_images/image1.png" class="stack-img stack-img--active" alt="Unit circle with point at angle θ showing y-coordinate 0.4 ">
             <img src="equations_images/image2.png" class="stack-img" alt="Unit circle showing θ = 23.58° and symmetric point">
             <img src="equations_images/image3.png" class="stack-img" alt="Unit circle showing angles 156.42° and 23.58°">
         </div>
+        <div class="exercise layout-preserve-hidden">
+            <audio data-trigger="on-reveal" src="equations_audio/mp3s/audio5.mp3"></audio>
+            <p>The \(y\) coordinate of the blue point is \(0.4\). Find another point on the circle with the same \(y\) coordinate as the blue point. Use this new point to find another solution to the equation \(\sin\theta=0.4\).</p>
+        </div>
         <div class="crossfade-next"></div>
         <div class="answer">
             <audio data-trigger="on-reveal" src="equations_audio/mp3s/audio6.mp3"></audio>
-            <p>Symmetry is the key (as it is with graphs), so</p>
+            <p>Symmetry is the key, so</p>
             <p>\(180 - 23.58 = 156.42°\) is another solution of \(\sin\theta = 0.4\)</p>
         </div>
     </div>
@@ -497,6 +535,9 @@
             // .crossfade-next placeholders pull the next pending crossfade from the page's stack
             const items = [];
             const pendingCrossfades = [];
+            // data-reveal-with-next: a stack waiting to be revealed together with the
+            // next div, and its first crossfade, which goes after that div
+            let heldStack = null, heldCrossfade = null;
             page.querySelectorAll(ANIMATABLE + ', .image-stack, .crossfade-next').forEach(node => {
                 if (node.classList.contains('image-stack')) {
                     const imgs = Array.from(node.querySelectorAll('.stack-img'));
@@ -508,11 +549,14 @@
                         const prev = items.pop();
                         items.push((Array.isArray(prev) ? prev : [prev]).concat(node));
                     }
+                    const withNext = node.hasAttribute('data-reveal-with-next') && !revealAll;
+                    if (withNext) { node.classList.add('div-hidden'); heldStack = node; }
                     if (imgs.length > 0) {
                         imgs[0].classList.add('stack-img--active');
                         // first crossfade fires at the stack position; rest are deferred
                         if (imgs.length > 1) {
-                            items.push({ _crossfade: { from: imgs[0], to: imgs[1] } });
+                            const cf = { _crossfade: { from: imgs[0], to: imgs[1] } };
+                            if (withNext) heldCrossfade = cf; else items.push(cf);
                         }
                         for (let i = 2; i < imgs.length; i++) {
                             pendingCrossfades.push({ _crossfade: { from: imgs[i - 1], to: imgs[i] } });
@@ -522,7 +566,13 @@
                     if (pendingCrossfades.length > 0) items.push(pendingCrossfades.shift());
                 } else if (!node.classList.contains('reveal-instant')) {
                     node.classList.add('div-hidden');
-                    items.push(node);
+                    if (heldStack) {
+                        items.push([heldStack, node]);
+                        if (heldCrossfade) items.push(heldCrossfade);
+                        heldStack = heldCrossfade = null;
+                    } else {
+                        items.push(node);
+                    }
                 }
             });
             // flush any unplaced crossfades to the end
@@ -563,6 +613,27 @@
         }
     }
 
+    // Bring a newly revealed box into view. With an image stuck at the top of the
+    // page above it, it goes just below the image (not the middle of the screen,
+    // where it could be hidden under the image)
+    const STUCK = 'figure, .image-stack, .two-column, .sticky-row';
+    function scrollToReveal(el) {
+        const page = el.closest('.page');
+        let stuck = null;
+        if (page) {
+            Array.from(page.children).forEach(c => {
+                if (c.matches(STUCK) && !c.classList.contains('div-hidden') && c.offsetHeight > 0 &&
+                    (c.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) stuck = c;
+            });
+        }
+        if (!stuck) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+        }
+        el.style.scrollMarginTop = (stuck.offsetHeight + 12) + 'px';
+        el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
     function revealNextOrAdvance() {
         if (revealQueue.length > 0) {
             const next = revealQueue.shift();
@@ -577,7 +648,7 @@
                     setTimeout(() => el.classList.remove('div-revealed'), 400);
                     playOnRevealAudio(el);
                 });
-                items[items.length - 1].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                scrollToReveal(items[items.length - 1]);
             }
         } else {
             _origChangePage(1);
@@ -601,6 +672,26 @@
             _origChangePage(delta);
         }
     };
+}());
+</script>
+<script>
+// Phones: each side-by-side pair of images becomes a sliding gallery. The track holds
+// the two figures plus a copy of the first, so every slide goes leftwards and the
+// loop restarts invisibly on the copy
+(function () {
+    if (!window.matchMedia('(max-width: 600px)').matches) return;
+    document.querySelectorAll('.page > div').forEach(row => {
+        const kids = Array.from(row.children);
+        if (kids.length < 2 || !kids.every(k => k.tagName === 'FIGURE')) return;
+        const track = document.createElement('div');
+        track.className = 'gallery-track';
+        kids.forEach(k => track.appendChild(k));
+        const copy = kids[0].cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        track.appendChild(copy);
+        row.appendChild(track);
+        row.classList.add('gallery');
+    });
 }());
 </script>
 
