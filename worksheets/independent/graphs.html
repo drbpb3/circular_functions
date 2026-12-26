@@ -40,34 +40,33 @@
     <style>
         video { cursor: pointer; }
 
-        /* Pages 3, 4, 6, 7 & 8: video stays pinned, exercises scroll below */
-        #page-3.active,
-        #page-4.active,
-        #page-6.active,
-        #page-7.active,
-        #page-8.active {
-            display: flex;
-            flex-direction: column;
-            height: calc(100vh - 40px);
-            overflow: hidden;
-            padding-bottom: 0;
+        /* Video pages: the whole page scrolls until the video reaches the top of the
+           screen, where it sticks while the boxes below scroll underneath it. The band
+           of page colour across the full width hides the boxes at its sides */
+        .page.active > figure:has(> video) {
+            position: sticky !important;   /* video-controls.js may set position: relative on the figure */
+            top: 0;
+            z-index: 5;
+            margin: 0 0 14px;
+            padding: 8px 0 16px;
+            background: #fafafa;
+            box-shadow: 0 0 0 100vmax #fafafa;
+            clip-path: inset(0 -100vmax);
         }
-        #page-3.active .intro,
-        #page-3.active figure,
-        #page-4.active .intro,
-        #page-4.active figure,
-        #page-6.active figure,
-        #page-7.active figure,
-        #page-8.active figure {
-            flex-shrink: 0;
-        }
-        .qa-exercises {
-            flex: 1;
-            overflow-y: auto;
-            min-height: 0;
-            padding-bottom: 80px;
+        /* room below the last box, so the page can scroll far enough for the video to
+           reach the top */
+        .page.active:has(> figure > video)::after {
+            content: '';
+            display: block;
+            height: 55vh;
         }
         .nav-prompt.nav-blocked { opacity: 0 !important; animation: none !important; pointer-events: none !important; }
+        /* displayed equations without MathJax's large default space above and below */
+        mjx-container[display="true"] { margin: 0.15em 0 !important; }
+        /* phones: only a sliver of white frame round the videos, so the picture is bigger */
+        @media (max-width: 600px) {
+            figure video { padding: 2px !important; }
+        }
     </style>
     <script src="video-controls.js"></script>
 </head>
@@ -107,7 +106,7 @@
         </div>
 
         <figure>
-            <video id="p2-video" data-logo="cover" src="graphs_images/graphsfromcircle.mp4" autoplay playsinline style="width:100%;"></video>
+            <video id="p2-video" data-logo="cover" src="graphs_images/graphsfromcircle.mp4" autoplay playsinline style="width:100%; max-width:100%;"></video>
         </figure>
 
         <div class="intro reveal-instant" id="p2-second-intro">
@@ -124,7 +123,7 @@
         </div>
 
         <figure>
-            <video id="p3-video" data-logo src="graphs_images/singraph.mp4" playsinline style="width:100%;"></video>
+            <video id="p3-video" data-logo src="graphs_images/singraph.mp4" playsinline preload="metadata" style="width:100%; max-width:100%;"></video>
         </figure>
         <div class="qa-exercises">
 
@@ -163,7 +162,7 @@
         </div>
 
         <figure>
-            <video id="p4-video" data-logo src="graphs_images/cosgraph.mp4" autoplay playsinline style="width:100%;"></video>
+            <video id="p4-video" data-logo src="graphs_images/cosgraph.mp4" autoplay playsinline style="width:100%; max-width:100%;"></video>
         </figure>
 
         <div class="qa-exercises">
@@ -199,7 +198,7 @@
         </div>
 
         <figure>
-            <video id="p5-video" data-logo src="graphs_images/tangraph.mp4" autoplay playsinline style="width:100%;"></video>
+            <video id="p5-video" data-logo src="graphs_images/tangraph.mp4" autoplay playsinline style="width:100%; max-width:100%;"></video>
         </figure>
         <div class="exercise reveal-instant div-hidden" id="p5-ex1">
             <p>How does the position of the blue cross on the \(y\) axis relate to the yellow radius?</p>
@@ -220,7 +219,7 @@
     <div class="page" id="page-6" data-page-name="sin-symmetry">
         
         <figure>
-            <video id="p6-video" data-logo src="graphs_images/sintransformations.mp4" playsinline style="max-width:84%;"></video>
+            <video id="p6-video" data-logo src="graphs_images/sintransformations.mp4" playsinline preload="metadata" style="width:100%; max-width:100%;"></video>
         </figure>
         <div class="qa-exercises">
             <div class="exercise reveal-instant div-hidden" id="p6-ex1">
@@ -252,7 +251,7 @@
     <div class="page" id="page-7" data-page-name="cos-symmetry">
 
         <figure>
-            <video id="p7-video" data-logo src="graphs_images/costransformations.mp4" playsinline style="max-width:84%;"></video>
+            <video id="p7-video" data-logo src="graphs_images/costransformations.mp4" playsinline preload="metadata" style="width:100%; max-width:100%;"></video>
         </figure>
         <div class="qa-exercises">
             <div class="exercise reveal-instant div-hidden" id="p7-ex1">
@@ -283,7 +282,7 @@
     <!-- Page 8: tan symmetry -->
     <div class="page" id="page-8" data-page-name="tan-symmetry">
         <figure>
-            <video id="p8-video" data-logo src="graphs_images/tantransformations.mp4" playsinline style="max-width:84%;"></video>
+            <video id="p8-video" data-logo src="graphs_images/tantransformations.mp4" playsinline preload="metadata" style="width:100%; max-width:100%;"></video>
         </figure>
         <div class="qa-exercises">
             <div class="exercise reveal-instant div-hidden" id="p8-ex1">
@@ -339,6 +338,36 @@
 </div>
  
 <script src="navigation.js"></script>
+<script>
+// A box revealed below a stuck video: scroll the page so the video reaches the top of
+// the screen (if it isn't there yet), and the new box is in view below the video rather
+// than hidden under it. Other scrolls are unchanged
+(function () {
+    const patched = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (opts) {
+        const page = this.closest && this.closest('.page.active');
+        const fig = page && page.querySelector(':scope > figure:has(> video)');
+        if (!fig || fig.contains(this) || !(fig.compareDocumentPosition(this) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+            return patched.apply(this, arguments);
+        }
+        const se = document.scrollingElement;
+        const y = se.scrollTop;
+        // where the video sits in the page when it isn't stuck: the scroll that brings it to the top
+        fig.style.position = 'static';
+        const figTop = fig.getBoundingClientRect().top + y;
+        fig.style.position = '';
+        const covered = fig.offsetHeight;                          // stuck video and its band
+        const viewBottom = window.innerHeight - (parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom) || 0);
+        const r = this.getBoundingClientRect();
+        const elTop = r.top + y, elBottom = r.bottom + y;
+        let target = Math.max(y, figTop);                          // at least far enough for the video to stick
+        if (elBottom - target > viewBottom) target = elBottom - viewBottom;   // bottom of the box in view
+        target = Math.min(target, elTop - covered);                // but never its top under the video
+        target = Math.max(0, Math.min(target, se.scrollHeight - window.innerHeight));
+        se.scrollTo({ top: target, behavior: 'smooth' });
+    };
+}());
+</script>
 <script>
 var p2videoEnded = false;
 

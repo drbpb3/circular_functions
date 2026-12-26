@@ -86,8 +86,10 @@
         @media (max-width: 600px) {
             .answer-options[style*="flex"] { flex-wrap: wrap; justify-content: center; row-gap: 18px; padding-left: 0; }
             .answer-options[style*="flex"] > span { flex: 0 0 33.33% !important; }
-            /* p5's two long lists of solutions, smaller so each fits on one line */
-            #page-5 .answer mjx-container[display="true"] { font-size: 72%; }
+            /* the long lists of solutions (p5, p8, p12), smaller so each fits on one line */
+            #page-5 .answer mjx-container[display="true"],
+            #page-8 .answer mjx-container[display="true"],
+            #page-12 .answer mjx-container[display="true"] { font-size: 72%; }
             /* single images and image stacks as wide as the boxes */
             .page > figure, .page > .image-stack { max-width: 100% !important; }
             .page > figure img { width: 100%; max-width: 100%; }
@@ -112,7 +114,9 @@
             100%     { transform: translateX(-200%); }   /* the copy of the first image */
         }
         @media (max-width: 370px) {
-            #page-5 .answer mjx-container[display="true"] { font-size: 64%; }
+            #page-5 .answer mjx-container[display="true"],
+            #page-8 .answer mjx-container[display="true"],
+            #page-12 .answer mjx-container[display="true"] { font-size: 64%; }
         }
     </style>
 </head>

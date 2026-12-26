@@ -327,7 +327,7 @@ function toggleAudio(btn) {
             const firstAudio = document.querySelector('audio');
             if (firstAudio) {
                 const primer = new Audio(firstAudio.src);
-                primer.volume = 0;
+                primer.muted = true;
                 primer.play().then(() => { primer.pause(); audioSessionPrimed = true; }).catch(() => {});
             }
         }
@@ -363,12 +363,14 @@ function changePage(delta) {
     // On first forward navigation away from page 1, prime Firefox's audio autoplay gate.
     // A throwaway Audio object (not in the DOM) primes the session without touching the
     // real audio elements, so there is no volume/timing conflict.
-    if (delta > 0 && currentPage === 1 && !audioSessionPrimed) {
+    // Only when audio is switched on, and muted (not volume 0: iPhones ignore a page's
+    // volume setting, so the "silent" primer was heard at full volume).
+    if (delta > 0 && currentPage === 1 && !audioSessionPrimed && audioEnabled) {
         audioSessionPrimed = true;
         const firstAudio = document.querySelector('audio');
         if (firstAudio) {
             const primer = new Audio(firstAudio.src);
-            primer.volume = 0;
+            primer.muted = true;
             primer.play().then(() => primer.pause()).catch(() => {});
         }
     }

@@ -69,6 +69,27 @@
         }
         #page-2 > figure { transition: margin-top 0.5s ease; }
         #page-2.p2-title-collapsed > figure { margin-top: 0; }
+        /* Page 3 carries on from the end of page 2: its video sits exactly where page 2's
+           ended up (top of the screen, same size) */
+        #page-3 > figure { margin-top: 0; }
+        #page-3 video { max-height: 55vh; }
+        /* Page 7: the video sticks at the top of the screen while the intro scrolls
+           under it (the band of page colour hides the text at its sides) */
+        #page-7.active > figure {
+            position: sticky !important;   /* video-controls.js sets position: relative on the figure */
+            top: 0;
+            z-index: 5;
+            margin: 0 0 14px;
+            padding: 8px 0 16px;
+            background: #fafafa;
+            box-shadow: 0 0 0 100vmax #fafafa;
+            clip-path: inset(0 -100vmax);
+        }
+        #page-7 video { max-height: 55vh; }
+        /* phones: only a sliver of white frame round the videos, so the picture is bigger */
+        @media (max-width: 600px) {
+            figure video { padding: 2px !important; }
+        }
         .qa-scroll {
             flex: 1;
             overflow-y: auto;
@@ -110,7 +131,7 @@
     <div class="page" id="page-2">
         
         <figure>
-            <video id="p2-video" src="reciprocals_images/seccsccot.mp4" autoplay playsinline style="width:100%;max-width:100%;"></video>
+            <video id="p2-video" src="reciprocals_images/seccsccot.mp4"  autoplay playsinline style="width:100%;max-width:100%;"></video>
         </figure>
         <div class="qa-scroll">
             <div class="exercise reveal-instant div-hidden" id="p2-exercise">
@@ -133,7 +154,9 @@
     <!-- Page 3: Pythagoras -->
     <div class="page" id="page-3">
         <figure>
-            <img src="reciprocals_images/image1.png" alt="unit circle with new functions" style="max-width: 100%">
+            <!-- page 2's video, held on its last frame, so the picture carries straight on from page 2.
+                 The poster is that same frame: iPhones show nothing of a video that hasn't been played -->
+            <video id="p3-held-video" src="reciprocals_images/seccsccot.mp4" poster="reciprocals_images/image1.png" muted playsinline preload="auto" data-no-speed style="width:100%;max-width:100%;"></video>
         </figure>
         <div class="qa-scroll">
         <div class="exercise">
@@ -152,12 +175,10 @@
             <video src="reciprocals_images/seccsccot2.mp4" autoplay loop playsinline style="width:100%;max-width:100%;"></video>
         </figure>
         <div class="qa-scroll">
-            <div class="exercise"><p>What happens to \(\sec\theta\) as \(\theta\to 90^\circ\) ?</p></div>
+            <div class="exercise"><p>What happens to \(\sec\theta\) as \(\theta\to 90^\circ\,?\)</p></div>
             <div class="answer" data-reveal-with-next><p>\(\sec\theta\to\infty\) as \(\theta\to 90^\circ\)</p></div>
-            <div class="exercise"><p>What is the minimum value of \(\sec\theta\) ?</p></div>
+            <div class="exercise"><p>What is the minimum value of \(\sec\theta\,?\)</p></div>
             <div class="answer" data-reveal-with-next><p>\(\sec\theta\geq 1\)</p></div>
-            <div class="exercise"><p>What happens to \(\sec\theta\) as \(\theta\to 0\) ?</p></div>
-            <div class="answer"><p>\(\sec\theta\to 1\) as \(\theta\to 0\)</p></div>
         </div>
     </div>
     
@@ -167,11 +188,10 @@
             <video src="reciprocals_images/seccsccot2.mp4" autoplay loop playsinline style="width:100%;max-width:100%;"></video>
         </figure>
         <div class="qa-scroll">
-            <div class="exercise"><p>What happens to \(\mathrm{cosec}\,\theta\) as \(\theta\to 90^\circ\) ?</p></div>
-            <div class="answer" data-reveal-with-next><p>\(\mathrm{cosec}\,\theta\to 1\) as \(\theta\to 90^\circ\)</p></div>
-            <div class="exercise"><p>What is the minimum value of \(\mathrm{cosec}\,\theta\) ?</p></div>
+            
+            <div class="exercise"><p>What is the minimum value of \(\mathrm{cosec}\,\theta\,?\)</p></div>
             <div class="answer" data-reveal-with-next><p>\(\mathrm{cosec}\,\theta\geq 1\)</p></div>
-            <div class="exercise"><p>What happens to \(\mathrm{cosec}\,\theta\) as \(\theta\to 0\) ?</p></div>
+            <div class="exercise"><p>What happens to \(\mathrm{cosec}\,\theta\) as \(\theta\to 0\,?\)</p></div>
             <div class="answer"><p>\(\mathrm{cosec}\,\theta\to \infty\) as \(\theta\to 0\)</p></div>
         </div>
     </div>
@@ -181,17 +201,17 @@
             <video src="reciprocals_images/seccsccot2.mp4" autoplay loop playsinline style="width:100%;max-width:100%;"></video>
         </figure>
         <div class="qa-scroll">
-            <div class="exercise"><p>What happens to \(\cot\theta\) as \(\theta\to 90^\circ\) ?</p></div>
-            <div class="answer" data-reveal-with-next><p>\(\cot\theta\to 0\) as \(\theta\to 90^\circ\)</p></div>
-            <div class="exercise"><p>For what value of \(\theta\) is \(\cot\theta=1\) ?</p></div>
-            <div class="answer" data-reveal-with-next><p>\(\cot 45^\circ= 1\)</p></div>
-            <div class="exercise"><p>What happens to \(\cot\theta\) as \(\theta\to 0\) ?</p></div>
+            
+            <div class="exercise"><p>What happens to \(\cot\theta\) as \(\theta\to 0\,?\)</p></div>
             <div class="answer"><p>\(\cot\theta\to \infty\) as \(\theta\to 0\)</p></div>
         </div>
     </div>
 
     <!-- Page 7: graphs4 -->
     <div class="page" id="page-7">
+        <figure>
+            <video src="reciprocals_images/seccsccot3.mp4" autoplay playsinline style="width:100%;max-width:100%;"></video>
+        </figure>
         <div class="intro">
             <p>The same diagram illustrates these three new functions for other values of \(\theta\). Lengths are always positive, however, so they cannot easily show when these functions are negatives.</p>
             <p>Since</p>
@@ -204,9 +224,6 @@
             
              <p>This animation should help.</p>
         </div>
-        <figure>
-            <video src="reciprocals_images/seccsccot3.mp4" autoplay playsinline style="width:100%;max-width:100%;"></video>
-        </figure>
     </div>
 
     <!-- Page 8: graphs5 -->
@@ -216,7 +233,7 @@
         </div>
         <div class="nav-gated" data-nav-play>
             <figure>
-                <video id="p8-video" data-stop="84" data-playback-rate="2" src="reciprocals_images/seccsccot5.mp4" playsinline style="width:100%;max-width:100%;"></video>
+                <video id="p8-video" src="reciprocals_images/seccsccot5_p8.mp4" muted playsinline style="width:100%;max-width:100%;"></video>
             </figure>
         </div>
     </div>
@@ -224,11 +241,11 @@
     <!-- Page 9: graphs5 copy -->
     <div class="page" id="page-9">
         <div class="exercise">
-            <p>On a new set of axes, draw the graphs \(y=\sin x\) and \(y=\mathrm{cosec}\, x\).</p>
+            <p>Draw the graphs \(y=\sin x\) and \(y=\mathrm{cosec}\, x\).</p>
         </div>
         <div class="nav-gated" data-nav-play>
             <figure>
-                <video id="p9-video" data-start="87" data-stop="151" data-playback-rate="2" src="reciprocals_images/seccsccot5.mp4" playsinline style="width:100%;max-width:100%;"></video>
+                <video id="p9-video" src="reciprocals_images/seccsccot5_p9.mp4" muted playsinline style="width:100%;max-width:100%;"></video>
             </figure>
         </div>
     </div>
@@ -236,11 +253,11 @@
     <!-- Page 10: graphs5 copy -->
     <div class="page" id="page-10">
         <div class="exercise">
-            <p>On a new set of axes, draw the graphs \(y=\tan x\) and \(y=\cot x\).</p>
+            <p>Draw the graphs \(y=\tan x\) and \(y=\cot x\).</p>
         </div>
         <div class="nav-gated" data-nav-play>
             <figure>
-                <video data-start="155" data-playback-rate="2" src="reciprocals_images/seccsccot5.mp4" playsinline style="width:100%;max-width:100%;"></video>
+                <video src="reciprocals_images/seccsccot5_p10.mp4" muted playsinline style="width:100%;max-width:100%;"></video>
             </figure>
         </div>
     </div>
@@ -444,6 +461,25 @@ document.addEventListener('DOMContentLoaded', function () {
     const _origShowPage   = window.showPage;
     const _origChangePage = window.changePage;
 
+    // Play a video from a given time. Play straight away, while the Next tap still counts
+    // as the reason (iPhones refuse a later play() of a video that isn't muted), and jump
+    // to the start time as soon as the video allows it: a jump made before an iPhone has
+    // loaded the video is ignored, so keep putting it right until it has taken
+    function playFrom(v, t) {
+        const rate = v.dataset.playbackRate ? parseFloat(v.dataset.playbackRate) : 1;
+        const jump = () => { if (t && v.currentTime < t - 0.5) { try { v.currentTime = t; } catch (e) {} } };
+        if (t) {
+            const fix = () => {
+                if (v.currentTime >= t - 0.5) { ['loadedmetadata', 'loadeddata', 'canplay', 'playing', 'timeupdate'].forEach(ev => v.removeEventListener(ev, fix)); return; }
+                jump();
+            };
+            ['loadedmetadata', 'loadeddata', 'canplay', 'playing', 'timeupdate'].forEach(ev => v.addEventListener(ev, fix));
+        }
+        jump();
+        v.playbackRate = rate;
+        v.play().catch(() => {});
+    }
+
     function revealNextOrAdvance() {
         // Block all forward nav while page 2 is not ready
         const p2pgEl = document.getElementById('page-2');
@@ -574,9 +610,7 @@ document.addEventListener('DOMContentLoaded', function () {
             // Play any video inside the revealed div, respecting data-start / data-stop
             next.querySelectorAll('video').forEach(v => {
                 const startTime = parseFloat(v.dataset.start) || 0;
-                v.currentTime = startTime;
-                if (v.dataset.playbackRate) v.playbackRate = parseFloat(v.dataset.playbackRate);
-                v.play().catch(() => {});
+                playFrom(v, startTime);
                 const stopTime = parseFloat(v.dataset.stop);
                 if (stopTime) {
                     const stopFn = function () {
@@ -742,5 +776,97 @@ document.addEventListener('DOMContentLoaded', function () {
 }());
 </script>
 
+<script>
+// Page 3 shows page 2's video held on its last frame, so the picture carries on from
+// page 2 without a break. At the change, a still of page 2's frame stays on screen while
+// the pages change underneath it, and fades away once page 3's video shows the same frame
+(function () {
+    const held = document.getElementById('p3-held-video');
+    let ownPlay = false;
+    const atEnd = () => held.duration && held.currentTime >= held.duration - 0.5;
+    // Show the last frame: go to just before the end and, once it is really there, play
+    // the last few hundredths of a second (it stops there by itself). Seeking alone isn't
+    // enough on iPhones, which don't draw a frame of a paused video until it has played;
+    // and a seek made before the video has loaded is ignored there, so wait for that first
+    function showEnd() {
+        if (!(held.readyState >= 1 && held.duration)) {
+            held.addEventListener('loadedmetadata', showEnd, { once: true });
+            if (held.readyState === 0) held.load();
+            return;
+        }
+        if (!held.paused) held.pause();
+        held.currentTime = Math.max(0, held.duration - 0.05);
+        const go = () => {
+            if (!atEnd()) { setTimeout(showEnd, 150); return; }   // the seek didn't take: try again
+            if (currentPage !== 3) return;
+            ownPlay = true;
+            held.play().catch(() => { ownPlay = false; });
+        };
+        if (held.seeking) held.addEventListener('seeked', go, { once: true }); else go();
+    }
+    // It must never play the animation: any play that isn't the last instant (e.g. tapping
+    // it, which opens the phone view) goes straight back to the last frame
+    held.addEventListener('play', () => {
+        if (ownPlay && atEnd()) { ownPlay = false; return; }
+        ownPlay = false;
+        held.pause();
+        showEnd();
+    });
+    held.addEventListener('timeupdate', () => {
+        if (!held.paused && !atEnd()) { held.pause(); showEnd(); }
+    });
+
+    const innerShow = window.showPage;
+    window.showPage = function (n) {
+        innerShow.apply(this, arguments);
+        if (n === 3) showEnd();   // navigation.js rewinds page videos to the start
+    };
+
+    function takeStill(v) {
+        const r = v.getBoundingClientRect(), cs = getComputedStyle(v);
+        const box = document.createElement('div');
+        box.style.cssText = 'position:fixed; z-index:900; pointer-events:none; box-sizing:border-box;' +
+            'left:' + r.left + 'px; top:' + r.top + 'px; width:' + r.width + 'px; height:' + r.height + 'px;' +
+            'padding:' + cs.padding + '; border:' + cs.border + '; border-radius:' + cs.borderRadius + ';' +
+            'background:' + cs.backgroundColor + '; box-shadow:' + cs.boxShadow + '; transition: opacity 0.3s ease;';
+        const c = document.createElement('canvas');
+        c.width = v.videoWidth; c.height = v.videoHeight;
+        c.style.cssText = 'display:block; width:100%; height:100%; object-fit:contain; border-radius:6px;';
+        try { c.getContext('2d').drawImage(v, 0, 0); } catch (e) { return null; }
+        box.appendChild(c);
+        document.body.appendChild(box);
+        return box;
+    }
+    const innerChange = window.changePage;
+    window.changePage = function (delta) {
+        const v = document.getElementById('p2-video');
+        const still = (delta > 0 && currentPage === 2 && v && v.offsetWidth && v.videoWidth) ? takeStill(v) : null;
+        innerChange.apply(this, arguments);
+        if (!still) return;
+        if (document.getElementById('page-2').style.opacity !== '0') { still.remove(); return; }  // a reveal, not a page change
+        let gone = false;
+        const fadeAway = () => {
+            if (gone) return; gone = true;
+            still.style.opacity = '0';
+            setTimeout(() => still.remove(), 400);
+        };
+        // once page 3 has faded in and its video is showing the last frame (or, where the
+        // browser hasn't loaded the video, e.g. iPhones, its poster: the same picture)
+        const t0 = performance.now();
+        setTimeout(function wait() {
+            if (!still.isConnected) return;
+            if (currentPage !== 3) { still.remove(); return; }
+            const ready = held.readyState >= 2 && !held.seeking && held.currentTime > held.duration - 0.5 && (held.paused || held.ended);
+            if (ready || performance.now() - t0 > 900) {
+                if (held.requestVideoFrameCallback) held.requestVideoFrameCallback(fadeAway); else fadeAway();
+                setTimeout(fadeAway, 300);
+            } else {
+                setTimeout(wait, 50);
+            }
+        }, FADE * 2 + 60);
+        setTimeout(() => { if (still.isConnected && currentPage !== 3) still.remove(); }, 3000);
+    };
+}());
+</script>
 </body>
 </html>
